@@ -14,9 +14,11 @@ GEN_PRESETS = {
     "cast50":       {"max_new_tokens": 50,  "do_sample": False, "repetition_penalty": 1.1},
 }
 
-def load_model(key: str, prefer_fallback: bool = False):
+def load_model(key: str, prefer_fallback: bool = False, dtype: str | None = None):
+    """dtype overrides the registry default (e.g. "float16" for vector extraction: the activation_steering
+    library calls .numpy() on hidden states, which numpy does not support for bfloat16)."""
     spec = REGISTRY[key]
-    dtype = getattr(torch, spec.dtype)
+    dtype = getattr(torch, dtype or spec.dtype)
     ids = [spec.primary] if spec.fallback is None else ([spec.fallback, spec.primary] if prefer_fallback else [spec.primary, spec.fallback])
     last = None
     for mid in ids:

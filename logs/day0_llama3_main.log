@@ -1,0 +1,979 @@
+✓ Initialized. View run at https://modal.com/apps/varuntx/main/ap-uwRlNp3k7c5U826p84yeQz
+Building image im-zPcPkfLp7kqDrp6oievTDd
+
+=> Step 0: FROM base
+
+=> Step 1: RUN apt-get update
+Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages.diff/Index [8361 B]
+Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [313 kB]
+Get:7 http://deb.debian.org/debian trixie-updates/main amd64 Packages T-2026-11-05-1401.10-F-2026-10-30-1402.07.pdiff [251 B]
+Building image im-BTCpnDyMuhjQjvXnw1kfLl
+Get:7 http://deb.debian.org/debian trixie-updates/main amd64 Packages T-2026-11-05-1401.10-F-2026-10-30-1402.07.pdiff [251 B]
+Get:8 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install hf_transfer==0.1.8 huggingface_hub==0.26.5 vllm==0.6.4.post1
+Fetched 10.2 MB in 1s (13.5 MB/s)
+Reading package lists...
+
+=> Step 2: RUN apt-get install -y git
+Reading package lists...Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+
+Collecting hf_transfer==0.1.8
+Building dependency tree...
+Reading state information...
+  Downloading hf_transfer-0.1.8-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.7 kB)
+Collecting huggingface_hub==0.26.5
+  Downloading huggingface_hub-0.26.5-py3-none-any.whl.metadata (13 kB)
+Collecting vllm==0.6.4.post1
+  Downloading vllm-0.6.4.post1-cp38-abi3-manylinux1_x86_64.whl.metadata (10 kB)
+Collecting filelock (from huggingface_hub==0.26.5)
+  Downloading filelock-4.3.2-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=2023.5.0 (from huggingface_hub==0.26.5)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: packaging>=20.9 in ./usr/local/lib/python3.11/site-packages (from huggingface_hub==0.26.5) (26.3)
+The following additional packages will be installed:
+  git-man krb5-locales less libbrotli1 libcbor0.10 libcom-err2
+  libcurl3t64-gnutls libedit2 liberror-perl libexpat1 libfido2-1
+  libgnutls30t64 libgssapi-krb5-2 libidn2-0 libk5crypto3 libkeyutils1
+  libkrb5-3 libkrb5support0 libldap-common libldap2 libnghttp2-14 libnghttp3-9
+  libngtcp2-16 libngtcp2-crypto-gnutls8 libp11-kit0 libpsl5t64 librtmp1
+  libsasl2-2 libsasl2-modules libsasl2-modules-db libssh2-1t64 libtasn1-6
+  libunistring5 libx11-6 libx11-data libxau6 libxcb1 libxdmcp6 libxext6
+  libxmuu1 openssh-client publicsuffix xauth
+Suggested packages:
+  gettext-base git-doc git-email git-gui gitk gitweb git-cvs git-mediawiki
+  git-svn gnutls-bin krb5-doc krb5-user libsasl2-modules-gssapi-mit
+  | libsasl2-modules-gssapi-heimdal libsasl2-modules-ldap libsasl2-modules-otp
+  libsasl2-modules-sql keychain libpam-ssh monkeysphere ssh-askpass
+The following NEW packages will be installed:
+  git git-man krb5-locales less libbrotli1 libcbor0.10 libcom-err2
+  libcurl3t64-gnutls libedit2 liberror-perl libexpat1 libfido2-1
+  libgnutls30t64 libgssapi-krb5-2 libidn2-0 libk5crypto3 libkeyutils1
+  libkrb5-3 libkrb5support0 libldap-common libldap2 libnghttp2-14 libnghttp3-9
+  libngtcp2-16 libngtcp2-crypto-gnutls8 libp11-kit0 libpsl5t64 librtmp1
+  libsasl2-2 libsasl2-modules libsasl2-modules-db libssh2-1t64 libtasn1-6
+  libunistring5 libx11-6 libx11-data libxau6 libxcb1 libxdmcp6 libxext6
+  libxmuu1 openssh-client publicsuffix xauth
+0 upgraded, 44 newly installed, 0 to remove and 17 not upgraded.
+Need to get 19.3 MB of archives.
+After this operation, 79.4 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian trixie/main amd64 libexpat1 amd64 2.9.0-1~deb13u1 [126 kB]
+Get:2 http://deb.debian.org/debian trixie/main amd64 less amd64 668-1 [161 kB]
+Get:3 http://deb.debian.org/debian-security trixie-security/main amd64 krb5-locales all 1.21.3-5+deb13u2 [102 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 libedit2 amd64 3.1-20250104-1 [93.8 kB]
+Get:5 http://deb.debian.org/debian trixie/main amd64 libcbor0.10 amd64 0.10.2-2 [28.3 kB]
+Get:6 http://deb.debian.org/debian trixie/main amd64 libfido2-1 amd64 1.15.0-1+b1 [78.7 kB]
+Get:7 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5support0 amd64 1.21.3-5+deb13u2 [34.0 kB]
+Get:8 http://deb.debian.org/debian trixie/main amd64 libcom-err2 amd64 1.47.2-3+b12 [25.0 kB]
+Get:9 http://deb.debian.org/debian-security trixie-security/main amd64 libk5crypto3 amd64 1.21.3-5+deb13u2 [82.0 kB]
+Get:10 http://deb.debian.org/debian trixie/main amd64 libkeyutils1 amd64 1.6.3-6 [9456 B]
+Get:11 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5-3 amd64 1.21.3-5+deb13u2 [328 kB]
+Get:12 http://deb.debian.org/debian-security trixie-security/main amd64 libgssapi-krb5-2 amd64 1.21.3-5+deb13u2 [139 kB]
+Get:13 http://deb.debian.org/debian trixie/main amd64 openssh-client amd64 1:10.0p1-7+deb13u4 [990 kB]
+Get:14 http://deb.debian.org/debian trixie/main amd64 libbrotli1 amd64 1.1.0-2+deb13u1 [304 kB]
+Get:15 http://deb.debian.org/debian trixie/main amd64 libunistring5 amd64 1.3-2 [477 kB]
+Get:16 http://deb.debian.org/debian trixie/main amd64 libidn2-0 amd64 2.3.8-2 [109 kB]
+Get:17 http://deb.debian.org/debian trixie/main amd64 libp11-kit0 amd64 0.25.5-3 [425 kB]
+Get:18 http://deb.debian.org/debian trixie/main amd64 libtasn1-6 amd64 4.20.0-2+deb13u1 [50.1 kB]
+Get:19 http://deb.debian.org/debian trixie/main amd64 libgnutls30t64 amd64 3.8.9-3+deb13u4 [1469 kB]
+Get:20 http://deb.debian.org/debian trixie/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg1-9 [19.8 kB]
+Get:21 http://deb.debian.org/debian trixie/main amd64 libsasl2-2 amd64 2.1.28+dfsg1-9 [57.5 kB]
+Get:22 http://deb.debian.org/debian trixie/main amd64 libldap2 amd64 2.6.10+dfsg-1 [194 kB]
+Get:23 http://deb.debian.org/debian trixie/main amd64 libnghttp2-14 amd64 1.64.0-1.1+deb13u2 [75.4 kB]
+Get:24 http://deb.debian.org/debian trixie/main amd64 libnghttp3-9 amd64 1.8.0-1 [67.7 kB]
+Get:25 http://deb.debian.org/debian trixie/main amd64 libngtcp2-16 amd64 1.11.0-1+deb13u1 [132 kB]
+Get:26 http://deb.debian.org/debian trixie/main amd64 libngtcp2-crypto-gnutls8 amd64 1.11.0-1+deb13u1 [29.5 kB]
+Get:27 http://deb.debian.org/debian trixie/main amd64 libpsl5t64 amd64 0.21.2-1.1+b1 [57.2 kB]
+Get:28 http://deb.debian.org/debian trixie/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b5 [58.8 kB]
+Get:29 http://deb.debian.org/debian trixie/main amd64 libssh2-1t64 amd64 1.11.1-1+deb13u2 [245 kB]
+Get:30 http://deb.debian.org/debian trixie/main amd64 libcurl3t64-gnutls amd64 8.14.1-2+deb13u7 [385 kB]
+Get:31 http://deb.debian.org/debian trixie/main amd64 liberror-perl all 0.17030-1 [26.9 kB]
+Get:32 http://deb.debian.org/debian trixie/main amd64 git-man all 1:2.47.3-0+deb13u1 [2205 kB]
+Get:33 http://deb.debian.org/debian trixie/main amd64 git amd64 1:2.47.3-0+deb13u1 [8862 kB]
+Collecting pyyaml>=5.1 (from huggingface_hub==0.26.5)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting requests (from huggingface_hub==0.26.5)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tqdm>=4.42.1 (from huggingface_hub==0.26.5)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting typing-extensions>=3.7.4.3 (from huggingface_hub==0.26.5)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting psutil (from vllm==0.6.4.post1)
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting sentencepiece (from vllm==0.6.4.post1)
+  Downloading sentencepiece-0.2.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (34 kB)
+Get:34 http://deb.debian.org/debian trixie/main amd64 libldap-common all 2.6.10+dfsg-1 [35.1 kB]
+Get:35 http://deb.debian.org/debian trixie/main amd64 libsasl2-modules amd64 2.1.28+dfsg1-9 [66.7 kB]
+Get:36 http://deb.debian.org/debian trixie/main amd64 libxau6 amd64 1:1.0.11-1 [20.4 kB]
+Get:37 http://deb.debian.org/debian trixie/main amd64 libxdmcp6 amd64 1:1.1.5-1 [27.8 kB]
+Get:38 http://deb.debian.org/debian trixie/main amd64 libxcb1 amd64 1.17.0-2+b1 [144 kB]
+Collecting numpy<2.0.0 (from vllm==0.6.4.post1)
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Get:39 http://deb.debian.org/debian trixie/main amd64 libx11-data all 2:1.8.12-1 [343 kB]
+Get:40 http://deb.debian.org/debian trixie/main amd64 libx11-6 amd64 2:1.8.12-1 [815 kB]
+Get:41 http://deb.debian.org/debian trixie/main amd64 libxext6 amd64 2:1.3.4-1+b3 [50.4 kB]
+Get:42 http://deb.debian.org/debian trixie/main amd64 libxmuu1 amd64 2:1.1.3-3+b4 [21.9 kB]
+Get:43 http://deb.debian.org/debian trixie/main amd64 publicsuffix all 20250328.1952-0.1 [296 kB]
+Get:44 http://deb.debian.org/debian trixie/main amd64 xauth amd64 1:1.1.2-1.1 [35.9 kB]
+Collecting py-cpuinfo (from vllm==0.6.4.post1)
+  Downloading py_cpuinfo-9.0.0-py3-none-any.whl.metadata (794 bytes)
+Collecting transformers>=4.45.2 (from vllm==0.6.4.post1)
+  Downloading transformers-5.24.1-py3-none-any.whl.metadata (31 kB)
+Collecting tokenizers>=0.19.1 (from vllm==0.6.4.post1)
+  Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.8 kB)
+Collecting protobuf (from vllm==0.6.4.post1)
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+Fetched 19.3 MB in 0s (116 MB/s)
+Selecting previously unselected package libexpat1:amd64.
+(Reading database ... 
+[1A(Reading database ... 5%
+[1A(Reading database ... 10%
+[1A(Reading database ... 15%
+[1A(Reading database ... 20%
+[1A(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%
+[1A(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%
+[1A(Reading database ... 55%
+[1A(Reading database ... 60%
+[1A
+[1A(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%
+[1A(Reading database ... 95%(Reading database ... 100%(Reading database ... 16699 files and directories currently installed.)
+Preparing to unpack .../00-libexpat1_2.9.0-1~deb13u1_amd64.deb ...
+Unpacking libexpat1:amd64 (2.9.0-1~deb13u1) ...
+Selecting previously unselected package less.
+Preparing to unpack .../01-less_668-1_amd64.deb ...
+Unpacking less (668-1) ...
+Selecting previously unselected package krb5-locales.
+Preparing to unpack .../02-krb5-locales_1.21.3-5+deb13u2_all.deb ...
+Unpacking krb5-locales (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libedit2:amd64.
+Preparing to unpack .../03-libedit2_3.1-20250104-1_amd64.deb ...
+Unpacking libedit2:amd64 (3.1-20250104-1) ...
+Selecting previously unselected package libcbor0.10:amd64.
+Preparing to unpack .../04-libcbor0.10_0.10.2-2_amd64.deb ...
+Unpacking libcbor0.10:amd64 (0.10.2-2) ...
+Selecting previously unselected package libfido2-1:amd64.
+Preparing to unpack .../05-libfido2-1_1.15.0-1+b1_amd64.deb ...
+Unpacking libfido2-1:amd64 (1.15.0-1+b1) ...
+Selecting previously unselected package libkrb5support0:amd64.
+Preparing to unpack .../06-libkrb5support0_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libcom-err2:amd64.
+Preparing to unpack .../07-libcom-err2_1.47.2-3+b12_amd64.deb ...
+Unpacking libcom-err2:amd64 (1.47.2-3+b12) ...
+Collecting aiohttp (from vllm==0.6.4.post1)
+Selecting previously unselected package libk5crypto3:amd64.
+Preparing to unpack .../08-libk5crypto3_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libkeyutils1:amd64.
+Preparing to unpack .../09-libkeyutils1_1.6.3-6_amd64.deb ...
+Unpacking libkeyutils1:amd64 (1.6.3-6) ...
+Selecting previously unselected package libkrb5-3:amd64.
+Preparing to unpack .../10-libkrb5-3_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libgssapi-krb5-2:amd64.
+Preparing to unpack .../11-libgssapi-krb5-2_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package openssh-client.
+Preparing to unpack .../12-openssh-client_1%3a10.0p1-7+deb13u4_amd64.deb ...
+Unpacking openssh-client (1:10.0p1-7+deb13u4) ...
+Selecting previously unselected package libbrotli1:amd64.
+Preparing to unpack .../13-libbrotli1_1.1.0-2+deb13u1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+Selecting previously unselected package libunistring5:amd64.
+Preparing to unpack .../14-libunistring5_1.3-2_amd64.deb ...
+Unpacking libunistring5:amd64 (1.3-2) ...
+  Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting openai>=1.45.0 (from vllm==0.6.4.post1)
+  Downloading openai-3.61.0-py3-none-any.whl.metadata (45 kB)
+Collecting uvicorn[standard] (from vllm==0.6.4.post1)
+  Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting pydantic>=2.9 (from vllm==0.6.4.post1)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Selecting previously unselected package libidn2-0:amd64.
+Preparing to unpack .../15-libidn2-0_2.3.8-2_amd64.deb ...
+Unpacking libidn2-0:amd64 (2.3.8-2) ...
+Selecting previously unselected package libp11-kit0:amd64.
+Preparing to unpack .../16-libp11-kit0_0.25.5-3_amd64.deb ...
+Unpacking libp11-kit0:amd64 (0.25.5-3) ...
+Selecting previously unselected package libtasn1-6:amd64.
+Preparing to unpack .../17-libtasn1-6_4.20.0-2+deb13u1_amd64.deb ...
+Unpacking libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+Selecting previously unselected package libgnutls30t64:amd64.
+Preparing to unpack .../18-libgnutls30t64_3.8.9-3+deb13u4_amd64.deb ...
+Unpacking libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+Selecting previously unselected package libsasl2-modules-db:amd64.
+Preparing to unpack .../19-libsasl2-modules-db_2.1.28+dfsg1-9_amd64.deb ...
+Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+Selecting previously unselected package libsasl2-2:amd64.
+Preparing to unpack .../20-libsasl2-2_2.1.28+dfsg1-9_amd64.deb ...
+Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+Selecting previously unselected package libldap2:amd64.
+Preparing to unpack .../21-libldap2_2.6.10+dfsg-1_amd64.deb ...
+Unpacking libldap2:amd64 (2.6.10+dfsg-1) ...
+Selecting previously unselected package libnghttp2-14:amd64.
+Preparing to unpack .../22-libnghttp2-14_1.64.0-1.1+deb13u2_amd64.deb ...
+Unpacking libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+Collecting pillow (from vllm==0.6.4.post1)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting prometheus-client>=0.18.0 (from vllm==0.6.4.post1)
+  Downloading prometheus_client-0.26.0-py3-none-any.whl.metadata (2.1 kB)
+Collecting prometheus-fastapi-instrumentator>=7.0.0 (from vllm==0.6.4.post1)
+  Downloading prometheus_fastapi_instrumentator-8.1.0-py3-none-any.whl.metadata (13 kB)
+Collecting tiktoken>=0.6.0 (from vllm==0.6.4.post1)
+  Downloading tiktoken-0.14.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (6.7 kB)
+Selecting previously unselected package libnghttp3-9:amd64.
+Preparing to unpack .../23-libnghttp3-9_1.8.0-1_amd64.deb ...
+Unpacking libnghttp3-9:amd64 (1.8.0-1) ...
+Selecting previously unselected package libngtcp2-16:amd64.
+Preparing to unpack .../24-libngtcp2-16_1.11.0-1+deb13u1_amd64.deb ...
+Unpacking libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+Selecting previously unselected package libngtcp2-crypto-gnutls8:amd64.
+Preparing to unpack .../25-libngtcp2-crypto-gnutls8_1.11.0-1+deb13u1_amd64.deb ...
+Unpacking libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+Selecting previously unselected package libpsl5t64:amd64.
+Preparing to unpack .../26-libpsl5t64_0.21.2-1.1+b1_amd64.deb ...
+Unpacking libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+Selecting previously unselected package librtmp1:amd64.
+Preparing to unpack .../27-librtmp1_2.4+20151223.gitfa8646d.1-2+b5_amd64.deb ...
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+Selecting previously unselected package libssh2-1t64:amd64.
+Preparing to unpack .../28-libssh2-1t64_1.11.1-1+deb13u2_amd64.deb ...
+Unpacking libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+Selecting previously unselected package libcurl3t64-gnutls:amd64.
+Preparing to unpack .../29-libcurl3t64-gnutls_8.14.1-2+deb13u7_amd64.deb ...
+Unpacking libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+Selecting previously unselected package liberror-perl.
+Preparing to unpack .../30-liberror-perl_0.17030-1_all.deb ...
+Unpacking liberror-perl (0.17030-1) ...
+Selecting previously unselected package git-man.
+Preparing to unpack .../31-git-man_1%3a2.47.3-0+deb13u1_all.deb ...
+Unpacking git-man (1:2.47.3-0+deb13u1) ...
+Collecting lm-format-enforcer<0.11,>=0.10.9 (from vllm==0.6.4.post1)
+Selecting previously unselected package git.
+Preparing to unpack .../32-git_1%3a2.47.3-0+deb13u1_amd64.deb ...
+Unpacking git (1:2.47.3-0+deb13u1) ...
+  Downloading lm_format_enforcer-0.10.12-py3-none-any.whl.metadata (17 kB)
+Selecting previously unselected package libldap-common.
+Preparing to unpack .../33-libldap-common_2.6.10+dfsg-1_all.deb ...
+Unpacking libldap-common (2.6.10+dfsg-1) ...
+Selecting previously unselected package libsasl2-modules:amd64.
+Preparing to unpack .../34-libsasl2-modules_2.1.28+dfsg1-9_amd64.deb ...
+Unpacking libsasl2-modules:amd64 (2.1.28+dfsg1-9) ...
+Selecting previously unselected package libxau6:amd64.
+Preparing to unpack .../35-libxau6_1%3a1.0.11-1_amd64.deb ...
+Unpacking libxau6:amd64 (1:1.0.11-1) ...
+Selecting previously unselected package libxdmcp6:amd64.
+Preparing to unpack .../36-libxdmcp6_1%3a1.1.5-1_amd64.deb ...
+Unpacking libxdmcp6:amd64 (1:1.1.5-1) ...
+Selecting previously unselected package libxcb1:amd64.
+Preparing to unpack .../37-libxcb1_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb1:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libx11-data.
+Preparing to unpack .../38-libx11-data_2%3a1.8.12-1_all.deb ...
+Unpacking libx11-data (2:1.8.12-1) ...
+Collecting outlines<0.1,>=0.0.43 (from vllm==0.6.4.post1)
+  Downloading outlines-0.0.46-py3-none-any.whl.metadata (15 kB)
+Collecting partial-json-parser (from vllm==0.6.4.post1)
+  Downloading partial_json_parser-0.2.1.1.post7-py3-none-any.whl.metadata (6.1 kB)
+Selecting previously unselected package libx11-6:amd64.
+Preparing to unpack .../39-libx11-6_2%3a1.8.12-1_amd64.deb ...
+Unpacking libx11-6:amd64 (2:1.8.12-1) ...
+Selecting previously unselected package libxext6:amd64.
+Preparing to unpack .../40-libxext6_2%3a1.3.4-1+b3_amd64.deb ...
+Unpacking libxext6:amd64 (2:1.3.4-1+b3) ...
+Selecting previously unselected package libxmuu1:amd64.
+Preparing to unpack .../41-libxmuu1_2%3a1.1.3-3+b4_amd64.deb ...
+Unpacking libxmuu1:amd64 (2:1.1.3-3+b4) ...
+Selecting previously unselected package publicsuffix.
+Preparing to unpack .../42-publicsuffix_20250328.1952-0.1_all.deb ...
+Unpacking publicsuffix (20250328.1952-0.1) ...
+Selecting previously unselected package xauth.
+Preparing to unpack .../43-xauth_1%3a1.1.2-1.1_amd64.deb ...
+Unpacking xauth (1:1.1.2-1.1) ...
+Setting up libexpat1:amd64 (2.9.0-1~deb13u1) ...
+Setting up libxau6:amd64 (1:1.0.11-1) ...
+Setting up libxdmcp6:amd64 (1:1.1.5-1) ...
+Setting up libkeyutils1:amd64 (1.6.3-6) ...
+Setting up libxcb1:amd64 (1.17.0-2+b1) ...
+Setting up libcbor0.10:amd64 (0.10.2-2) ...
+Setting up libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+Setting up libedit2:amd64 (3.1-20250104-1) ...
+Setting up libsasl2-modules:amd64 (2.1.28+dfsg1-9) ...
+Setting up libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+Setting up less (668-1) ...
+Collecting pyzmq (from vllm==0.6.4.post1)
+  Downloading pyzmq-27.3.0-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting msgspec (from vllm==0.6.4.post1)
+  Downloading msgspec-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+Collecting gguf==0.10.0 (from vllm==0.6.4.post1)
+  Downloading gguf-0.10.0-py3-none-any.whl.metadata (3.5 kB)
+Collecting importlib-metadata (from vllm==0.6.4.post1)
+  Downloading importlib_metadata-10.2.0-py3-none-any.whl.metadata (4.6 kB)
+Collecting mistral-common>=1.5.0 (from mistral-common[opencv]>=1.5.0->vllm==0.6.4.post1)
+  Downloading mistral_common-1.13.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting einops (from vllm==0.6.4.post1)
+  Downloading einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+Collecting compressed-tensors==0.8.0 (from vllm==0.6.4.post1)
+  Downloading compressed_tensors-0.8.0-py3-none-any.whl.metadata (6.8 kB)
+Setting up krb5-locales (1.21.3-5+deb13u2) ...
+Setting up libcom-err2:amd64 (1.47.2-3+b12) ...
+Setting up libldap-common (2.6.10+dfsg-1) ...
+Setting up libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+Setting up liberror-perl (0.17030-1) ...
+Setting up libx11-data (2:1.8.12-1) ...
+Setting up libp11-kit0:amd64 (0.25.5-3) ...
+Setting up libunistring5:amd64 (1.3-2) ...
+Setting up libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+Setting up libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+Setting up libnghttp3-9:amd64 (1.8.0-1) ...
+Setting up libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+Setting up git-man (1:2.47.3-0+deb13u1) ...
+Setting up libx11-6:amd64 (2:1.8.12-1) ...
+Setting up libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+Setting up libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+Setting up libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+Setting up libfido2-1:amd64 (1.15.0-1+b1) ...
+Setting up publicsuffix (20250328.1952-0.1) ...
+Setting up libldap2:amd64 (2.6.10+dfsg-1) ...
+Setting up libxmuu1:amd64 (2:1.1.3-3+b4) ...
+Setting up libxext6:amd64 (2:1.3.4-1+b3) ...
+Setting up libidn2-0:amd64 (2.3.8-2) ...
+Setting up libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+Setting up xauth (1:1.1.2-1.1) ...
+Setting up libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+Setting up openssh-client (1:10.0p1-7+deb13u4) ...
+Setting up libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+Setting up libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+Setting up libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+Setting up git (1:2.47.3-0+deb13u1) ...
+Processing triggers for libc-bin (2.41-12+deb13u4) ...
+Collecting ray>=2.9 (from vllm==0.6.4.post1)
+  Downloading ray-2.60.1-cp311-cp311-manylinux2014_x86_64.whl.metadata (23 kB)
+Collecting nvidia-ml-py>=12.560.30 (from vllm==0.6.4.post1)
+  Downloading nvidia_ml_py-13.615.71-py3-none-any.whl.metadata (9.7 kB)
+Collecting torch==2.5.1 (from vllm==0.6.4.post1)
+  Downloading torch-2.5.1-cp311-cp311-manylinux1_x86_64.whl.metadata (28 kB)
+Collecting torchvision==0.20.1 (from vllm==0.6.4.post1)
+  Downloading torchvision-0.20.1-cp311-cp311-manylinux1_x86_64.whl.metadata (6.1 kB)
+Collecting xformers==0.0.28.post3 (from vllm==0.6.4.post1)
+  Downloading xformers-0.0.28.post3-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (1.0 kB)
+Collecting fastapi!=0.113.*,!=0.114.0,>=0.107.0 (from vllm==0.6.4.post1)
+  Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+Collecting networkx (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.4.127 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-runtime-cu12==12.4.127 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-cupti-cu12==12.4.127 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cudnn-cu12==9.1.0.70 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cublas-cu12==12.4.5.8 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cufft-cu12==11.2.1.3 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-curand-cu12==10.3.5.147 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cusolver-cu12==11.6.1.9 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cusparse-cu12==12.3.1.170 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-nccl-cu12==2.21.5 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx-cu12==12.4.127 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-nvjitlink-cu12==12.4.127 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting triton==3.1.0 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading triton-3.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.3 kB)
+Collecting sympy==1.13.1 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.5.1->vllm==0.6.4.post1)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting interegular>=0.3.2 (from lm-format-enforcer<0.11,>=0.10.9->vllm==0.6.4.post1)
+  Downloading interegular-0.3.3-py37-none-any.whl.metadata (3.0 kB)
+Collecting lark (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading lark-1.3.1-py3-none-any.whl.metadata (1.8 kB)
+Collecting nest-asyncio (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading nest_asyncio-1.6.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting cloudpickle (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting diskcache (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading diskcache-5.6.3-py3-none-any.whl.metadata (20 kB)
+Saving image...
+Collecting numba (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading numba-0.68.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (2.8 kB)
+Collecting referencing (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting jsonschema (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting datasets (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading datasets-5.2.0-py3-none-any.whl.metadata (24 kB)
+Collecting pycountry (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading pycountry-26.2.16-py3-none-any.whl.metadata (12 kB)
+Collecting pyairports (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading pyairports-0.0.1.tar.gz (3.1 kB)
+  Installing build dependencies: started
+Image saved, took 492.23ms
+
+Built image im-zPcPkfLp7kqDrp6oievTDd in 7.10s
+
+
+Building image im-byJzt6U2dRAPYMl6NCTgA3
+  Installing build dependencies: finished with status 'done'
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install accelerate==1.1.1 hf_transfer==0.1.8 huggingface_hub==0.26.5 numpy==1.26.4 pandas==2.2.3 pyarrow==18.1.0 scikit-learn==1.5.2 torch==2.5.1 transformers==4.46.3
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting starlette>=1.6.0 (from fastapi!=0.113.*,!=0.114.0,>=0.107.0->vllm==0.6.4.post1)
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting anyio>=4.1.0 (from fastapi!=0.113.*,!=0.114.0,>=0.107.0->vllm==0.6.4.post1)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi!=0.113.*,!=0.114.0,>=0.107.0->vllm==0.6.4.post1)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi!=0.113.*,!=0.114.0,>=0.107.0->vllm==0.6.4.post1)
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting opentelemetry-api>=1.44.0 (from fastapi!=0.113.*,!=0.114.0,>=0.107.0->vllm==0.6.4.post1)
+  Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+Collecting idna>=2.8 (from anyio>=4.1.0->fastapi!=0.113.*,!=0.114.0,>=0.107.0->vllm==0.6.4.post1)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting pydantic-extra-types>=2.10.5 (from pydantic-extra-types[pycountry]>=2.10.5->mistral-common>=1.5.0->mistral-common[opencv]>=1.5.0->vllm==0.6.4.post1)
+  Downloading pydantic_extra_types-2.11.1-py3-none-any.whl.metadata (4.2 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.9->vllm==0.6.4.post1)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting accelerate==1.1.1
+  Downloading accelerate-1.1.1-py3-none-any.whl.metadata (19 kB)
+Collecting hf_transfer==0.1.8
+  Downloading hf_transfer-0.1.8-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.7 kB)
+Collecting huggingface_hub==0.26.5
+  Downloading huggingface_hub-0.26.5-py3-none-any.whl.metadata (13 kB)
+Collecting numpy==1.26.4
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting pandas==2.2.3
+  Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+Collecting pyarrow==18.1.0
+  Downloading pyarrow-18.1.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+Collecting scikit-learn==1.5.2
+  Downloading scikit_learn-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (13 kB)
+Collecting torch==2.5.1
+  Downloading torch-2.5.1-cp311-cp311-manylinux1_x86_64.whl.metadata (28 kB)
+Collecting transformers==4.46.3
+  Downloading transformers-4.46.3-py3-none-any.whl.metadata (44 kB)
+Requirement already satisfied: packaging>=20.0 in ./usr/local/lib/python3.11/site-packages (from accelerate==1.1.1) (26.3)
+Collecting psutil (from accelerate==1.1.1)
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.9->vllm==0.6.4.post1)
+Collecting pyyaml (from accelerate==1.1.1)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting safetensors>=0.4.3 (from accelerate==1.1.1)
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting filelock (from huggingface_hub==0.26.5)
+  Downloading filelock-4.3.2-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=2023.5.0 (from huggingface_hub==0.26.5)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting requests (from huggingface_hub==0.26.5)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tqdm>=4.42.1 (from huggingface_hub==0.26.5)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting typing-extensions>=3.7.4.3 (from huggingface_hub==0.26.5)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.2.3)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+  Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting attrs>=22.2.0 (from jsonschema->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting pytz>=2020.1 (from pandas==2.2.3)
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas==2.2.3)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting scipy>=1.6.0 (from scikit-learn==1.5.2)
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting joblib>=1.2.0 (from scikit-learn==1.5.2)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.5.2)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting networkx (from torch==2.5.1)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch==2.5.1)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.4.127 (from torch==2.5.1)
+  Downloading nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-runtime-cu12==12.4.127 (from torch==2.5.1)
+  Downloading nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-cupti-cu12==12.4.127 (from torch==2.5.1)
+  Downloading nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting opencv-python-headless>=4.0.0 (from mistral-common[opencv]>=1.5.0->vllm==0.6.4.post1)
+  Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (20 kB)
+Collecting httpx2<3,>=2.12.0 (from openai>=1.45.0->vllm==0.6.4.post1)
+  Downloading httpx2-2.17.0-py3-none-any.whl.metadata (12 kB)
+Collecting nvidia-cudnn-cu12==9.1.0.70 (from torch==2.5.1)
+  Downloading nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cublas-cu12==12.4.5.8 (from torch==2.5.1)
+  Downloading nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cufft-cu12==11.2.1.3 (from torch==2.5.1)
+  Downloading nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-curand-cu12==10.3.5.147 (from torch==2.5.1)
+  Downloading nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cusolver-cu12==11.6.1.9 (from torch==2.5.1)
+  Downloading nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cusparse-cu12==12.3.1.170 (from torch==2.5.1)
+  Downloading nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-nccl-cu12==2.21.5 (from torch==2.5.1)
+  Downloading nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx-cu12==12.4.127 (from torch==2.5.1)
+  Downloading nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-nvjitlink-cu12==12.4.127 (from torch==2.5.1)
+  Downloading nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting triton==3.1.0 (from torch==2.5.1)
+  Downloading triton-3.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.3 kB)
+Collecting sympy==1.13.1 (from torch==2.5.1)
+  Downloading sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+Collecting jiter<1,>=0.16.0 (from openai>=1.45.0->vllm==0.6.4.post1)
+  Downloading jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting sniffio (from openai>=1.45.0->vllm==0.6.4.post1)
+  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting httpcore2==2.17.0 (from httpx2<3,>=2.12.0->openai>=1.45.0->vllm==0.6.4.post1)
+  Downloading httpcore2-2.17.0-py3-none-any.whl.metadata (29 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.12.0->openai>=1.45.0->vllm==0.6.4.post1)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.17.0->httpx2<3,>=2.12.0->openai>=1.45.0->vllm==0.6.4.post1)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+INFO: pip is looking at multiple versions of opencv-python-headless to determine which version is compatible with other requirements. This could take a while.
+Collecting opencv-python-headless>=4.0.0 (from mistral-common[opencv]>=1.5.0->vllm==0.6.4.post1)
+  Downloading opencv_python_headless-5.0.0.93-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Downloading opencv_python_headless-4.14.0.94-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Downloading opencv_python_headless-4.13.0.92-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Downloading opencv_python_headless-4.13.0.90-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Downloading opencv_python_headless-4.12.0.88-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (19 kB)
+  Downloading opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+Collecting click>=7.0 (from ray>=2.9->vllm==0.6.4.post1)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting regex!=2019.12.17 (from transformers==4.46.3)
+Collecting msgpack<2.0.0,>=1.0.0 (from ray>=2.9->vllm==0.6.4.post1)
+  Downloading msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting charset_normalizer<4,>=2 (from requests->huggingface_hub==0.26.5)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting urllib3<3,>=1.26 (from requests->huggingface_hub==0.26.5)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->huggingface_hub==0.26.5)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+  Downloading regex-2026.11.30-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting tokenizers<0.21,>=0.20 (from transformers==4.46.3)
+  Downloading tokenizers-0.20.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.5.1)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.2.0->scikit-learn==1.5.2)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.5.1)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting charset_normalizer<4,>=2 (from requests->huggingface_hub==0.26.5)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests->huggingface_hub==0.26.5)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests->huggingface_hub==0.26.5)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->huggingface_hub==0.26.5)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Downloading accelerate-1.1.1-py3-none-any.whl (333 kB)
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 916.9 MB/s  0:00:00
+Downloading hf_transfer-0.1.8-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 127.8 MB/s  0:00:00
+Downloading huggingface_hub-0.26.5-py3-none-any.whl (447 kB)
+Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 1.5 GB/s  0:00:00
+Downloading pyarrow-18.1.0-cp311-cp311-manylinux_2_28_x86_64.whl (40.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.1/40.1 MB 1.3 GB/s  0:00:00
+Downloading scikit_learn-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.3/13.3 MB 1.1 GB/s  0:00:00
+Downloading torch-2.5.1-cp311-cp311-manylinux1_x86_64.whl (906.5 MB)
+Collecting regex (from tiktoken>=0.6.0->vllm==0.6.4.post1)
+  Downloading regex-2026.11.30-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+INFO: pip is looking at multiple versions of transformers to determine which version is compatible with other requirements. This could take a while.
+Collecting transformers>=4.45.2 (from vllm==0.6.4.post1)
+  Downloading transformers-5.24.0-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.23.0-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.22.2-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.22.1-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.22.0-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.21.1-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.21.0-py3-none-any.whl.metadata (31 kB)
+INFO: pip is still looking at multiple versions of transformers to determine which version is compatible with other requirements. This could take a while.
+  Downloading transformers-5.20.2-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.20.1-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.20.0-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.19.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.18.0-py3-none-any.whl.metadata (32 kB)
+INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+  Downloading transformers-5.17.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.16.1-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.16.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.15.1-py3-none-any.whl.metadata (32 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 906.5/906.5 MB 1.5 GB/s  0:00:00
+Downloading transformers-4.46.3-py3-none-any.whl (10.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.0/10.0 MB 1.5 GB/s  0:00:00
+Downloading nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl (363.4 MB)
+  Downloading transformers-5.15.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.14.1-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.14.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.13.1-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.13.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.12.1-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.12.0-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.11.0-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.10.4-py3-none-any.whl.metadata (33 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 363.4/363.4 MB 1.5 GB/s  0:00:00
+Downloading nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (13.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.8/13.8 MB 1.2 GB/s  0:00:00
+Downloading nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (24.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.6/24.6 MB 1.5 GB/s  0:00:00
+Downloading nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (883 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 883.7/883.7 kB 1.1 GB/s  0:00:00
+Downloading nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl (664.8 MB)
+  Downloading transformers-5.10.2-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.10.1-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.9.0-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.8.1-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.8.0-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.7.0-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.6.2-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.6.1-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.6.0-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.5.4-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.5.3-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.5.2-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.5.1-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.5.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.4.0-py3-none-any.whl.metadata (32 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 664.8/664.8 MB 1.5 GB/s  0:00:00
+Downloading nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl (211.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 211.5/211.5 MB 1.4 GB/s  0:00:00
+Downloading nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl (56.3 MB)
+  Downloading transformers-5.3.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.2.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.1.0-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.0.0-py3-none-any.whl.metadata (37 kB)
+  Downloading transformers-4.57.6-py3-none-any.whl.metadata (43 kB)
+  Downloading transformers-4.57.5-py3-none-any.whl.metadata (43 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 MB 1.5 GB/s  0:00:00
+Downloading nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl (127.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 MB 1.3 GB/s  0:00:00
+Downloading nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl (207.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 207.5/207.5 MB 1.3 GB/s  0:00:00
+Downloading nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl (188.7 MB)
+  Downloading transformers-4.57.4-py3-none-any.whl.metadata (43 kB)
+  Downloading transformers-4.57.3-py3-none-any.whl.metadata (43 kB)
+  Downloading transformers-4.57.2-py3-none-any.whl.metadata (43 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 188.7/188.7 MB 1.4 GB/s  0:00:00
+Downloading nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (21.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 21.1/21.1 MB 875.3 MB/s  0:00:00
+Downloading nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (99 kB)
+Downloading sympy-1.13.1-py3-none-any.whl (6.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 555.3 MB/s  0:00:00
+Downloading triton-3.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (209.5 MB)
+  Downloading transformers-4.57.1-py3-none-any.whl.metadata (43 kB)
+  Downloading transformers-4.56.2-py3-none-any.whl.metadata (40 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 209.5/209.5 MB 936.0 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 146.9 MB/s  0:00:00
+Downloading tokenizers-0.20.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 324.7 MB/s  0:00:00
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 305.4 MB/s  0:00:00
+Downloading regex-2026.11.30-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (813 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 813.5/813.5 kB 304.6 MB/s  0:00:00
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 808.8 MB/s  0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading filelock-4.3.2-py3-none-any.whl (244 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 319.8 MB/s  0:00:00
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+  Downloading transformers-4.56.1-py3-none-any.whl.metadata (42 kB)
+  Downloading transformers-4.56.0-py3-none-any.whl.metadata (40 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+  Downloading transformers-4.55.4-py3-none-any.whl.metadata (41 kB)
+  Downloading transformers-4.55.3-py3-none-any.whl.metadata (41 kB)
+  Downloading transformers-4.55.2-py3-none-any.whl.metadata (41 kB)
+  Downloading transformers-4.55.1-py3-none-any.whl.metadata (41 kB)
+  Downloading transformers-4.55.0-py3-none-any.whl.metadata (39 kB)
+  Downloading transformers-4.54.1-py3-none-any.whl.metadata (41 kB)
+  Downloading transformers-4.54.0-py3-none-any.whl.metadata (41 kB)
+  Downloading transformers-4.53.3-py3-none-any.whl.metadata (40 kB)
+  Downloading transformers-4.53.2-py3-none-any.whl.metadata (40 kB)
+  Downloading transformers-4.53.1-py3-none-any.whl.metadata (40 kB)
+  Downloading transformers-4.53.0-py3-none-any.whl.metadata (39 kB)
+  Downloading transformers-4.52.4-py3-none-any.whl.metadata (38 kB)
+  Downloading transformers-4.52.3-py3-none-any.whl.metadata (40 kB)
+  Downloading transformers-4.52.2-py3-none-any.whl.metadata (40 kB)
+  Downloading transformers-4.52.1-py3-none-any.whl.metadata (38 kB)
+  Downloading transformers-4.51.3-py3-none-any.whl.metadata (38 kB)
+  Downloading transformers-4.51.2-py3-none-any.whl.metadata (38 kB)
+  Downloading transformers-4.51.1-py3-none-any.whl.metadata (38 kB)
+  Downloading transformers-4.51.0-py3-none-any.whl.metadata (38 kB)
+  Downloading transformers-4.50.3-py3-none-any.whl.metadata (39 kB)
+Collecting tokenizers>=0.19.1 (from vllm==0.6.4.post1)
+  Downloading tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+Collecting safetensors>=0.4.3 (from transformers>=4.45.2->vllm==0.6.4.post1)
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp->vllm==0.6.4.post1)
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp->vllm==0.6.4.post1)
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp->vllm==0.6.4.post1)
+  Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp->vllm==0.6.4.post1)
+  Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp->vllm==0.6.4.post1)
+  Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Installing collected packages: pytz, mpmath, urllib3, tzdata, typing-extensions, tqdm, threadpoolctl, sympy, safetensors, regex, pyyaml, pyarrow, psutil, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufft-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, MarkupSafe, idna, hf_transfer, fsspec, filelock, cloudpickle, charset_normalizer, certifi, triton, scipy, requests, python-dateutil, nvidia-cusparse-cu12, nvidia-cudnn-cu12, joblib, jinja2, scikit-learn, pandas, nvidia-cusolver-cu12, huggingface_hub, torch, tokenizers, transformers, accelerate
+Collecting yarl<2.0,>=1.25.1 (from aiohttp->vllm==0.6.4.post1)
+  Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Collecting pyarrow>=24.0.0 (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting dill<0.4.2,>=0.3.0 (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Collecting pandas (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting xxhash (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+Collecting multiprocess<0.70.20 (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading multiprocess-0.70.19-py311-none-any.whl.metadata (7.5 kB)
+INFO: pip is looking at multiple versions of datasets to determine which version is compatible with other requirements. This could take a while.
+Collecting datasets (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading datasets-5.1.0-py3-none-any.whl.metadata (24 kB)
+Collecting fsspec>=2023.5.0 (from huggingface_hub==0.26.5)
+  Downloading fsspec-2026.7.0-py3-none-any.whl.metadata (10 kB)
+Collecting datasets (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading datasets-5.0.1-py3-none-any.whl.metadata (23 kB)
+Collecting httpx<1.0.0 (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting fsspec>=2023.5.0 (from huggingface_hub==0.26.5)
+  Downloading fsspec-2026.6.0-py3-none-any.whl.metadata (10 kB)
+Collecting httpcore==1.* (from httpx<1.0.0->datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting zipp>=3.20 (from importlib-metadata->vllm==0.6.4.post1)
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting lazy-importer>=0.1 (from importlib-metadata->vllm==0.6.4.post1)
+  Downloading lazy_importer-0.1.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.5.1->vllm==0.6.4.post1)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting llvmlite<0.51,>=0.50.0dev0 (from numba->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading llvmlite-0.50.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+INFO: pip is looking at multiple versions of pandas to determine which version is compatible with other requirements. This could take a while.
+Collecting pandas (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+  Downloading pandas-3.1.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+  Downloading pandas-3.0.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+Collecting python-dateutil>=2.8.2 (from pandas->datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.8.2->pandas->datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting httptools>=0.8.0 (from uvicorn[standard]->vllm==0.6.4.post1)
+  Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+Collecting python-dotenv>=0.13 (from uvicorn[standard]->vllm==0.6.4.post1)
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting uvloop>=0.15.1 (from uvicorn[standard]->vllm==0.6.4.post1)
+  Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+Collecting watchfiles>=0.20 (from uvicorn[standard]->vllm==0.6.4.post1)
+  Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+Collecting websockets>=13.0 (from uvicorn[standard]->vllm==0.6.4.post1)
+  Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+Downloading hf_transfer-0.1.8-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 4.0 MB/s  0:00:00
+Downloading huggingface_hub-0.26.5-py3-none-any.whl (447 kB)
+Downloading vllm-0.6.4.post1-cp38-abi3-manylinux1_x86_64.whl (198.9 MB)
+
+Successfully installed MarkupSafe-3.0.4 accelerate-1.1.1 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 filelock-4.3.2 fsspec-2026.9.0 hf_transfer-0.1.8 huggingface_hub-0.26.5 idna-3.20 jinja2-3.1.6 joblib-1.6.0 mpmath-1.3.0 networkx-3.6.1 numpy-1.26.4 nvidia-cublas-cu12-12.4.5.8 nvidia-cuda-cupti-cu12-12.4.127 nvidia-cuda-nvrtc-cu12-12.4.127 nvidia-cuda-runtime-cu12-12.4.127 nvidia-cudnn-cu12-9.1.0.70 nvidia-cufft-cu12-11.2.1.3 nvidia-curand-cu12-10.3.5.147 nvidia-cusolver-cu12-11.6.1.9 nvidia-cusparse-cu12-12.3.1.170 nvidia-nccl-cu12-2.21.5 nvidia-nvjitlink-cu12-12.4.127 nvidia-nvtx-cu12-12.4.127 pandas-2.2.3 psutil-7.2.2 pyarrow-18.1.0 python-dateutil-4.0.0 pytz-2026.6 pyyaml-6.0.4 regex-2026.11.30 requests-2.34.2 safetensors-0.8.0 scikit-learn-1.5.2 scipy-1.17.1 sympy-1.13.1 threadpoolctl-3.8.0 tokenizers-0.20.3 torch-2.5.1 tqdm-4.70.1 transformers-4.46.3 triton-3.1.0 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 4.54s
+
+Built image im-byJzt6U2dRAPYMl6NCTgA3 in 60.76s
+
+
+Building image im-nnk5nUAnq6DeDFu4H5QWGU
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install git+https://github.com/IBM/activation-steering@52be60235ee309b46c49d6d5877f36e20c52e6ab
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting git+https://github.com/IBM/activation-steering@52be60235ee309b46c49d6d5877f36e20c52e6ab
+  Cloning https://github.com/IBM/activation-steering (to revision 52be60235ee309b46c49d6d5877f36e20c52e6ab) to ./tmp/pip-req-build-8_g1hlh3
+  Running command git clone --filter=blob:none --quiet https://github.com/IBM/activation-steering /tmp/pip-req-build-8_g1hlh3
+  Running command git rev-parse -q --verify '52be60235ee309b46c49d6d5877f36e20c52e6ab^{commit}'
+  52be60235ee309b46c49d6d5877f36e20c52e6ab
+  Resolved https://github.com/IBM/activation-steering to commit 52be60235ee309b46c49d6d5877f36e20c52e6ab
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting accelerate<0.32.0,>=0.31.0 (from activation_steering==0.1.0)
+  Downloading accelerate-0.31.0-py3-none-any.whl.metadata (19 kB)
+Collecting einops<0.9.0,>=0.8.0 (from activation_steering==0.1.0)
+  Downloading einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+Collecting gguf<0.7.0,>=0.6.0 (from activation_steering==0.1.0)
+  Downloading gguf-0.6.0-py3-none-any.whl.metadata (3.2 kB)
+Collecting matplotlib<4.0.0,>=3.9.0 (from activation_steering==0.1.0)
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+Requirement already satisfied: numpy<2.0.0,>=1.26.4 in ./usr/local/lib/python3.11/site-packages (from activation_steering==0.1.0) (1.26.4)
+Collecting rich<14.0.0,>=13.7.1 (from activation_steering==0.1.0)
+  Downloading rich-13.9.4-py3-none-any.whl.metadata (18 kB)
+Requirement already satisfied: scikit-learn<2.0.0,>=1.5.0 in ./usr/local/lib/python3.11/site-packages (from activation_steering==0.1.0) (1.5.2)
+Requirement already satisfied: torch<3.0.0,>=2.3.1 in ./usr/local/lib/python3.11/site-packages (from activation_steering==0.1.0) (2.5.1)
+Requirement already satisfied: tqdm<5.0.0,>=4.66.4 in ./usr/local/lib/python3.11/site-packages (from activation_steering==0.1.0) (4.70.1)
+Requirement already satisfied: transformers<5.0.0,>=4.41.2 in ./usr/local/lib/python3.11/site-packages (from activation_steering==0.1.0) (4.46.3)
+Requirement already satisfied: packaging>=20.0 in ./usr/local/lib/python3.11/site-packages (from accelerate<0.32.0,>=0.31.0->activation_steering==0.1.0) (26.3)
+Requirement already satisfied: psutil in ./usr/local/lib/python3.11/site-packages (from accelerate<0.32.0,>=0.31.0->activation_steering==0.1.0) (7.2.2)
+Requirement already satisfied: pyyaml in ./usr/local/lib/python3.11/site-packages (from accelerate<0.32.0,>=0.31.0->activation_steering==0.1.0) (6.0.4)
+Requirement already satisfied: huggingface-hub in ./usr/local/lib/python3.11/site-packages (from accelerate<0.32.0,>=0.31.0->activation_steering==0.1.0) (0.26.5)
+Requirement already satisfied: safetensors>=0.3.1 in ./usr/local/lib/python3.11/site-packages (from accelerate<0.32.0,>=0.31.0->activation_steering==0.1.0) (0.8.0)
+Collecting contourpy>=1.0.1 (from matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pillow>=9 (from matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Requirement already satisfied: python-dateutil>=2.7 in ./usr/local/lib/python3.11/site-packages (from matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0) (4.0.0)
+Collecting markdown-it-py>=2.2.0 (from rich<14.0.0,>=13.7.1->activation_steering==0.1.0)
+  Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich<14.0.0,>=13.7.1->activation_steering==0.1.0)
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: scipy>=1.6.0 in ./usr/local/lib/python3.11/site-packages (from scikit-learn<2.0.0,>=1.5.0->activation_steering==0.1.0) (1.17.1)
+Requirement already satisfied: joblib>=1.2.0 in ./usr/local/lib/python3.11/site-packages (from scikit-learn<2.0.0,>=1.5.0->activation_steering==0.1.0) (1.6.0)
+Requirement already satisfied: threadpoolctl>=3.1.0 in ./usr/local/lib/python3.11/site-packages (from scikit-learn<2.0.0,>=1.5.0->activation_steering==0.1.0) (3.8.0)
+Requirement already satisfied: filelock in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (4.3.2)
+Requirement already satisfied: typing-extensions>=4.8.0 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (4.16.0)
+Requirement already satisfied: networkx in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (3.6.1)
+Requirement already satisfied: jinja2 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (3.1.6)
+Requirement already satisfied: fsspec in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (2026.9.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (12.4.127)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (12.4.127)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (12.4.127)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.4.5.8 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (12.4.5.8)
+Requirement already satisfied: nvidia-cufft-cu12==11.2.1.3 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (11.2.1.3)
+Requirement already satisfied: nvidia-curand-cu12==10.3.5.147 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (10.3.5.147)
+Requirement already satisfied: nvidia-cusolver-cu12==11.6.1.9 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (11.6.1.9)
+Requirement already satisfied: nvidia-cusparse-cu12==12.3.1.170 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (12.3.1.170)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (2.21.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (12.4.127)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (12.4.127)
+Requirement already satisfied: triton==3.1.0 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (3.1.0)
+Requirement already satisfied: sympy==1.13.1 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (1.13.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./usr/local/lib/python3.11/site-packages (from sympy==1.13.1->torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (1.3.0)
+Requirement already satisfied: regex!=2019.12.17 in ./usr/local/lib/python3.11/site-packages (from transformers<5.0.0,>=4.41.2->activation_steering==0.1.0) (2026.11.30)
+Requirement already satisfied: requests in ./usr/local/lib/python3.11/site-packages (from transformers<5.0.0,>=4.41.2->activation_steering==0.1.0) (2.34.2)
+Requirement already satisfied: tokenizers<0.21,>=0.20 in ./usr/local/lib/python3.11/site-packages (from transformers<5.0.0,>=4.41.2->activation_steering==0.1.0) (0.20.3)
+Requirement already satisfied: cloudpickle>=3.0 in ./usr/local/lib/python3.11/site-packages (from joblib>=1.2.0->scikit-learn<2.0.0,>=1.5.0->activation_steering==0.1.0) (3.1.3)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich<14.0.0,>=13.7.1->activation_steering==0.1.0)
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Requirement already satisfied: tzdata in ./usr/local/lib/python3.11/site-packages (from python-dateutil>=2.7->matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0) (2026.6)
+Requirement already satisfied: MarkupSafe>=2.0 in ./usr/local/lib/python3.11/site-packages (from jinja2->torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (3.0.4)
+Requirement already satisfied: charset_normalizer<4,>=2 in ./usr/local/lib/python3.11/site-packages (from requests->transformers<5.0.0,>=4.41.2->activation_steering==0.1.0) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in ./usr/local/lib/python3.11/site-packages (from requests->transformers<5.0.0,>=4.41.2->activation_steering==0.1.0) (3.20)
+Requirement already satisfied: urllib3<3,>=1.26 in ./usr/local/lib/python3.11/site-packages (from requests->transformers<5.0.0,>=4.41.2->activation_steering==0.1.0) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in ./usr/local/lib/python3.11/site-packages (from requests->transformers<5.0.0,>=4.41.2->activation_steering==0.1.0) (2026.11.20)
+Downloading accelerate-0.31.0-py3-none-any.whl (309 kB)
+Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+Downloading gguf-0.6.0-py3-none-any.whl (23 kB)
+Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 512.7 MB/s  0:00:00
+Downloading rich-13.9.4-py3-none-any.whl (242 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 233.8 MB/s  0:00:00
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 560.5 MB/s  0:00:00
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 252.7 MB/s  0:00:00
+Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 502.7 MB/s  0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Building wheels for collected packages: activation_steering
+  Building wheel for activation_steering (pyproject.toml): started
+  Building wheel for activation_steering (pyproject.toml): finished with status 'done'
+  Created wheel for activation_steering: filename=activation_steering-0.1.0-py3-none-any.whl size=30600 sha256=87ce4b9c4257dd78075a3c86be5dfb977e25d644b1ea72443f0be535114586d7
+  Stored in directory: /tmp/pip-ephem-wheel-cache-a_k7lxdr/wheels/09/41/71/18bae88f30e78d49ab849c1f6260cb6de685eb374de58f33fc
+Successfully built activation_steering
+Installing collected packages: pyparsing, pygments, pillow, mdurl, kiwisolver, gguf, fonttools, einops, cycler, contourpy, matplotlib, markdown-it-py, rich, accelerate, activation_steering
+  Attempting uninstall: accelerate
+    Found existing installation: accelerate 1.1.1
+    Uninstalling accelerate-1.1.1:
+      Successfully uninstalled accelerate-1.1.1
+
+Successfully installed accelerate-0.31.0 activation_steering-0.1.0 contourpy-1.3.3 cycler-0.12.1 einops-0.8.2 fonttools-4.69.1 gguf-0.6.0 kiwisolver-1.5.1 markdown-it-py-4.3.0 matplotlib-3.11.2 mdurl-0.1.2 pillow-13.0.0 pygments-2.21.0 pyparsing-3.3.3 rich-13.9.4
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 1.51s
+
+Built image im-nnk5nUAnq6DeDFu4H5QWGU in 10.34s
+
+
+Building image im-R37V3zlxEfy0mJqp4rokUE
+
+=> Step 0: FROM base
+
+=> Step 1: ENV HF_HOME=/vol/hf
+
+=> Step 2: ENV HF_HUB_ENABLE_HF_TRANSFER=1
+
+=> Step 3: ENV TOKENIZERS_PARALLELISM=false
+Saving image...
+Image saved, took 668.02ms
+
+Built image im-R37V3zlxEfy0mJqp4rokUE in 2.20s
+
+
+Stopping app - uncaught exception raised locally: InvalidError('Please add a payment method to use A100-80GB GPU functions.').
+Error: Please add a payment method to use A100-80GB GPU functions.

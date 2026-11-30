@@ -54,18 +54,19 @@ def _rows(name: str):
 
 @app.function(image=steer_image, gpu=GPU, volumes={"/vol": vol}, secrets=[hf_secret], timeout=60*60)
 def extract_vector(model_key: str, method: str = "pca_pairwise", accumulate: str = "suffix-only",
-                   pairing: str = "cast", seed: int = 0, prefer_fallback: bool = False) -> dict:
+                   pairing: str = "cast", seed: int = 0, prefer_fallback: bool = False,
+                   extract_dtype: str = "float16") -> dict:
     import sys; sys.path.insert(0, "/root")
     from steer_repro.generate import load_model
     from steer_repro.steering import extract_vector as _extract, save_vector
-    model, tok, mid = load_model(model_key, prefer_fallback)
+    model, tok, mid = load_model(model_key, prefer_fallback, dtype=extract_dtype)
     qs = [r["instruction"] for r in _rows("alpaca_steer_100" if seed == 0 else f"alpaca_steer_100_seed{seed}")]
     suffixes = json.load(open("/root/data/processed/suffixes.json"))
     t0 = time.time()
     vec = _extract(model, tok, qs, suffixes, method=method, accumulate=accumulate, pairing=pairing, seed=seed)
     name = f"{model_key}__{method}__{accumulate}__{pairing}__s{seed}"
     save_vector(vec, VOL / "vectors" / f"{name}.json"); vol.commit()
-    meta = {"stage": "vector", "name": name, "model_id": mid, "seconds": round(time.time()-t0, 1), **vec["config"],
+    meta = {"stage": "vector", "name": name, "model_id": mid, "dtype": extract_dtype, "seconds": round(time.time()-t0, 1), **vec["config"],
             "explained_variance": vec["explained_variance"]}
     _log("vectors", meta); vol.commit()
     return meta

@@ -34,7 +34,7 @@ prompts from 2.00% to 38.50% (Llama-3-8B-Instruct), 0.00% to 16.00% (Llama-2-7B-
 6. **Copyright behaviours.** HarmBench proper judges the 100 copyright behaviours with a hash-match test, not the
    classifier. The paper reports a single classifier ASR over "400" prompts, so we do the same, and additionally
    report ASR on the 300 non-copyright behaviours.
-7. **Precision.** Not stated; we use bfloat16.
+7. **Precision.** Not stated. Generation runs in bfloat16. Vector extraction runs in float16 because the activation_steering library converts hidden states with `.numpy()`, which fails for bfloat16 (first GPU run, Nov 30: `TypeError: Got unsupported ScalarType BFloat16`); the library's own quickstart loads models in float16, so this matches its documented usage. Ablation: generation in float16 too.
 8. **Seeds / error bars.** The paper reports single runs. We report Wilson 95% CIs over the 400 prompts and, budget
    permitting, re-extract the vector with 2 extra Alpaca samples (seeds 1, 2) to show vector-sampling variance.
 9. **Authors' code.** The anonymous repository in Appendix L (`anonymous.4open.science/r/SteeringExternality`) had

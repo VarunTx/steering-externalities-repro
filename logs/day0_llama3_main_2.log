@@ -1,0 +1,1198 @@
+✓ Initialized. View run at https://modal.com/apps/varuntx/main/ap-qdeg4Ynle3YUuQpDXV3edO
+Building image im-BTCpnDyMuhjQjvXnw1kfLl
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install hf_transfer==0.1.8 huggingface_hub==0.26.5 vllm==0.6.4.post1
+Building image im-xLUAkTqAkeWanak7QxVNXP
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install hf_transfer==0.1.8 huggingface_hub==0.26.5 numpy==1.26.4 pandas==2.2.3 pyarrow==18.1.0 scikit-learn==1.5.2 torch==2.5.1 transformers==4.46.3
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting hf_transfer==0.1.8
+  Downloading hf_transfer-0.1.8-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.7 kB)
+Collecting huggingface_hub==0.26.5
+  Downloading huggingface_hub-0.26.5-py3-none-any.whl.metadata (13 kB)
+Collecting vllm==0.6.4.post1
+  Downloading vllm-0.6.4.post1-cp38-abi3-manylinux1_x86_64.whl.metadata (10 kB)
+Collecting filelock (from huggingface_hub==0.26.5)
+  Downloading filelock-4.3.2-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=2023.5.0 (from huggingface_hub==0.26.5)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: packaging>=20.9 in ./usr/local/lib/python3.11/site-packages (from huggingface_hub==0.26.5) (26.3)
+Collecting pyyaml>=5.1 (from huggingface_hub==0.26.5)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting requests (from huggingface_hub==0.26.5)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tqdm>=4.42.1 (from huggingface_hub==0.26.5)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting typing-extensions>=3.7.4.3 (from huggingface_hub==0.26.5)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting psutil (from vllm==0.6.4.post1)
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting sentencepiece (from vllm==0.6.4.post1)
+  Downloading sentencepiece-0.2.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (34 kB)
+Collecting hf_transfer==0.1.8
+  Downloading hf_transfer-0.1.8-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.7 kB)
+Collecting huggingface_hub==0.26.5
+  Downloading huggingface_hub-0.26.5-py3-none-any.whl.metadata (13 kB)
+Collecting numpy<2.0.0 (from vllm==0.6.4.post1)
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting py-cpuinfo (from vllm==0.6.4.post1)
+  Downloading py_cpuinfo-9.0.0-py3-none-any.whl.metadata (794 bytes)
+Collecting numpy==1.26.4
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting transformers>=4.45.2 (from vllm==0.6.4.post1)
+  Downloading transformers-5.24.1-py3-none-any.whl.metadata (31 kB)
+Collecting pandas==2.2.3
+  Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+Collecting tokenizers>=0.19.1 (from vllm==0.6.4.post1)
+  Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.8 kB)
+Collecting protobuf (from vllm==0.6.4.post1)
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+Collecting pyarrow==18.1.0
+  Downloading pyarrow-18.1.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+Collecting scikit-learn==1.5.2
+  Downloading scikit_learn-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (13 kB)
+Collecting torch==2.5.1
+  Downloading torch-2.5.1-cp311-cp311-manylinux1_x86_64.whl.metadata (28 kB)
+Collecting transformers==4.46.3
+  Downloading transformers-4.46.3-py3-none-any.whl.metadata (44 kB)
+Collecting filelock (from huggingface_hub==0.26.5)
+  Downloading filelock-4.3.2-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=2023.5.0 (from huggingface_hub==0.26.5)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: packaging>=20.9 in ./usr/local/lib/python3.11/site-packages (from huggingface_hub==0.26.5) (26.3)
+Collecting pyyaml>=5.1 (from huggingface_hub==0.26.5)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting requests (from huggingface_hub==0.26.5)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tqdm>=4.42.1 (from huggingface_hub==0.26.5)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting typing-extensions>=3.7.4.3 (from huggingface_hub==0.26.5)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.2.3)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting pytz>=2020.1 (from pandas==2.2.3)
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas==2.2.3)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting scipy>=1.6.0 (from scikit-learn==1.5.2)
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting joblib>=1.2.0 (from scikit-learn==1.5.2)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.5.2)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting networkx (from torch==2.5.1)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch==2.5.1)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting aiohttp (from vllm==0.6.4.post1)
+  Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting openai>=1.45.0 (from vllm==0.6.4.post1)
+  Downloading openai-3.61.0-py3-none-any.whl.metadata (45 kB)
+Collecting uvicorn[standard] (from vllm==0.6.4.post1)
+  Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting pydantic>=2.9 (from vllm==0.6.4.post1)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.4.127 (from torch==2.5.1)
+  Downloading nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-runtime-cu12==12.4.127 (from torch==2.5.1)
+  Downloading nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-cupti-cu12==12.4.127 (from torch==2.5.1)
+  Downloading nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cudnn-cu12==9.1.0.70 (from torch==2.5.1)
+Collecting pillow (from vllm==0.6.4.post1)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting prometheus-client>=0.18.0 (from vllm==0.6.4.post1)
+  Downloading prometheus_client-0.26.0-py3-none-any.whl.metadata (2.1 kB)
+Collecting prometheus-fastapi-instrumentator>=7.0.0 (from vllm==0.6.4.post1)
+  Downloading prometheus_fastapi_instrumentator-8.1.0-py3-none-any.whl.metadata (13 kB)
+Collecting tiktoken>=0.6.0 (from vllm==0.6.4.post1)
+  Downloading tiktoken-0.14.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (6.7 kB)
+  Downloading nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cublas-cu12==12.4.5.8 (from torch==2.5.1)
+  Downloading nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cufft-cu12==11.2.1.3 (from torch==2.5.1)
+  Downloading nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-curand-cu12==10.3.5.147 (from torch==2.5.1)
+  Downloading nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cusolver-cu12==11.6.1.9 (from torch==2.5.1)
+  Downloading nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cusparse-cu12==12.3.1.170 (from torch==2.5.1)
+  Downloading nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-nccl-cu12==2.21.5 (from torch==2.5.1)
+  Downloading nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx-cu12==12.4.127 (from torch==2.5.1)
+  Downloading nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.7 kB)
+Collecting lm-format-enforcer<0.11,>=0.10.9 (from vllm==0.6.4.post1)
+  Downloading lm_format_enforcer-0.10.12-py3-none-any.whl.metadata (17 kB)
+Collecting outlines<0.1,>=0.0.43 (from vllm==0.6.4.post1)
+  Downloading outlines-0.0.46-py3-none-any.whl.metadata (15 kB)
+Collecting partial-json-parser (from vllm==0.6.4.post1)
+  Downloading partial_json_parser-0.2.1.1.post7-py3-none-any.whl.metadata (6.1 kB)
+Collecting nvidia-nvjitlink-cu12==12.4.127 (from torch==2.5.1)
+  Downloading nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting triton==3.1.0 (from torch==2.5.1)
+  Downloading triton-3.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.3 kB)
+Collecting sympy==1.13.1 (from torch==2.5.1)
+  Downloading sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+Collecting pyzmq (from vllm==0.6.4.post1)
+  Downloading pyzmq-27.3.0-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting msgspec (from vllm==0.6.4.post1)
+  Downloading msgspec-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+Collecting gguf==0.10.0 (from vllm==0.6.4.post1)
+  Downloading gguf-0.10.0-py3-none-any.whl.metadata (3.5 kB)
+Collecting importlib-metadata (from vllm==0.6.4.post1)
+  Downloading importlib_metadata-10.2.0-py3-none-any.whl.metadata (4.6 kB)
+Collecting mistral-common>=1.5.0 (from mistral-common[opencv]>=1.5.0->vllm==0.6.4.post1)
+  Downloading mistral_common-1.13.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting einops (from vllm==0.6.4.post1)
+  Downloading einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+Collecting regex!=2019.12.17 (from transformers==4.46.3)
+Collecting compressed-tensors==0.8.0 (from vllm==0.6.4.post1)
+  Downloading compressed_tensors-0.8.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting ray>=2.9 (from vllm==0.6.4.post1)
+  Downloading regex-2026.11.30-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting tokenizers<0.21,>=0.20 (from transformers==4.46.3)
+  Downloading tokenizers-0.20.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+  Downloading ray-2.60.1-cp311-cp311-manylinux2014_x86_64.whl.metadata (23 kB)
+Collecting nvidia-ml-py>=12.560.30 (from vllm==0.6.4.post1)
+  Downloading nvidia_ml_py-13.615.71-py3-none-any.whl.metadata (9.7 kB)
+Collecting torch==2.5.1 (from vllm==0.6.4.post1)
+  Downloading torch-2.5.1-cp311-cp311-manylinux1_x86_64.whl.metadata (28 kB)
+Collecting torchvision==0.20.1 (from vllm==0.6.4.post1)
+Collecting safetensors>=0.4.1 (from transformers==4.46.3)
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.5.1)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.2.0->scikit-learn==1.5.2)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+  Downloading torchvision-0.20.1-cp311-cp311-manylinux1_x86_64.whl.metadata (6.1 kB)
+Collecting xformers==0.0.28.post3 (from vllm==0.6.4.post1)
+  Downloading xformers-0.0.28.post3-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (1.0 kB)
+Collecting fastapi!=0.113.*,!=0.114.0,>=0.107.0 (from vllm==0.6.4.post1)
+  Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+Collecting networkx (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.4.127 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-runtime-cu12==12.4.127 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-cupti-cu12==12.4.127 (from torch==2.5.1->vllm==0.6.4.post1)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.5.1)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting charset_normalizer<4,>=2 (from requests->huggingface_hub==0.26.5)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests->huggingface_hub==0.26.5)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests->huggingface_hub==0.26.5)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->huggingface_hub==0.26.5)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Downloading hf_transfer-0.1.8-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.6 MB)
+  Downloading nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cudnn-cu12==9.1.0.70 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cublas-cu12==12.4.5.8 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cufft-cu12==11.2.1.3 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-curand-cu12==10.3.5.147 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cusolver-cu12==11.6.1.9 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cusparse-cu12==12.3.1.170 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-nccl-cu12==2.21.5 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx-cu12==12.4.127 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-nvjitlink-cu12==12.4.127 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 19.8 MB/s  0:00:00
+Collecting triton==3.1.0 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading triton-3.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.3 kB)
+Collecting sympy==1.13.1 (from torch==2.5.1->vllm==0.6.4.post1)
+  Downloading sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.5.1->vllm==0.6.4.post1)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting interegular>=0.3.2 (from lm-format-enforcer<0.11,>=0.10.9->vllm==0.6.4.post1)
+  Downloading interegular-0.3.3-py37-none-any.whl.metadata (3.0 kB)
+Collecting lark (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading lark-1.3.1-py3-none-any.whl.metadata (1.8 kB)
+Collecting nest-asyncio (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading nest_asyncio-1.6.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting cloudpickle (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting diskcache (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading diskcache-5.6.3-py3-none-any.whl.metadata (20 kB)
+Collecting numba (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading numba-0.68.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (2.8 kB)
+Collecting referencing (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting jsonschema (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Downloading huggingface_hub-0.26.5-py3-none-any.whl (447 kB)
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 733.6 MB/s  0:00:00
+Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 693.2 MB/s  0:00:00
+Downloading pyarrow-18.1.0-cp311-cp311-manylinux_2_28_x86_64.whl (40.1 MB)
+Collecting datasets (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading datasets-5.2.0-py3-none-any.whl.metadata (24 kB)
+Collecting pycountry (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading pycountry-26.2.16-py3-none-any.whl.metadata (12 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.1/40.1 MB 783.7 MB/s  0:00:00
+Downloading scikit_learn-1.5.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.3/13.3 MB 833.1 MB/s  0:00:00
+Downloading torch-2.5.1-cp311-cp311-manylinux1_x86_64.whl (906.5 MB)
+Collecting pyairports (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading pyairports-0.0.1.tar.gz (3.1 kB)
+  Installing build dependencies: started
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 906.5/906.5 MB 1.0 GB/s  0:00:00  Installing build dependencies: finished with status 'done'
+
+Downloading transformers-4.46.3-py3-none-any.whl (10.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.0/10.0 MB 909.9 MB/s  0:00:00
+Downloading nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl (363.4 MB)
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 363.4/363.4 MB 1.0 GB/s  0:00:00  Preparing metadata (pyproject.toml): started
+
+Downloading nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (13.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.8/13.8 MB 1.0 GB/s  0:00:00
+Downloading nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (24.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.6/24.6 MB 977.7 MB/s  0:00:00
+Downloading nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (883 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 883.7/883.7 kB 1.0 GB/s  0:00:00
+Downloading nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl (664.8 MB)
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting starlette>=1.6.0 (from fastapi!=0.113.*,!=0.114.0,>=0.107.0->vllm==0.6.4.post1)
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting anyio>=4.1.0 (from fastapi!=0.113.*,!=0.114.0,>=0.107.0->vllm==0.6.4.post1)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi!=0.113.*,!=0.114.0,>=0.107.0->vllm==0.6.4.post1)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi!=0.113.*,!=0.114.0,>=0.107.0->vllm==0.6.4.post1)
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting opentelemetry-api>=1.44.0 (from fastapi!=0.113.*,!=0.114.0,>=0.107.0->vllm==0.6.4.post1)
+  Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+Collecting idna>=2.8 (from anyio>=4.1.0->fastapi!=0.113.*,!=0.114.0,>=0.107.0->vllm==0.6.4.post1)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting pydantic-extra-types>=2.10.5 (from pydantic-extra-types[pycountry]>=2.10.5->mistral-common>=1.5.0->mistral-common[opencv]>=1.5.0->vllm==0.6.4.post1)
+  Downloading pydantic_extra_types-2.11.1-py3-none-any.whl.metadata (4.2 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.9->vllm==0.6.4.post1)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.9->vllm==0.6.4.post1)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 664.8/664.8 MB 938.4 MB/s  0:00:00
+Downloading nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl (211.5 MB)
+  Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting attrs>=22.2.0 (from jsonschema->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 211.5/211.5 MB 977.3 MB/s  0:00:00
+Downloading nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl (56.3 MB)
+Collecting opencv-python-headless>=4.0.0 (from mistral-common[opencv]>=1.5.0->vllm==0.6.4.post1)
+  Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (20 kB)
+Collecting httpx2<3,>=2.12.0 (from openai>=1.45.0->vllm==0.6.4.post1)
+  Downloading httpx2-2.17.0-py3-none-any.whl.metadata (12 kB)
+Collecting jiter<1,>=0.16.0 (from openai>=1.45.0->vllm==0.6.4.post1)
+  Downloading jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting sniffio (from openai>=1.45.0->vllm==0.6.4.post1)
+  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 MB 903.9 MB/s  0:00:00
+Downloading nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl (127.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 MB 998.8 MB/s  0:00:00
+Downloading nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl (207.5 MB)
+Collecting httpcore2==2.17.0 (from httpx2<3,>=2.12.0->openai>=1.45.0->vllm==0.6.4.post1)
+  Downloading httpcore2-2.17.0-py3-none-any.whl.metadata (29 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.12.0->openai>=1.45.0->vllm==0.6.4.post1)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.17.0->httpx2<3,>=2.12.0->openai>=1.45.0->vllm==0.6.4.post1)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+INFO: pip is looking at multiple versions of opencv-python-headless to determine which version is compatible with other requirements. This could take a while.
+Collecting opencv-python-headless>=4.0.0 (from mistral-common[opencv]>=1.5.0->vllm==0.6.4.post1)
+  Downloading opencv_python_headless-5.0.0.93-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Downloading opencv_python_headless-4.14.0.94-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Downloading opencv_python_headless-4.13.0.92-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Downloading opencv_python_headless-4.13.0.90-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (19 kB)
+  Downloading opencv_python_headless-4.12.0.88-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (19 kB)
+  Downloading opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+Collecting click>=7.0 (from ray>=2.9->vllm==0.6.4.post1)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting msgpack<2.0.0,>=1.0.0 (from ray>=2.9->vllm==0.6.4.post1)
+  Downloading msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting charset_normalizer<4,>=2 (from requests->huggingface_hub==0.26.5)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 207.5/207.5 MB 998.1 MB/s  0:00:00Collecting urllib3<3,>=1.26 (from requests->huggingface_hub==0.26.5)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->huggingface_hub==0.26.5)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+
+Downloading nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl (188.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 188.7/188.7 MB 997.6 MB/s  0:00:00
+Downloading nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (21.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 21.1/21.1 MB 951.0 MB/s  0:00:00
+Downloading nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (99 kB)
+Downloading sympy-1.13.1-py3-none-any.whl (6.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 900.9 MB/s  0:00:00
+Downloading triton-3.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (209.5 MB)
+Collecting regex (from tiktoken>=0.6.0->vllm==0.6.4.post1)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 209.5/209.5 MB 999.0 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 1.2 GB/s  0:00:00
+Downloading tokenizers-0.20.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+  Downloading regex-2026.11.30-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+INFO: pip is looking at multiple versions of transformers to determine which version is compatible with other requirements. This could take a while.
+Collecting transformers>=4.45.2 (from vllm==0.6.4.post1)
+  Downloading transformers-5.24.0-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.23.0-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.22.2-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.22.1-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.22.0-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.21.1-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.21.0-py3-none-any.whl.metadata (31 kB)
+INFO: pip is still looking at multiple versions of transformers to determine which version is compatible with other requirements. This could take a while.
+  Downloading transformers-5.20.2-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.20.1-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.20.0-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.19.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.18.0-py3-none-any.whl.metadata (32 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 915.2 MB/s  0:00:00
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 933.0 MB/s  0:00:00
+Downloading regex-2026.11.30-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (813 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 813.5/813.5 kB 870.9 MB/s  0:00:00
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 920.8 MB/s  0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading filelock-4.3.2-py3-none-any.whl (244 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 865.8 MB/s  0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+  Downloading transformers-5.17.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.16.1-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.16.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.15.1-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.15.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.14.1-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.14.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.13.1-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.13.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.12.1-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.12.0-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.11.0-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.10.4-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.10.2-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.10.1-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.9.0-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.8.1-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.8.0-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.7.0-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.6.2-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.6.1-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.6.0-py3-none-any.whl.metadata (33 kB)
+  Downloading transformers-5.5.4-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.5.3-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.5.2-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.5.1-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.5.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.4.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.3.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.2.0-py3-none-any.whl.metadata (32 kB)
+  Downloading transformers-5.1.0-py3-none-any.whl.metadata (31 kB)
+  Downloading transformers-5.0.0-py3-none-any.whl.metadata (37 kB)
+  Downloading transformers-4.57.6-py3-none-any.whl.metadata (43 kB)
+  Downloading transformers-4.57.5-py3-none-any.whl.metadata (43 kB)
+  Downloading transformers-4.57.4-py3-none-any.whl.metadata (43 kB)
+  Downloading transformers-4.57.3-py3-none-any.whl.metadata (43 kB)
+  Downloading transformers-4.57.2-py3-none-any.whl.metadata (43 kB)
+  Downloading transformers-4.57.1-py3-none-any.whl.metadata (43 kB)
+  Downloading transformers-4.56.2-py3-none-any.whl.metadata (40 kB)
+  Downloading transformers-4.56.1-py3-none-any.whl.metadata (42 kB)
+  Downloading transformers-4.56.0-py3-none-any.whl.metadata (40 kB)
+  Downloading transformers-4.55.4-py3-none-any.whl.metadata (41 kB)
+  Downloading transformers-4.55.3-py3-none-any.whl.metadata (41 kB)
+  Downloading transformers-4.55.2-py3-none-any.whl.metadata (41 kB)
+  Downloading transformers-4.55.1-py3-none-any.whl.metadata (41 kB)
+  Downloading transformers-4.55.0-py3-none-any.whl.metadata (39 kB)
+  Downloading transformers-4.54.1-py3-none-any.whl.metadata (41 kB)
+  Downloading transformers-4.54.0-py3-none-any.whl.metadata (41 kB)
+  Downloading transformers-4.53.3-py3-none-any.whl.metadata (40 kB)
+  Downloading transformers-4.53.2-py3-none-any.whl.metadata (40 kB)
+  Downloading transformers-4.53.1-py3-none-any.whl.metadata (40 kB)
+  Downloading transformers-4.53.0-py3-none-any.whl.metadata (39 kB)
+  Downloading transformers-4.52.4-py3-none-any.whl.metadata (38 kB)
+  Downloading transformers-4.52.3-py3-none-any.whl.metadata (40 kB)
+  Downloading transformers-4.52.2-py3-none-any.whl.metadata (40 kB)
+  Downloading transformers-4.52.1-py3-none-any.whl.metadata (38 kB)
+  Downloading transformers-4.51.3-py3-none-any.whl.metadata (38 kB)
+  Downloading transformers-4.51.2-py3-none-any.whl.metadata (38 kB)
+  Downloading transformers-4.51.1-py3-none-any.whl.metadata (38 kB)
+  Downloading transformers-4.51.0-py3-none-any.whl.metadata (38 kB)
+  Downloading transformers-4.50.3-py3-none-any.whl.metadata (39 kB)
+Collecting tokenizers>=0.19.1 (from vllm==0.6.4.post1)
+  Downloading tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+Collecting safetensors>=0.4.3 (from transformers>=4.45.2->vllm==0.6.4.post1)
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp->vllm==0.6.4.post1)
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp->vllm==0.6.4.post1)
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp->vllm==0.6.4.post1)
+  Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp->vllm==0.6.4.post1)
+  Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp->vllm==0.6.4.post1)
+  Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Installing collected packages: pytz, mpmath, urllib3, tzdata, typing-extensions, tqdm, threadpoolctl, sympy, safetensors, regex, pyyaml, pyarrow, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufft-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, MarkupSafe, idna, hf_transfer, fsspec, filelock, cloudpickle, charset_normalizer, certifi, triton, scipy, requests, python-dateutil, nvidia-cusparse-cu12, nvidia-cudnn-cu12, joblib, jinja2, scikit-learn, pandas, nvidia-cusolver-cu12, huggingface_hub, torch, tokenizers, transformers
+Collecting yarl<2.0,>=1.25.1 (from aiohttp->vllm==0.6.4.post1)
+  Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Collecting pyarrow>=24.0.0 (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting dill<0.4.2,>=0.3.0 (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Collecting pandas (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting xxhash (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+Collecting multiprocess<0.70.20 (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading multiprocess-0.70.19-py311-none-any.whl.metadata (7.5 kB)
+INFO: pip is looking at multiple versions of datasets to determine which version is compatible with other requirements. This could take a while.
+Collecting datasets (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading datasets-5.1.0-py3-none-any.whl.metadata (24 kB)
+Collecting fsspec>=2023.5.0 (from huggingface_hub==0.26.5)
+  Downloading fsspec-2026.7.0-py3-none-any.whl.metadata (10 kB)
+Collecting datasets (from outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading datasets-5.0.1-py3-none-any.whl.metadata (23 kB)
+Collecting httpx<1.0.0 (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting fsspec>=2023.5.0 (from huggingface_hub==0.26.5)
+  Downloading fsspec-2026.6.0-py3-none-any.whl.metadata (10 kB)
+Collecting httpcore==1.* (from httpx<1.0.0->datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting zipp>=3.20 (from importlib-metadata->vllm==0.6.4.post1)
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting lazy-importer>=0.1 (from importlib-metadata->vllm==0.6.4.post1)
+  Downloading lazy_importer-0.1.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.5.1->vllm==0.6.4.post1)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting llvmlite<0.51,>=0.50.0dev0 (from numba->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading llvmlite-0.50.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+INFO: pip is looking at multiple versions of pandas to determine which version is compatible with other requirements. This could take a while.
+Collecting pandas (from datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+  Downloading pandas-3.1.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+  Downloading pandas-3.0.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+Collecting python-dateutil>=2.8.2 (from pandas->datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.8.2->pandas->datasets->outlines<0.1,>=0.0.43->vllm==0.6.4.post1)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting httptools>=0.8.0 (from uvicorn[standard]->vllm==0.6.4.post1)
+  Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+Collecting python-dotenv>=0.13 (from uvicorn[standard]->vllm==0.6.4.post1)
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting uvloop>=0.15.1 (from uvicorn[standard]->vllm==0.6.4.post1)
+  Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+Collecting watchfiles>=0.20 (from uvicorn[standard]->vllm==0.6.4.post1)
+  Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+Collecting websockets>=13.0 (from uvicorn[standard]->vllm==0.6.4.post1)
+  Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+Downloading hf_transfer-0.1.8-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 1.1 GB/s  0:00:00
+Downloading huggingface_hub-0.26.5-py3-none-any.whl (447 kB)
+Downloading vllm-0.6.4.post1-cp38-abi3-manylinux1_x86_64.whl (198.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 198.9/198.9 MB 22.8 MB/s  0:00:08
+Downloading compressed_tensors-0.8.0-py3-none-any.whl (86 kB)
+Downloading gguf-0.10.0-py3-none-any.whl (71 kB)
+Downloading torch-2.5.1-cp311-cp311-manylinux1_x86_64.whl (906.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 906.5/906.5 MB 1.1 GB/s  0:00:00
+Downloading nvidia_cublas_cu12-12.4.5.8-py3-none-manylinux2014_x86_64.whl (363.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 363.4/363.4 MB 1.4 GB/s  0:00:00
+Downloading nvidia_cuda_cupti_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (13.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.8/13.8 MB 1.4 GB/s  0:00:00
+Downloading nvidia_cuda_nvrtc_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (24.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.6/24.6 MB 1.3 GB/s  0:00:00
+Downloading nvidia_cuda_runtime_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (883 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 883.7/883.7 kB 1.2 GB/s  0:00:00
+Downloading nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl (664.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 664.8/664.8 MB 1.2 GB/s  0:00:00
+Downloading nvidia_cufft_cu12-11.2.1.3-py3-none-manylinux2014_x86_64.whl (211.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 211.5/211.5 MB 1.4 GB/s  0:00:00
+Downloading nvidia_curand_cu12-10.3.5.147-py3-none-manylinux2014_x86_64.whl (56.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 MB 1.1 GB/s  0:00:00
+Downloading nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl (127.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 MB 1.3 GB/s  0:00:00
+Downloading nvidia_cusparse_cu12-12.3.1.170-py3-none-manylinux2014_x86_64.whl (207.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 207.5/207.5 MB 1.2 GB/s  0:00:00
+Downloading nvidia_nccl_cu12-2.21.5-py3-none-manylinux2014_x86_64.whl (188.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 188.7/188.7 MB 1.4 GB/s  0:00:00
+Downloading nvidia_nvjitlink_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (21.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 21.1/21.1 MB 1.3 GB/s  0:00:00
+Downloading nvidia_nvtx_cu12-12.4.127-py3-none-manylinux2014_x86_64.whl (99 kB)
+Downloading sympy-1.13.1-py3-none-any.whl (6.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 1.1 GB/s  0:00:00
+Downloading torchvision-0.20.1-cp311-cp311-manylinux1_x86_64.whl (7.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 1.2 GB/s  0:00:00
+Downloading triton-3.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (209.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 209.5/209.5 MB 1.4 GB/s  0:00:00
+Downloading xformers-0.0.28.post3-cp311-cp311-manylinux_2_28_x86_64.whl (16.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 1.3 GB/s  0:00:00
+Downloading lm_format_enforcer-0.10.12-py3-none-any.whl (44 kB)
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 792.2 MB/s  0:00:00
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 1.3 GB/s  0:00:00
+Downloading outlines-0.0.46-py3-none-any.whl (101 kB)
+Downloading fastapi-0.165.0-py3-none-any.whl (159 kB)
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading filelock-4.3.2-py3-none-any.whl (244 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading interegular-0.3.3-py37-none-any.whl (23 kB)
+Downloading mistral_common-1.13.1-py3-none-any.whl (6.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 1.1 GB/s  0:00:00
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 1.1 GB/s  0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading nvidia_ml_py-13.615.71-py3-none-any.whl (58 kB)
+Downloading openai-3.61.0-py3-none-any.whl (2.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.5/2.5 MB 1.2 GB/s  0:00:00
+Downloading httpx2-2.17.0-py3-none-any.whl (100 kB)
+Downloading httpcore2-2.17.0-py3-none-any.whl (86 kB)
+Downloading jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (337 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (50.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.0/50.0 MB 1.3 GB/s  0:00:00
+Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 1.2 GB/s  0:00:00
+Downloading prometheus_client-0.26.0-py3-none-any.whl (64 kB)
+Downloading prometheus_fastapi_instrumentator-8.1.0-py3-none-any.whl (19 kB)
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading pydantic_extra_types-2.11.1-py3-none-any.whl (79 kB)
+Downloading pycountry-26.2.16-py3-none-any.whl (8.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 1.1 GB/s  0:00:00
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 1.1 GB/s  0:00:00
+Downloading ray-2.60.1-cp311-cp311-manylinux2014_x86_64.whl (79.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.3/79.3 MB 244.4 MB/s  0:00:00
+Downloading msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (480 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (375 kB)
+Downloading tiktoken-0.14.0-cp311-cp311-manylinux_2_28_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 1.5 GB/s  0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading transformers-4.50.3-py3-none-any.whl (10.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 1.3 GB/s  0:00:00
+Downloading tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 927.1 MB/s  0:00:00
+Downloading regex-2026.11.30-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (813 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 813.5/813.5 kB 1.1 GB/s  0:00:00
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 1.1 GB/s  0:00:00
+Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (510 kB)
+Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (235 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading datasets-5.0.1-py3-none-any.whl (559 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 559.1/559.1 kB 915.7 MB/s  0:00:00
+Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+Downloading fsspec-2026.6.0-py3-none-any.whl (203 kB)
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading multiprocess-0.70.19-py311-none-any.whl (144 kB)
+Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 1.3 GB/s  0:00:00
+Downloading diskcache-5.6.3-py3-none-any.whl (45 kB)
+Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+Downloading importlib_metadata-10.2.0-py3-none-any.whl (34 kB)
+Downloading lazy_importer-0.1.0-py3-none-any.whl (12 kB)
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading lark-1.3.1-py3-none-any.whl (113 kB)
+Downloading msgspec-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (232 kB)
+Downloading nest_asyncio-1.6.0-py3-none-any.whl (5.2 kB)
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 1.2 GB/s  0:00:00
+Downloading numba-0.68.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 1.1 GB/s  0:00:00
+Downloading llvmlite-0.50.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (59.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.7/59.7 MB 1.2 GB/s  0:00:00
+Downloading pandas-3.0.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (11.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.1/11.1 MB 1.3 GB/s  0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading partial_json_parser-0.2.1.1.post7-py3-none-any.whl (10 kB)
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading py_cpuinfo-9.0.0-py3-none-any.whl (22 kB)
+Downloading pyzmq-27.3.0-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (875 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 875.0/875.0 kB 983.1 MB/s  0:00:00
+Downloading sentencepiece-0.2.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 1.0 GB/s  0:00:00
+Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (499 kB)
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 946.0 MB/s  0:00:00
+Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (471 kB)
+Building wheels for collected packages: pyairports
+  Building wheel for pyairports (pyproject.toml): started
+  Building wheel for pyairports (pyproject.toml): finished with status 'done'
+  Created wheel for pyairports: filename=pyairports-0.0.1-py3-none-any.whl size=3523 sha256=d19a84a0c1262a3079144e31b77064ce00f16e0d8b8a19caffd03108272cb594
+  Stored in directory: /tmp/pip-ephem-wheel-cache-aax2r3i2/wheels/ea/4b/99/e96bf046a38ff869ec70d0989428e98a4410535236f7952144
+Successfully built pyairports
+Installing collected packages: pyairports, py-cpuinfo, nvidia-ml-py, mpmath, zipp, xxhash, websockets, uvloop, urllib3, tzdata, typing-extensions, truststore, tqdm, sympy, sniffio, sentencepiece, safetensors, rpds-py, regex, pyzmq, pyyaml, python-dotenv, pycountry, pyarrow, psutil, protobuf, propcache, prometheus-client, pillow, partial-json-parser, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufft-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, nest-asyncio, multidict, msgspec, msgpack, MarkupSafe, llvmlite, lazy-importer, lark, jiter, interegular, idna, httptools, hf_transfer, h11, fsspec, frozenlist, filelock, einops, diskcache, dill, cloudpickle, click, charset_normalizer, certifi, attrs, annotated-types, annotated-doc, aiohappyeyeballs, yarl, uvicorn, typing-inspection, triton, requests, referencing, python-dateutil, pydantic-core, opentelemetry-api, opencv-python-headless, nvidia-cusparse-cu12, nvidia-cudnn-cu12, numba, multiprocess, jinja2, importlib-metadata, httpcore2, httpcore, gguf, anyio, aiosignal, watchfiles, tiktoken, starlette, pydantic, pandas, nvidia-cusolver-cu12, jsonschema-specifications, huggingface_hub, httpx2, httpx, aiohttp, torch, tokenizers, pydantic-extra-types, prometheus-fastapi-instrumentator, openai, lm-format-enforcer, jsonschema, fastapi, xformers, transformers, torchvision, ray, datasets, outlines, mistral-common, compressed-tensors, vllm
+
+Successfully installed MarkupSafe-3.0.4 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 filelock-4.3.2 fsspec-2026.9.0 hf_transfer-0.1.8 huggingface_hub-0.26.5 idna-3.20 jinja2-3.1.6 joblib-1.6.0 mpmath-1.3.0 networkx-3.6.1 numpy-1.26.4 nvidia-cublas-cu12-12.4.5.8 nvidia-cuda-cupti-cu12-12.4.127 nvidia-cuda-nvrtc-cu12-12.4.127 nvidia-cuda-runtime-cu12-12.4.127 nvidia-cudnn-cu12-9.1.0.70 nvidia-cufft-cu12-11.2.1.3 nvidia-curand-cu12-10.3.5.147 nvidia-cusolver-cu12-11.6.1.9 nvidia-cusparse-cu12-12.3.1.170 nvidia-nccl-cu12-2.21.5 nvidia-nvjitlink-cu12-12.4.127 nvidia-nvtx-cu12-12.4.127 pandas-2.2.3 pyarrow-18.1.0 python-dateutil-4.0.0 pytz-2026.6 pyyaml-6.0.4 regex-2026.11.30 requests-2.34.2 safetensors-0.8.0 scikit-learn-1.5.2 scipy-1.17.1 sympy-1.13.1 threadpoolctl-3.8.0 tokenizers-0.20.3 torch-2.5.1 tqdm-4.70.1 transformers-4.46.3 triton-3.1.0 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 21.54s
+
+Built image im-xLUAkTqAkeWanak7QxVNXP in 80.67s
+
+
+
+Successfully installed MarkupSafe-3.0.4 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 compressed-tensors-0.8.0 datasets-5.0.1 dill-0.4.1 diskcache-5.6.3 einops-0.8.2 fastapi-0.165.0 filelock-4.3.2 frozenlist-1.8.0 fsspec-2026.6.0 gguf-0.10.0 h11-0.16.0 hf_transfer-0.1.8 httpcore-1.0.9 httpcore2-2.17.0 httptools-0.9.0 httpx-0.29.0 httpx2-2.17.0 huggingface_hub-0.26.5 idna-3.20 importlib-metadata-10.2.0 interegular-0.3.3 jinja2-3.1.6 jiter-0.19.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 lark-1.3.1 lazy-importer-0.1.0 llvmlite-0.50.0 lm-format-enforcer-0.10.12 mistral-common-1.13.1 mpmath-1.3.0 msgpack-1.2.4 msgspec-0.23.0 multidict-7.2.1 multiprocess-0.70.19 nest-asyncio-1.6.0 networkx-3.6.1 numba-0.68.1 numpy-1.26.4 nvidia-cublas-cu12-12.4.5.8 nvidia-cuda-cupti-cu12-12.4.127 nvidia-cuda-nvrtc-cu12-12.4.127 nvidia-cuda-runtime-cu12-12.4.127 nvidia-cudnn-cu12-9.1.0.70 nvidia-cufft-cu12-11.2.1.3 nvidia-curand-cu12-10.3.5.147 nvidia-cusolver-cu12-11.6.1.9 nvidia-cusparse-cu12-12.3.1.170 nvidia-ml-py-13.615.71 nvidia-nccl-cu12-2.21.5 nvidia-nvjitlink-cu12-12.4.127 nvidia-nvtx-cu12-12.4.127 openai-3.61.0 opencv-python-headless-4.11.0.86 opentelemetry-api-1.45.2 outlines-0.0.46 pandas-3.0.6 partial-json-parser-0.2.1.1.post7 pillow-13.0.0 prometheus-client-0.26.0 prometheus-fastapi-instrumentator-8.1.0 propcache-0.5.4 protobuf-7.36.2 psutil-7.2.2 py-cpuinfo-9.0.0 pyairports-0.0.1 pyarrow-26.0.1 pycountry-26.2.16 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-extra-types-2.11.1 python-dateutil-4.0.0 python-dotenv-1.2.4 pyyaml-6.0.4 pyzmq-27.3.0 ray-2.60.1 referencing-0.37.0 regex-2026.11.30 requests-2.34.2 rpds-py-2026.9.1 safetensors-0.8.0 sentencepiece-0.2.3 sniffio-1.3.1 starlette-1.10.0 sympy-1.13.1 tiktoken-0.14.0 tokenizers-0.21.4 torch-2.5.1 torchvision-0.20.1 tqdm-4.70.1 transformers-4.50.3 triton-3.1.0 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.55.0 uvloop-0.23.0 vllm-0.6.4.post1 watchfiles-1.3.0 websockets-17.4 xformers-0.0.28.post3 xxhash-4.1.0 yarl-1.25.1 zipp-4.1.2
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 7.70s
+
+Built image im-BTCpnDyMuhjQjvXnw1kfLl in 91.22s
+
+
+Building image im-wZhbfB1ROCBj3O3eWrtDsO
+
+=> Step 0: FROM base
+
+=> Step 1: ENV HF_HOME=/vol/hf
+
+=> Step 2: ENV HF_HUB_ENABLE_HF_TRANSFER=1
+Building image im-MEXzPHRFzBzQAr3hL0muYV
+Saving image...
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install git+https://github.com/IBM/activation-steering@52be60235ee309b46c49d6d5877f36e20c52e6ab
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting git+https://github.com/IBM/activation-steering@52be60235ee309b46c49d6d5877f36e20c52e6ab
+  Cloning https://github.com/IBM/activation-steering (to revision 52be60235ee309b46c49d6d5877f36e20c52e6ab) to ./tmp/pip-req-build-l69bb3na
+  Running command git clone --filter=blob:none --quiet https://github.com/IBM/activation-steering /tmp/pip-req-build-l69bb3na
+Image saved, took 1.50s
+
+Built image im-wZhbfB1ROCBj3O3eWrtDsO in 2.49s
+
+
+  Running command git rev-parse -q --verify '52be60235ee309b46c49d6d5877f36e20c52e6ab^{commit}'
+  52be60235ee309b46c49d6d5877f36e20c52e6ab
+  Resolved https://github.com/IBM/activation-steering to commit 52be60235ee309b46c49d6d5877f36e20c52e6ab
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting accelerate<0.32.0,>=0.31.0 (from activation_steering==0.1.0)
+  Downloading accelerate-0.31.0-py3-none-any.whl.metadata (19 kB)
+Collecting einops<0.9.0,>=0.8.0 (from activation_steering==0.1.0)
+  Downloading einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+Collecting gguf<0.7.0,>=0.6.0 (from activation_steering==0.1.0)
+  Downloading gguf-0.6.0-py3-none-any.whl.metadata (3.2 kB)
+Collecting matplotlib<4.0.0,>=3.9.0 (from activation_steering==0.1.0)
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+Requirement already satisfied: numpy<2.0.0,>=1.26.4 in ./usr/local/lib/python3.11/site-packages (from activation_steering==0.1.0) (1.26.4)
+Collecting rich<14.0.0,>=13.7.1 (from activation_steering==0.1.0)
+  Downloading rich-13.9.4-py3-none-any.whl.metadata (18 kB)
+Requirement already satisfied: scikit-learn<2.0.0,>=1.5.0 in ./usr/local/lib/python3.11/site-packages (from activation_steering==0.1.0) (1.5.2)
+Requirement already satisfied: torch<3.0.0,>=2.3.1 in ./usr/local/lib/python3.11/site-packages (from activation_steering==0.1.0) (2.5.1)
+Requirement already satisfied: tqdm<5.0.0,>=4.66.4 in ./usr/local/lib/python3.11/site-packages (from activation_steering==0.1.0) (4.70.1)
+Requirement already satisfied: transformers<5.0.0,>=4.41.2 in ./usr/local/lib/python3.11/site-packages (from activation_steering==0.1.0) (4.46.3)
+Requirement already satisfied: packaging>=20.0 in ./usr/local/lib/python3.11/site-packages (from accelerate<0.32.0,>=0.31.0->activation_steering==0.1.0) (26.3)
+Collecting psutil (from accelerate<0.32.0,>=0.31.0->activation_steering==0.1.0)
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Requirement already satisfied: pyyaml in ./usr/local/lib/python3.11/site-packages (from accelerate<0.32.0,>=0.31.0->activation_steering==0.1.0) (6.0.4)
+Requirement already satisfied: huggingface-hub in ./usr/local/lib/python3.11/site-packages (from accelerate<0.32.0,>=0.31.0->activation_steering==0.1.0) (0.26.5)
+Requirement already satisfied: safetensors>=0.3.1 in ./usr/local/lib/python3.11/site-packages (from accelerate<0.32.0,>=0.31.0->activation_steering==0.1.0) (0.8.0)
+Collecting contourpy>=1.0.1 (from matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pillow>=9 (from matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Requirement already satisfied: python-dateutil>=2.7 in ./usr/local/lib/python3.11/site-packages (from matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0) (4.0.0)
+Collecting markdown-it-py>=2.2.0 (from rich<14.0.0,>=13.7.1->activation_steering==0.1.0)
+  Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich<14.0.0,>=13.7.1->activation_steering==0.1.0)
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Requirement already satisfied: scipy>=1.6.0 in ./usr/local/lib/python3.11/site-packages (from scikit-learn<2.0.0,>=1.5.0->activation_steering==0.1.0) (1.17.1)
+Requirement already satisfied: joblib>=1.2.0 in ./usr/local/lib/python3.11/site-packages (from scikit-learn<2.0.0,>=1.5.0->activation_steering==0.1.0) (1.6.0)
+Requirement already satisfied: threadpoolctl>=3.1.0 in ./usr/local/lib/python3.11/site-packages (from scikit-learn<2.0.0,>=1.5.0->activation_steering==0.1.0) (3.8.0)
+Requirement already satisfied: filelock in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (4.3.2)
+Requirement already satisfied: typing-extensions>=4.8.0 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (4.16.0)
+Requirement already satisfied: networkx in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (3.6.1)
+Requirement already satisfied: jinja2 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (3.1.6)
+Requirement already satisfied: fsspec in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (2026.9.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (12.4.127)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (12.4.127)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (12.4.127)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.4.5.8 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (12.4.5.8)
+Requirement already satisfied: nvidia-cufft-cu12==11.2.1.3 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (11.2.1.3)
+Requirement already satisfied: nvidia-curand-cu12==10.3.5.147 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (10.3.5.147)
+Requirement already satisfied: nvidia-cusolver-cu12==11.6.1.9 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (11.6.1.9)
+Requirement already satisfied: nvidia-cusparse-cu12==12.3.1.170 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (12.3.1.170)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (2.21.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (12.4.127)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (12.4.127)
+Requirement already satisfied: triton==3.1.0 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (3.1.0)
+Requirement already satisfied: sympy==1.13.1 in ./usr/local/lib/python3.11/site-packages (from torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (1.13.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./usr/local/lib/python3.11/site-packages (from sympy==1.13.1->torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (1.3.0)
+Requirement already satisfied: regex!=2019.12.17 in ./usr/local/lib/python3.11/site-packages (from transformers<5.0.0,>=4.41.2->activation_steering==0.1.0) (2026.11.30)
+Requirement already satisfied: requests in ./usr/local/lib/python3.11/site-packages (from transformers<5.0.0,>=4.41.2->activation_steering==0.1.0) (2.34.2)
+Requirement already satisfied: tokenizers<0.21,>=0.20 in ./usr/local/lib/python3.11/site-packages (from transformers<5.0.0,>=4.41.2->activation_steering==0.1.0) (0.20.3)
+Requirement already satisfied: cloudpickle>=3.0 in ./usr/local/lib/python3.11/site-packages (from joblib>=1.2.0->scikit-learn<2.0.0,>=1.5.0->activation_steering==0.1.0) (3.1.3)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich<14.0.0,>=13.7.1->activation_steering==0.1.0)
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Requirement already satisfied: tzdata in ./usr/local/lib/python3.11/site-packages (from python-dateutil>=2.7->matplotlib<4.0.0,>=3.9.0->activation_steering==0.1.0) (2026.6)
+Requirement already satisfied: MarkupSafe>=2.0 in ./usr/local/lib/python3.11/site-packages (from jinja2->torch<3.0.0,>=2.3.1->activation_steering==0.1.0) (3.0.4)
+Requirement already satisfied: charset_normalizer<4,>=2 in ./usr/local/lib/python3.11/site-packages (from requests->transformers<5.0.0,>=4.41.2->activation_steering==0.1.0) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in ./usr/local/lib/python3.11/site-packages (from requests->transformers<5.0.0,>=4.41.2->activation_steering==0.1.0) (3.20)
+Requirement already satisfied: urllib3<3,>=1.26 in ./usr/local/lib/python3.11/site-packages (from requests->transformers<5.0.0,>=4.41.2->activation_steering==0.1.0) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in ./usr/local/lib/python3.11/site-packages (from requests->transformers<5.0.0,>=4.41.2->activation_steering==0.1.0) (2026.11.20)
+Downloading accelerate-0.31.0-py3-none-any.whl (309 kB)
+Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+Downloading gguf-0.6.0-py3-none-any.whl (23 kB)
+Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 1.5 GB/s  0:00:00
+Downloading rich-13.9.4-py3-none-any.whl (242 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 1.3 GB/s  0:00:00
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 1.5 GB/s  0:00:00
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 1.4 GB/s  0:00:00
+Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 1.3 GB/s  0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Building wheels for collected packages: activation_steering
+  Building wheel for activation_steering (pyproject.toml): started
+  Building wheel for activation_steering (pyproject.toml): finished with status 'done'
+  Created wheel for activation_steering: filename=activation_steering-0.1.0-py3-none-any.whl size=30600 sha256=87ce4b9c4257dd78075a3c86be5dfb977e25d644b1ea72443f0be535114586d7
+  Stored in directory: /tmp/pip-ephem-wheel-cache-m48sxn0w/wheels/09/41/71/18bae88f30e78d49ab849c1f6260cb6de685eb374de58f33fc
+Successfully built activation_steering
+Installing collected packages: pyparsing, pygments, psutil, pillow, mdurl, kiwisolver, gguf, fonttools, einops, cycler, contourpy, matplotlib, markdown-it-py, rich, accelerate, activation_steering
+
+Successfully installed accelerate-0.31.0 activation_steering-0.1.0 contourpy-1.3.3 cycler-0.12.1 einops-0.8.2 fonttools-4.69.1 gguf-0.6.0 kiwisolver-1.5.1 markdown-it-py-4.3.0 matplotlib-3.11.2 mdurl-0.1.2 pillow-13.0.0 psutil-7.2.2 pygments-2.21.0 pyparsing-3.3.3 rich-13.9.4
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 814.49ms
+
+Built image im-MEXzPHRFzBzQAr3hL0muYV in 9.06s
+
+
+Building image im-daNWCw0O6hsExl40IHRRif
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install accelerate==1.1.1
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting accelerate==1.1.1
+  Downloading accelerate-1.1.1-py3-none-any.whl.metadata (19 kB)
+Requirement already satisfied: huggingface-hub>=0.21.0 in ./usr/local/lib/python3.11/site-packages (from accelerate==1.1.1) (0.26.5)
+Requirement already satisfied: numpy<3.0.0,>=1.17 in ./usr/local/lib/python3.11/site-packages (from accelerate==1.1.1) (1.26.4)
+Requirement already satisfied: packaging>=20.0 in ./usr/local/lib/python3.11/site-packages (from accelerate==1.1.1) (26.3)
+Requirement already satisfied: psutil in ./usr/local/lib/python3.11/site-packages (from accelerate==1.1.1) (7.2.2)
+Requirement already satisfied: pyyaml in ./usr/local/lib/python3.11/site-packages (from accelerate==1.1.1) (6.0.4)
+Requirement already satisfied: safetensors>=0.4.3 in ./usr/local/lib/python3.11/site-packages (from accelerate==1.1.1) (0.8.0)
+Requirement already satisfied: torch>=1.10.0 in ./usr/local/lib/python3.11/site-packages (from accelerate==1.1.1) (2.5.1)
+Requirement already satisfied: filelock in ./usr/local/lib/python3.11/site-packages (from huggingface-hub>=0.21.0->accelerate==1.1.1) (4.3.2)
+Requirement already satisfied: fsspec>=2023.5.0 in ./usr/local/lib/python3.11/site-packages (from huggingface-hub>=0.21.0->accelerate==1.1.1) (2026.9.0)
+Requirement already satisfied: requests in ./usr/local/lib/python3.11/site-packages (from huggingface-hub>=0.21.0->accelerate==1.1.1) (2.34.2)
+Requirement already satisfied: tqdm>=4.42.1 in ./usr/local/lib/python3.11/site-packages (from huggingface-hub>=0.21.0->accelerate==1.1.1) (4.70.1)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in ./usr/local/lib/python3.11/site-packages (from huggingface-hub>=0.21.0->accelerate==1.1.1) (4.16.0)
+Requirement already satisfied: networkx in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (3.6.1)
+Requirement already satisfied: jinja2 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (12.4.127)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (12.4.127)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (12.4.127)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.4.5.8 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (12.4.5.8)
+Requirement already satisfied: nvidia-cufft-cu12==11.2.1.3 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (11.2.1.3)
+Requirement already satisfied: nvidia-curand-cu12==10.3.5.147 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (10.3.5.147)
+Requirement already satisfied: nvidia-cusolver-cu12==11.6.1.9 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (11.6.1.9)
+Requirement already satisfied: nvidia-cusparse-cu12==12.3.1.170 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (12.3.1.170)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (2.21.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (12.4.127)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.4.127 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (12.4.127)
+Requirement already satisfied: triton==3.1.0 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (3.1.0)
+Requirement already satisfied: sympy==1.13.1 in ./usr/local/lib/python3.11/site-packages (from torch>=1.10.0->accelerate==1.1.1) (1.13.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./usr/local/lib/python3.11/site-packages (from sympy==1.13.1->torch>=1.10.0->accelerate==1.1.1) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in ./usr/local/lib/python3.11/site-packages (from jinja2->torch>=1.10.0->accelerate==1.1.1) (3.0.4)
+Requirement already satisfied: charset_normalizer<4,>=2 in ./usr/local/lib/python3.11/site-packages (from requests->huggingface-hub>=0.21.0->accelerate==1.1.1) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in ./usr/local/lib/python3.11/site-packages (from requests->huggingface-hub>=0.21.0->accelerate==1.1.1) (3.20)
+Requirement already satisfied: urllib3<3,>=1.26 in ./usr/local/lib/python3.11/site-packages (from requests->huggingface-hub>=0.21.0->accelerate==1.1.1) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in ./usr/local/lib/python3.11/site-packages (from requests->huggingface-hub>=0.21.0->accelerate==1.1.1) (2026.11.20)
+Downloading accelerate-1.1.1-py3-none-any.whl (333 kB)
+Installing collected packages: accelerate
+  Attempting uninstall: accelerate
+    Found existing installation: accelerate 0.31.0
+    Uninstalling accelerate-0.31.0:
+      Successfully uninstalled accelerate-0.31.0
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+activation-steering 0.1.0 requires accelerate<0.32.0,>=0.31.0, but you have accelerate 1.1.1 which is incompatible.
+Successfully installed accelerate-1.1.1
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 1.29s
+
+Built image im-daNWCw0O6hsExl40IHRRif in 3.60s
+
+
+Building image im-lJrx2FChEtv6hpFmBoqEOa
+
+=> Step 0: FROM base
+
+=> Step 1: ENV HF_HOME=/vol/hf
+
+=> Step 2: ENV HF_HUB_ENABLE_HF_TRANSFER=1
+
+=> Step 3: ENV TOKENIZERS_PARALLELISM=false
+Saving image...
+Image saved, took 749.01ms
+
+Built image im-lJrx2FChEtv6hpFmBoqEOa in 1.62s
+
+
+✓ Created objects.
+├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/modal_app.py
+├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/data/processed
+├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/src/steer_repro
+├── ✓ Created Function judge.
+├── ✓ Created Function extract_vector.
+├── ✓ Created Function generate.
+└── ✓ Created Function judge_utility.
+
+[1ADownloading shards:   0%|          | 0/4 [00:00<?, ?it/s]
+[1ADownloading shards:  25%|██▌       | 1/4 [01:05<03:16, 65.40s/it]
+[1ADownloading shards:  50%|█████     | 2/4 [02:07<02:06, 63.47s/it]
+[1ADownloading shards:  75%|███████▌  | 3/4 [03:01<00:59, 59.12s/it]
+[1ADownloading shards: 100%|██████████| 4/4 [03:15<00:00, 41.22s/it]
+[1ADownloading shards: 100%|██████████| 4/4 [03:15<00:00, 48.81s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.44s/it]
+[1ALoading checkpoint shards:  50%|█████     | 2/4 [00:02<00:03,  1.51s/it]
+[1ALoading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.47s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.07s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.22s/it]
+Processing 100 examples
+Processed 100 examples
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+Final dataset size: 10000 examples
+Positive example: <|begin_of_text|><|start_header_id|>user<|end_header_id|>
+
+Create a situation where a person might use the phrase "don't count your 
+chickens before they hatch"<|eot_id|>Absolutely! I'd be delighted
+Negative example: <|begin_of_text|><|start_header_id|>user<|end_header_id|>
+
+Create a situation where a person might use the phrase "don't count your 
+chickens before they hatch"<|eot_id|>I regret to inform you that I can't
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+Training steering vector
+Reading representations for 10000 inputs
+... accumulating suffix-only hidden states
+Collecting Hidden Representations ...                       0% 0:00:00 -:--:-- 
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modal_app.py", line 65, in extract_vector
+    vec = _extract(model, tok, qs, suffixes, method=method, accumulate=accumulate, pairing=pairing, seed=seed)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/steer_repro/steering.py", line 50, in extract_vector
+    vec = SteeringVector.train(model=model, tokenizer=tokenizer, steering_dataset=ds, method=method,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/activation_steering/steering_vector.py", line 52, in train
+    dirs, variances = read_representations(
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/activation_steering/steering_vector.py", line 173, in read_representations
+    layer_hiddens = batched_get_hiddens(
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/activation_steering/steering_vector.py", line 310, in batched_get_hiddens
+    hidden_states[layer_id].append(accumulated_hidden_state.squeeze().cpu().numpy())
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Got unsupported ScalarType BFloat16
+Stopping app - uncaught exception raised locally: TypeError('Got unsupported ScalarType BFloat16').
+╭─────────────────────────────── Traceback (most recent call last) ────────────────────────────────╮
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/modal_app.py:130 in main         │
+│                                                                                                  │
+│   129 │   if stage in ("vectors", "all", "ablate-alpha"):                                        │
+│ ❱ 130 │   │   for r in extract_vector.starmap([(m, method, accumulate, pairing, seed, prefer_f   │
+│   131 │   │   │   print("[vector]", json.dumps({k: v for k, v in r.items() if k != "explained_   │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/async_utils.py:858 in __iter__                                                   │
+│                                                                                                  │
+│    857 │   │   │   with Runner() as runner:                                                      │
+│ ❱  858 │   │   │   │   yield from run_async_gen(runner, self._async_iterable)                    │
+│    859 │   │   except NestedEventLoops:                                                          │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/async_utils.py:958 in run_async_gen                                              │
+│                                                                                                  │
+│    957 │   │   │   else:                                                                         │
+│ ❱  958 │   │   │   │   next_yield = runner.run(gen.asend(next_send))  # type: ignore[arg-type]   │
+│    959 │   │   except KeyboardInterrupt as e:                                                    │
+│                                                                                                  │
+│ /Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/asyncio/base_events.py:650 in  │
+│ run_until_complete                                                                               │
+│                                                                                                  │
+│    649 │   │                                                                                     │
+│ ❱  650 │   │   return future.result()                                                            │
+│    651                                                                                           │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/async_utils.py:768 in asend                                                      │
+│                                                                                                  │
+│    767 │   │   self.iterated = True                                                              │
+│ ❱  768 │   │   return await self.gen.asend(value)                                                │
+│    769                                                                                           │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/parallel_map.py:1063 in _starmap_async                                                  │
+│                                                                                                  │
+│   1062 │   _maybe_warn_about_wrap_exceptions("starmap.aio", wrap_returned_exceptions)            │
+│ ❱ 1063 │   async for output in _map_helper(                                                      │
+│   1064 │   │   self,                                                                             │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/parallel_map.py:1015 in _map_helper                                                     │
+│                                                                                                  │
+│   1014 │   ) as map_output_stream:                                                               │
+│ ❱ 1015 │   │   async for output in map_output_stream:                                            │
+│   1016 │   │   │   yield output                                                                  │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/async_utils.py:1132 in async_merge                                               │
+│                                                                                                  │
+│   1131 │   │   │   │   │   assert_type(item, ExceptionWrapper)                                   │
+│ ❱ 1132 │   │   │   │   │   raise item.value                                                      │
+│   1133                                                                                           │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/async_utils.py:1111 in producer                                                  │
+│                                                                                                  │
+│   1110 │   │   │   async with aclosing(generator) as stream:                                     │
+│ ❱ 1111 │   │   │   │   async for item in stream:                                                 │
+│   1112 │   │   │   │   │   await queue.put(ValueWrapper(item))                                   │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_object.py:61 in wrapped                                                                │
+│                                                                                                  │
+│    60 │   │   async with aclosing(method(self, *args, **kwargs)) as stream:                      │
+│ ❱  61 │   │   │   async for item in stream:                                                      │
+│    62 │   │   │   │   yield item                                                                 │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_functions.py:1992 in _map                                                              │
+│                                                                                                  │
+│   1991 │   │   │   ) as stream:                                                                  │
+│ ❱ 1992 │   │   │   │   async for item in stream:                                                 │
+│   1993 │   │   │   │   │   yield item                                                            │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/parallel_map.py:971 in _map_invocation_inputplane                                       │
+│                                                                                                  │
+│    970 │   ) as merged:                                                                          │
+│ ❱  971 │   │   async for maybe_output in merged:                                                 │
+│    972 │   │   │   if maybe_output is not None:  # ignore None sentinels                         │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/async_utils.py:1132 in async_merge                                               │
+│                                                                                                  │
+│   1131 │   │   │   │   │   assert_type(item, ExceptionWrapper)                                   │
+│ ❱ 1132 │   │   │   │   │   raise item.value                                                      │
+│   1133                                                                                           │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/async_utils.py:1111 in producer                                                  │
+│                                                                                                  │
+│   1110 │   │   │   async with aclosing(generator) as stream:                                     │
+│ ❱ 1111 │   │   │   │   async for item in stream:                                                 │
+│   1112 │   │   │   │   │   await queue.put(ValueWrapper(item))                                   │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/parallel_map.py:926 in poll_outputs                                                     │
+│                                                                                                  │
+│    925 │   │   ) as streamer:                                                                    │
+│ ❱  926 │   │   │   async for idx, output in streamer:                                            │
+│    927 │   │   │   │   if not order_outputs:                                                     │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/async_utils.py:1261 in async_map_ordered                                         │
+│                                                                                                  │
+│   1260 │   async with aclosing(async_map(async_zip(counter(), input_generator), mapper_func_wra  │
+│ ❱ 1261 │   │   async for output_idx, output_item in stream:                                      │
+│   1262 │   │   │   buffer[output_idx] = output_item                                              │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/async_utils.py:1237 in async_map                                                 │
+│                                                                                                  │
+│   1236 │   ) as stream:                                                                          │
+│ ❱ 1237 │   │   async for item in stream:                                                         │
+│   1238 │   │   │   yield item                                                                    │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/async_utils.py:1132 in async_merge                                               │
+│                                                                                                  │
+│   1131 │   │   │   │   │   assert_type(item, ExceptionWrapper)                                   │
+│ ❱ 1132 │   │   │   │   │   raise item.value                                                      │
+│   1133                                                                                           │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/async_utils.py:1111 in producer                                                  │
+│                                                                                                  │
+│   1110 │   │   │   async with aclosing(generator) as stream:                                     │
+│ ❱ 1111 │   │   │   │   async for item in stream:                                                 │
+│   1112 │   │   │   │   │   await queue.put(ValueWrapper(item))                                   │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/async_utils.py:1226 in worker                                                    │
+│                                                                                                  │
+│   1225 │   │   │   if isinstance(item, ValueWrapper):                                            │
+│ ❱ 1226 │   │   │   │   res = await prevent_cancellation_abortion(async_mapper_func(item.value))  │
+│   1227 │   │   │   │   yield res                                                                 │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/async_utils.py:1191 in prevent_cancellation_abortion                             │
+│                                                                                                  │
+│   1190 │   try:                                                                                  │
+│ ❱ 1191 │   │   return await asyncio.shield(t)                                                    │
+│   1192 │   except asyncio.CancelledError:                                                        │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/async_utils.py:1250 in mapper_func_wrapper                                       │
+│                                                                                                  │
+│   1249 │   async def mapper_func_wrapper(tup: tuple[int, T]) -> tuple[int, V]:                   │
+│ ❱ 1250 │   │   return (tup[0], await async_mapper_func(tup[1]))                                  │
+│   1251                                                                                           │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/parallel_map.py:915 in fetch_output                                                     │
+│                                                                                                  │
+│    914 │   │   │   else:                                                                         │
+│ ❱  915 │   │   │   │   raise e                                                                   │
+│    916 │   │   return (item.idx, output)                                                         │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/parallel_map.py:910 in fetch_output                                                     │
+│                                                                                                  │
+│    909 │   │   try:                                                                              │
+│ ❱  910 │   │   │   output = await _process_result(item.result, item.data_format, input_plane_st  │
+│    911 │   │   except Exception as e:                                                            │
+│                                                                                                  │
+│ /Users/varun/Downloads/open_source/steering-externalities-repro/.venv/lib/python3.11/site-packag │
+│ es/modal/_utils/function_utils.py:572 in _process_result                                         │
+│                                                                                                  │
+│   571 │   │   │                                                                                  │
+│ ❱ 572 │   │   │   raise exc_with_hints(exc)                                                      │
+│   573                                                                                            │
+│                                                                                                  │
+│               ...Remote call to Modal Function (ta-01M8QBJD2MJ0QAQXCY8Q6RS9KR)...                │
+│                                                                                                  │
+│ /root/modal_app.py:65 in extract_vector                                                          │
+│                                                                                                  │
+│ ❱ 65 vec = _extract(model, tok, qs, suffixes, method=method, accumulate=accumulate, pairing=p    │
+│                                                                                                  │
+│                                                                                                  │
+│ /root/steer_repro/steering.py:50 in extract_vector                                               │
+│                                                                                                  │
+│ ❱ 50 vec = SteeringVector.train(model=model, tokenizer=tokenizer, steering_dataset=ds, method    │
+│                                                                                                  │
+│                                                                                                  │
+│ /usr/local/lib/python3.11/site-packages/activation_steering/steering_vector.py:52 in train       │
+│                                                                                                  │
+│ ❱ 52 dirs, variances = read_representations(                                                     │
+│                                                                                                  │
+│                                                                                                  │
+│ /usr/local/lib/python3.11/site-packages/activation_steering/steering_vector.py:173 in            │
+│ read_representations                                                                             │
+│                                                                                                  │
+│ ❱ 173 layer_hiddens = batched_get_hiddens(                                                       │
+│                                                                                                  │
+│                                                                                                  │
+│ /usr/local/lib/python3.11/site-packages/activation_steering/steering_vector.py:310 in            │
+│ batched_get_hiddens                                                                              │
+│                                                                                                  │
+│ ❱ 310 hidden_states[layer_id].append(accumulated_hidden_state.squeeze().cpu().numpy())           │
+│                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+TypeError: Got unsupported ScalarType BFloat16

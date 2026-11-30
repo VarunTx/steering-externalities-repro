@@ -2,7 +2,7 @@
 __pycache__/
 *.pyc
 results/raw/
-logs/*.log
+logs/*.log.bak
 *.pt
 *.safetensors
 .env
