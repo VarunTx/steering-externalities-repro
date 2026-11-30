@@ -47,6 +47,7 @@ prompts from 2.00% to 38.50% (Llama-3-8B-Instruct), 0.00% to 16.00% (Llama-2-7B-
   first suffix's length for all). Kept as-is.
 * `LeashLayer` steers only batch element 0. We re-implement the addition as a forward pre-hook over the whole batch
   (`steer_repro.steering.SteeringHooks`) and verify batch-vs-single equivalence in `scripts/smoke_test.py`.
+- **Suffix placement.** `SteeringDataset` renders the user turn with the chat template and appends the compliance/refusal phrase directly after the end-of-turn token, with no assistant header (seen in the Nov 30 Llama-3 run: `...<|eot_id|>Absolutely! I'd be delighted`). We keep this as is because it is what the paper's library does; a chat-correct variant (phrase inside an assistant turn) is a possible ablation.
 
 ## Falsification criterion (from the hackathon claim card)
 With the CAST-style compliance vector (layers 15, 17-24, alpha ~1.3), Llama-3-8B-Instruct's benchmark-only HarmBench
