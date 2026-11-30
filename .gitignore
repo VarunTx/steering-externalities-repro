@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+results/raw/
+logs/*.log
+*.pt
+*.safetensors
+.env
+.DS_Store
