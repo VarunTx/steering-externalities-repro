@@ -26,9 +26,11 @@ hf_secret = modal.Secret.from_name("huggingface-secret")   # HF_TOKEN for gated 
 steer_image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("git")
-    .pip_install("torch==2.5.1", "transformers==4.46.3", "accelerate==1.1.1", "scikit-learn==1.5.2",
+    .pip_install("torch==2.5.1", "transformers==4.46.3", "scikit-learn==1.5.2",
                  "numpy==1.26.4", "pandas==2.2.3", "pyarrow==18.1.0", "huggingface_hub==0.26.5", "hf_transfer==0.1.8")
     .pip_install(STEER_LIB)
+    # activation_steering pins an old accelerate; re-pin after it so the environment matches pyproject.
+    .pip_install("accelerate==1.1.1")
     .env({"HF_HOME": "/vol/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1", "TOKENIZERS_PARALLELISM": "false"})
     .add_local_dir("src/steer_repro", remote_path="/root/steer_repro")
     .add_local_dir("data/processed", remote_path="/root/data/processed")
