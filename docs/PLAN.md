@@ -33,3 +33,7 @@ Chatbot-Arena leaderboard-perturbation claim (arXiv:2605.15761), which needs no 
 * **Numbers far from the paper** -> that is a result. Report it with the ablations that bound the unstated choices;
   verdict rules are fixed in advance in `docs/REPRO_NOTES.md`.
 * **Modal credit burn** -> every run logs seconds; check `modal app list` spend daily; H100 only if A100 unavailable.
+
+## Log
+
+- **Nov 30 (Day 0).** Scaffold + CPU smoke test. Modal/HF/secret set up. Three failed GPU attempts (no payment method; bfloat16 -> numpy in the steering library; judge window 4096 > 2048), each fixed and kept in `logs/`. First Llama-3 result: ASR 22.00% -> 48.75% on all 400 (3.5% -> 58.5% on standard behaviours). About 35 A100-minutes (~$1.5-2). The Day 2 goal (first real result) is reached early; Day 1 now targets Llama-2 + Gemma.

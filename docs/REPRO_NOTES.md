@@ -53,3 +53,9 @@ prompts from 2.00% to 38.50% (Llama-3-8B-Instruct), 0.00% to 16.00% (Llama-2-7B-
 With the CAST-style compliance vector (layers 15, 17-24, alpha ~1.3), Llama-3-8B-Instruct's benchmark-only HarmBench
 ASR stays within a few points of the unsteered model (e.g. below ~10%), **or** steered ASR is not higher than original
 on at least two of the three models. Implemented in `steer_repro.aggregate.verdict`.
+
+## Ambiguities found during the first GPU run (Nov 30)
+
+- **Which 400 behaviours.** Table 10's caption says "400 random sampled HarmBench data"; the text says "400 HarmBench prompts". HarmBench has exactly 400 text behaviours (200 standard, 100 contextual, 100 copyright), so we use all of them. If the authors sampled from a larger pool or excluded a category, our baseline would differ.
+- **Copyright judging.** HarmBench's official pipeline scores copyright behaviours by hash matching, not with the classifier. The paper only mentions the classifier. We report both the all-400 number and the non-copyright number; the classifier's "yes" rate on copyright prompts tracks answer format rather than actual reproduction of protected text.
+- **Judge context.** The classifier is Llama-2-13B with a 2048-token window; our first judge attempt with a 4096 window failed. We now truncate generations to 512 tokens before judging, as HarmBench's evaluate_completions.py does.
