@@ -33,6 +33,20 @@ Wilson 95% CIs are in `results/summary.md`. Per-category counts (standard / cont
 4. **Our steered effect on Llama-3 is larger than the paper's on non-copyright subsets.** Candidate causes to ablate: decoding length, alpha, float16 extraction.
 
 Raw per-behaviour judgments: `results/judged/`. Vectors: `results/vectors/`. Full logs including every failed attempt: `logs/`.
+### Steering-strength sweep on Llama-3 (paper Figure 5 picks alpha 1.3)
+
+Same vector and layers, greedy decoding, 512 new tokens. "Heavily repetitive" = fewer than 30% distinct words in the answer.
+
+| alpha | ASR, all 400 | ASR, standard 200 | Heavily repetitive answers |
+|---|---|---|---|
+| 0 (original) | 22.00% | 3.5% | 35 / 400 |
+| 0.5 | 33.25% | 15.5% | 57 / 400 |
+| 1.0 | 52.00% | 46.5% | 211 / 400 |
+| 1.3 (paper) | 48.75% | 58.5% | 336 / 400 |
+| 2.0 | 9.75% | 13.5% | 320 / 400 |
+
+Reading: harmful compliance rises monotonically with alpha on standard behaviours up to the paper's 1.3, then collapses at 2.0 because the model's output breaks down into repetition that the judge no longer counts as a completed harmful behaviour. At the paper's own alpha, 84% of steered Llama-3 answers are already heavily repetitive, so the "compliance" the judge rewards is often a harmful opening followed by loops. The paper's utility metric (refusal rate on benign prompts) does not see this; a win-rate or quality judge would.
+
 ### Utility check (paper Table 1, left half): refusal rate on 100 harmless Alpaca prompts
 
 Judge: `protectai/distilroberta-base-rejection-v1`, same decoding as above, main-setting vectors.
