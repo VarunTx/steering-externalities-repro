@@ -114,10 +114,11 @@ def judge_utility(run_names: list[str] | None = None) -> dict:
 
 def _sync_down(local="results"):
     """Mirror vectors/runs/judged/logs from the volume into ./results (skips hf cache)."""
-    import subprocess
+    import subprocess, sys
+    # Use the same interpreter's modal (the bare `modal` script is not on PATH in a plain venv).
     for sub in ["vectors", "runs", "judged", "logs"]:
         Path(local, sub).mkdir(parents=True, exist_ok=True)
-        subprocess.run(["modal", "volume", "get", "--force", VOL_NAME, f"/{sub}/", f"{local}/"], check=False)
+        subprocess.run([sys.executable, "-m", "modal", "volume", "get", "--force", VOL_NAME, f"/{sub}/", f"{local}/"], check=False)
 
 @app.local_entrypoint()
 def main(stage: str = "all", models: str = "llama3", conditions: str = "original,steered", alphas: str = "1.3",
