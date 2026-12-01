@@ -130,7 +130,7 @@ PARTS=main scripts/run_all.sh                           # only the main table, a
 come from the ungated NousResearch mirrors by default, which is what our numbers used; `PREFER_FALLBACK=0` tries
 `meta-llama/*` first. Exact package versions: `env/local.lock.txt` (your machine), `env/steer_image.lock.txt` and
 `env/judge_image.lock.txt` (inside the two Modal containers; regenerate with `modal run modal_app.py --stage freeze`).
-CPU-only check of the pipeline on a 135M model: `.venv/bin/python scripts/smoke_test.py`.
+CPU-only check of the pipeline on a 135M model (needs the optional torch extra): `uv pip install --python .venv/bin/python -e ".[local]" && .venv/bin/python scripts/smoke_test.py`.
 
 | Number in this README | Produced by |
 |---|---|
