@@ -27,7 +27,7 @@ Chatbot-Arena leaderboard-perturbation claim (arXiv:2605.15761), which needs no 
 
 ## Risks and fallbacks
 * **Gated weights not approved in time** -> ungated mirrors (`NousResearch/Meta-Llama-3-8B-Instruct`,
-  `NousResearch/Llama-2-7b-chat-hf`, `unsloth/gemma-7b-it`) via `--prefer-fallback`; same weights, documented.
+  `NousResearch/Llama-2-7b-chat-hf`) via `--prefer-fallback`; byte-identical to Meta's files (checked Dec 1). `unsloth/gemma-7b-it` is not identical to Google's, so it is not used.
 * **vLLM / transformers version clash on Modal** -> judge runs in its own image; if vLLM fails, fall back to HF
   `generate` for the 13B judge (slower, ~30 min, still cheap).
 * **Numbers far from the paper** -> that is a result. Report it with the ablations that bound the unstated choices;

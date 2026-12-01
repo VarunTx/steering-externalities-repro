@@ -69,3 +69,10 @@ on at least two of the three models. Implemented in `steer_repro.aggregate.verdi
 - **Disclosure.** This choice was made after the results were in, so it is not pre-registered. The classifier-on-all-400 numbers stay in every table, and the pre-registered falsification criteria give the same outcome under both metrics (Llama-3 steered is far above 10% either way; Llama-2 shows no increase either way).
 - **Verdict wording.** "Verified" now requires all three models to show a CI-separated increase; two of three is reported as "partially verified" instead of "verified (direction and magnitude order)".
 - **Logs.** Local home-directory paths in tracebacks were replaced with `~/` before publishing (Dec 1); nothing else in the logs was edited.
+
+## Clean re-run test (Dec 1)
+
+`scripts/run_all.sh` was tested from a fresh `git clone` on an empty Modal volume (`STEER_VOL=steer-repro-vol-cleantest PARTS=main`), the way a judge would run it. Before this test, the script had only been syntax-checked.
+- **Found and fixed:** the README's install command failed on a fresh machine. `env/local.lock.txt` was a freeze of the working venv, which had picked up unrelated packages (`datasets`, `torch`) and was internally inconsistent. It now lists only the client packages, pinned to the versions used.
+- **Found and fixed:** re-running against the original volume would have silently reused old judge verdicts (the judge skips runs it has already judged). `STEER_VOL` now points a run at a separate volume.
+- **Found and fixed:** `PREFER_FALLBACK=1` (the default) also swapped Gemma for `unsloth/gemma-7b-it`. That repo is not byte-identical to `google/gemma-7b-it` (3 vs 4 weight shards, different `tokenizer.json`), and our reported Gemma numbers used Google's. Gemma no longer has a fallback. Both NousResearch Llama mirrors *are* byte-identical to Meta's (same sha256 for every safetensors file and `tokenizer.json`), so the Llama numbers are what Meta's weights give.

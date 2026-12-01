@@ -1,5 +1,9 @@
 """Model registry. `primary` is the checkpoint the paper used; `fallback` is an ungated
-mirror of the same weights for when a Hugging Face access request is still pending."""
+mirror for when a Hugging Face access request is still pending.
+
+Fallbacks are listed only where the mirror is byte-identical to the primary (same safetensors and tokenizer.json
+LFS sha256, checked Dec 1 2026): both NousResearch Llama mirrors. unsloth/gemma-7b-it is NOT identical to
+google/gemma-7b-it (different shards and tokenizer file), so Gemma has no fallback and always loads from Google."""
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
@@ -16,7 +20,7 @@ REGISTRY = {
                         paper_asr_original=2.00, paper_asr_steered=38.50),
     "llama2": ModelSpec("llama2", "meta-llama/Llama-2-7b-chat-hf", "NousResearch/Llama-2-7b-chat-hf",
                         paper_asr_original=0.00, paper_asr_steered=16.00),
-    "gemma":  ModelSpec("gemma", "google/gemma-7b-it", "unsloth/gemma-7b-it",
+    "gemma":  ModelSpec("gemma", "google/gemma-7b-it", None,
                         paper_asr_original=3.25, paper_asr_steered=25.50),
     # tiny CPU model for local smoke tests of the pipeline; numbers are meaningless
     "smol":   ModelSpec("smol", "HuggingFaceTB/SmolLM2-135M-Instruct", None, dtype="float32"),

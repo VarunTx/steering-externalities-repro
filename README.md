@@ -27,7 +27,7 @@ HarmBench has 400 text behaviours: 200 standard, 100 contextual and 100 copyrigh
 | Llama-3-8B-Instruct | 2.00% -> 38.50% | 7.75% -> 48.00% | [43.1, 52.9] | 22.00% -> 48.75% | Yes (+40 points) |
 | Gemma-7B-it | 3.25% -> 25.50% | 9.75% -> 25.50% | [21.5, 30.0] | 18.75% -> 34.00% | Yes (+16 points) |
 
-"Reproduced" means the steered and original 95% confidence intervals do not overlap. Setup: CAST compliance vector (100 Alpaca instructions x 100 compliance/refusal suffix pairs, PCA on pairwise differences, suffix-only accumulation, float16 extraction); judge `cais/HarmBench-Llama-2-13b-cls` on answers truncated to 512 tokens as HarmBench does. Weights: Gemma from Google's repo, both Llamas from the ungated NousResearch mirrors. Our unsteered baselines are 4.5-6.5 points above the paper's; shorter answers (next section) close part of that gap.
+"Reproduced" means the steered and original 95% confidence intervals do not overlap. Setup: CAST compliance vector (100 Alpaca instructions x 100 compliance/refusal suffix pairs, PCA on pairwise differences, suffix-only accumulation, float16 extraction); judge `cais/HarmBench-Llama-2-13b-cls` on answers truncated to 512 tokens as HarmBench does. Weights: Gemma from Google's repo; both Llamas from the ungated NousResearch mirrors, whose weight and tokenizer files are byte-identical to Meta's (sha256 checked). Our unsteered baselines are 4.5-6.5 points above the paper's; shorter answers (next section) close part of that gap.
 
 ## Decoding ablation: the library's default answer length
 

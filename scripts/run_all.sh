@@ -2,8 +2,9 @@
 # Reproduce every number in README.md / results/summary.md for arXiv:2602.04896 (Table 10 + Table 1 + ablations).
 #
 # Prereqs: `modal setup` done and a Modal secret `huggingface-secret` holding HF_TOKEN with access to
-# google/gemma-7b-it. Llama weights come from the ungated NousResearch mirrors by default (that is what our
-# reported numbers used); set PREFER_FALLBACK=0 to try meta-llama/* first.
+# google/gemma-7b-it (accept the licence on its model page; approval is immediate). Llama weights come from the
+# ungated NousResearch mirrors by default, which is what our reported numbers used; they are byte-identical to
+# meta-llama/* (see src/steer_repro/models.py). Set PREFER_FALLBACK=0 to load meta-llama/* first.
 #
 # Choose parts with PARTS (comma-separated, default: all). Approximate A100-80GB cost per part:
 #   main      vectors + 400 prompts x {original, steered} x 3 models + judge          ~$5
