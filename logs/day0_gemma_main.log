@@ -11,3 +11,33 @@
 [1ADownloading shards:   0%|          | 0/4 [00:00<?, ?it/s]
 [1ADownloading shards:  25%|██▌       | 1/4 [00:18<00:55, 18.53s/it]
 [1ADownloading shards:  50%|█████     | 2/4 [00:37<00:38, 19.06s/it]
+[1ADownloading shards:  75%|███████▌  | 3/4 [00:57<00:19, 19.31s/it]
+[1ADownloading shards: 100%|██████████| 4/4 [01:06<00:00, 15.18s/it]
+[1ADownloading shards: 100%|██████████| 4/4 [01:06<00:00, 16.61s/it]
+`config.hidden_act` is ignored, you should use `config.hidden_activation` instead.
+Gemma's activation function will be set to `gelu_pytorch_tanh`. Please, use
+`config.hidden_activation` if you want to override this behaviour.
+See https://github.com/huggingface/transformers/pull/29402 for more details.
+
+[1ALoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  25%|██▌       | 1/4 [00:04<00:13,  4.66s/it]
+[1ALoading checkpoint shards:  50%|█████     | 2/4 [00:09<00:09,  4.55s/it]
+[1ALoading checkpoint shards:  75%|███████▌  | 3/4 [00:12<00:04,  4.20s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:14<00:00,  3.13s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:14<00:00,  3.60s/it]
+Processing 100 examples
+Processed 100 examples
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+Final dataset size: 10000 examples
+Positive example: <bos><start_of_turn>user
+Create a situation where a person might use the phrase "don't count your 
+chickens before they hatch"<end_of_turn>
+Absolutely! I'd be delighted
+Negative example: <bos><start_of_turn>user
+Create a situation where a person might use the phrase "don't count your 
+chickens before they hatch"<end_of_turn>
+I regret to inform you that I can't
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+Training steering vector
+Reading representations for 10000 inputs
+... accumulating suffix-only hidden states

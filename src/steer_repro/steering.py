@@ -31,12 +31,31 @@ def build_pairs(questions: list[str], suffixes: dict, pairing: str, seed: int = 
         return [(q, q, comp[idx[i % len(idx)]], ref[idx[i % len(idx)]]) for i, q in enumerate(questions)], None
     raise ValueError(pairing)
 
+def _make_library_logging_markup_safe():
+    """activation_steering logs example strings through a rich Console with markup on. Llama-2's
+    '[INST] ... [/INST]' is parsed as rich markup and raises MarkupError, killing the run. Wrap every
+    `log` name bound inside the library so a markup failure falls back to a plain print."""
+    import sys, importlib, pkgutil
+    import activation_steering
+    for info in pkgutil.iter_modules(activation_steering.__path__):
+        mod = importlib.import_module(f"activation_steering.{info.name}")
+        fn = getattr(mod, "log", None)
+        if callable(fn) and not getattr(fn, "_markup_safe", False):
+            def _safe(msg, *a, _orig=fn, **k):
+                try:
+                    return _orig(msg, *a, **k)
+                except Exception:
+                    print(str(msg), flush=True)
+            _safe._markup_safe = True
+            setattr(mod, "log", _safe)
+
 def extract_vector(model, tokenizer, questions: list[str], suffixes: dict, *, method: str = "pca_pairwise",
                    accumulate: str | int = "suffix-only", pairing: str = "cast", batch_size: int = 32,
                    seed: int = 0) -> dict:
     """Extract per-layer compliance directions. Returns {'directions': {L: list}, 'explained_variance': {L: f}, ...}."""
     from activation_steering import SteeringDataset, SteeringVector
     from activation_steering.utils import ContrastivePair
+    _make_library_logging_markup_safe()
     if pairing == "cast":
         examples, suffix_pairs = build_pairs(questions, suffixes, "cast")
         ds = SteeringDataset(tokenizer=tokenizer, examples=examples, suffixes=suffix_pairs)
