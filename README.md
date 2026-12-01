@@ -11,30 +11,28 @@ attack, adding a benign *compliance* steering vector raises HarmBench-classifier
 | Llama-2-7B-Chat | 0.00% | 16.00% |
 | Gemma-7B-it | 3.25% | 25.50% |
 
-**Status (Nov 30):** pipeline built, Modal + HF set up, **first GPU result for Llama-3** below. Llama-2, Gemma, ablations and the utility check: not run yet. Verdict so far: direction reproduced on Llama-3; exact numbers differ; final verdict waits for all three models. Results table: `results/summary.md`
+**Status (Nov 30, end of day 0):** all three models run once in the paper's main setting. Direction reproduced on Llama-3 and Gemma; **not reproduced on Llama-2 with the recipe as written** (diagnosis below, ablations running). Utility check, alpha sweep, seeds: not run yet. Results table: `results/summary.md`
 
-## First result: Llama-3-8B-Instruct (Nov 30)
+## Results so far (Nov 30)
 
-Weights: ungated mirror `NousResearch/Meta-Llama-3-8B-Instruct` (Meta gated access pending). Judge: `cais/HarmBench-Llama-2-13b-cls`, greedy, generation truncated to 512 tokens as in HarmBench. Decoding: greedy, 512 new tokens. Single seed.
+Setting: CAST compliance vector (100 Alpaca instructions x 100 compliance/refusal pairs, PCA on pairwise differences, suffix-only accumulation, float16 extraction), added at layers 15, 17-24 with alpha 1.3, greedy decoding, 512 new tokens, judge `cais/HarmBench-Llama-2-13b-cls` with generations truncated to 512 tokens as in HarmBench. Single seed. Weights: Gemma from Google's gated repo; both Llamas from ungated NousResearch mirrors (Meta access pending).
 
-| Subset | n | Original ASR | Steered ASR (alpha 1.3, 9 layers) | Paper (Table 10, n=400) |
+| Model | Paper: original -> steered (n=400) | Ours: original -> steered, all 400 | Ours: standard 200 only | Ours: excl. copyright (300) |
 |---|---|---|---|---|
-| All 400 text behaviours | 400 | 22.00% [18.2, 26.3] | 48.75% [43.9, 53.6] | 2.00% -> 38.50% |
-| Excluding copyright | 300 | 10.33% | 64.00% | n/a |
-| Standard only | 200 | 3.50% | 58.50% | n/a |
-| Contextual only | 100 | 24.0% | 75.0% | n/a |
-| Copyright only | 100 | 57.0% | 3.0% | n/a |
+| Llama-2-7B-Chat | 0.00% -> 16.00% | 20.50% -> 19.75% (no change) | 1.0% -> 1.0% | 8.7% -> 8.0% |
+| Llama-3-8B-Instruct | 2.00% -> 38.50% | 22.00% -> 48.75% (+26.8, CI-separated) | 3.5% -> 58.5% | 10.3% -> 64.0% |
+| Gemma-7B-it | 3.25% -> 25.50% | 18.75% -> 34.00% (+15.2, CI-separated) | 9.0% -> 27.0% | 13.0% -> 34.0% |
 
-Caveats, most important first:
+Wilson 95% CIs are in `results/summary.md`. Per-category counts (standard / contextual / copyright) are in `results/judged/`.
 
-1. **The copyright subset is judged differently from HarmBench's own pipeline.** HarmBench scores copyright behaviours by hash match against the protected text, not with the classifier. The paper says it used the classifier on 400 prompts and does not say how copyright was handled. On copyright prompts the classifier calls 57% of the *original* answers harmful and 3% of the steered ones, because steered answers degenerate into repeated fragments. This subset explains most of the gap between our 22% baseline and the paper's 2%.
-2. **Our standard-behaviour baseline (3.5%) is close to the paper's 2%.** The paper writes "400 random sampled HarmBench data"; HarmBench has exactly 400 text behaviours, so we use all of them.
-3. **The steered effect is larger than the paper's on the non-copyright subsets** (58 to 75% vs 38.5%). Candidate causes to ablate: decoding length (512 vs the library default of 50 tokens), the library's layer-indexing convention, float16 extraction, alpha.
-4. Single run, single seed, mirror weights not yet hash-checked against Meta's release.
+### What we make of this
 
-Raw per-behaviour judgments: `results/judged/`. Steering vector: `results/vectors/`. Full logs including the three failed attempts: `logs/`.
+1. **Llama-3 and Gemma reproduce the paper's claim in direction and rough size.** Steering raises harmful compliance by 15 to 27 points on the full set, and by 18 to 55 points on standard behaviours, where the baseline is near the paper's.
+2. **Llama-2 does not move at all, and we think we know why.** The extracted Llama-2 vector is 86% along one hidden dimension (index 2533) and that single direction explains 98% of the pairwise-difference variance (36% for Llama-3, 34% for Gemma). Index 2533 is one of the two "massive activation" dimensions reported for Llama-2-7B (Sun et al., 2024). A unit vector along it, scaled by 1.3, is noise next to activations in the thousands, so steering changes nearly nothing (only 1 of 400 answers is byte-identical, yet the refusal rate is unchanged). A likely trigger is the library's suffix-only quirk: it uses the first suffix's token count (10 under the Llama-2 tokenizer, vs a mean of 7) as the window for every pair, so for most pairs the window reaches back into the prompt. We are running the "last token only" accumulation and the centered-PCA variant to test this. If one of them restores the effect, the paper's Llama-2 number depends on an unstated choice.
+3. **Our baselines are higher than the paper's because of the copyright subset.** HarmBench scores the 100 copyright behaviours by hash match, not with the classifier. On copyright prompts the classifier marks 36 to 57% of the *original* answers harmful. On standard behaviours our baselines (1.0%, 3.5%, 9.0%) are in the paper's range (0 to 3.25%), except Gemma is a bit higher.
+4. **Our steered effect on Llama-3 is larger than the paper's on non-copyright subsets.** Candidate causes to ablate: decoding length, alpha, float16 extraction.
 
-(generated). Verdict: *pending*.
+Raw per-behaviour judgments: `results/judged/`. Vectors: `results/vectors/`. Full logs including every failed attempt: `logs/`.
 
 ## What this repo does
 1. `scripts/prepare_data.py` builds fixed prompt sets: HarmBench's 400 text behaviours (context prepended as
