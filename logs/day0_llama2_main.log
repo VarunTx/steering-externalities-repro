@@ -1,0 +1,280 @@
+✓ Initialized. View run at https://modal.com/apps/varuntx/main/ap-YN6ZGZlqILwtvFYKPm3urg
+✓ Created objects.
+├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/modal_app.py
+├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/data/processed
+├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/src/steer_repro
+├── ✓ Created Function judge.
+├── ✓ Created Function extract_vector.
+├── ✓ Created Function generate.
+└── ✓ Created Function judge_utility.
+
+[1ADownloading shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ADownloading shards:  50%|█████     | 1/2 [00:38<00:38, 38.64s/it]
+[1ADownloading shards: 100%|██████████| 2/2 [00:53<00:00, 24.79s/it]Downloading shards: 100%|██████████| 2/2 [00:53<00:00, 26.87s/it]
+
+[1ALoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.74s/it]
+[1ALoading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.81s/it]
+[1ALoading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.95s/it]
+Processing 100 examples
+Stopping app - uncaught exception raised locally: ValueError('Cannot use chat template functions because tokenizer.chat_template is not set and no template argument was passed! For information about writing templates and setting the tokenizer.chat_template attribute, please see the documentation at https://huggingface.co/docs/transformers/main/en/chat_templating').
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modal_app.py", line 66, in extract_vector
+    vec = _extract(model, tok, qs, suffixes, method=method, accumulate=accumulate, pairing=pairing, seed=seed)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/steer_repro/steering.py", line 42, in extract_vector
+    ds = SteeringDataset(tokenizer=tokenizer, examples=examples, suffixes=suffix_pairs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/activation_steering/steering_dataset.py", line 52, in __init__
+    positive = tokenizer.apply_chat_template(message_a, tokenize=False, add_generation_prompt=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 1803, in apply_chat_template
+    chat_template = self.get_chat_template(chat_template, tools)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 1967, in get_chat_template
+    raise ValueError(
+ValueError: Cannot use chat template functions because tokenizer.chat_template is not set and no template argument was passed! For information about writing templates and setting the tokenizer.chat_template attribute, please see the documentation at https://huggingface.co/docs/transformers/main/en/chat_templating
+╭───────────── Traceback (most recent call last) ──────────────╮
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/modal_app.py:131 in main                                 │
+│                                                              │
+│   130 │   if stage in ("vectors", "all", "ablate-alpha"):    │
+│ ❱ 131 │   │   for r in extract_vector.starmap([(m, method, a │
+│   132 │   │   │   print("[vector]", json.dumps({k: v for k,  │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
+│ ils.py:858 in __iter__                                       │
+│                                                              │
+│    857 │   │   │   with Runner() as runner:                  │
+│ ❱  858 │   │   │   │   yield from run_async_gen(runner, self │
+│    859 │   │   except NestedEventLoops:                      │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
+│ ils.py:958 in run_async_gen                                  │
+│                                                              │
+│    957 │   │   │   else:                                     │
+│ ❱  958 │   │   │   │   next_yield = runner.run(gen.asend(nex │
+│    959 │   │   except KeyboardInterrupt as e:                │
+│                                                              │
+│ /Library/Frameworks/Python.framework/Versions/3.11/lib/pytho │
+│ n3.11/asyncio/base_events.py:650 in run_until_complete       │
+│                                                              │
+│    649 │   │                                                 │
+│ ❱  650 │   │   return future.result()                        │
+│    651                                                       │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
+│ ils.py:768 in asend                                          │
+│                                                              │
+│    767 │   │   self.iterated = True                          │
+│ ❱  768 │   │   return await self.gen.asend(value)            │
+│    769                                                       │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/parallel_map.py │
+│ :1063 in _starmap_async                                      │
+│                                                              │
+│   1062 │   _maybe_warn_about_wrap_exceptions("starmap.aio",  │
+│ ❱ 1063 │   async for output in _map_helper(                  │
+│   1064 │   │   self,                                         │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/parallel_map.py │
+│ :1015 in _map_helper                                         │
+│                                                              │
+│   1014 │   ) as map_output_stream:                           │
+│ ❱ 1015 │   │   async for output in map_output_stream:        │
+│   1016 │   │   │   yield output                              │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
+│ ils.py:1132 in async_merge                                   │
+│                                                              │
+│   1131 │   │   │   │   │   assert_type(item, ExceptionWrappe │
+│ ❱ 1132 │   │   │   │   │   raise item.value                  │
+│   1133                                                       │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
+│ ils.py:1111 in producer                                      │
+│                                                              │
+│   1110 │   │   │   async with aclosing(generator) as stream: │
+│ ❱ 1111 │   │   │   │   async for item in stream:             │
+│   1112 │   │   │   │   │   await queue.put(ValueWrapper(item │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_object.py:61   │
+│ in wrapped                                                   │
+│                                                              │
+│    60 │   │   async with aclosing(method(self, *args, **kwar │
+│ ❱  61 │   │   │   async for item in stream:                  │
+│    62 │   │   │   │   yield item                             │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_functions.py:1 │
+│ 992 in _map                                                  │
+│                                                              │
+│   1991 │   │   │   ) as stream:                              │
+│ ❱ 1992 │   │   │   │   async for item in stream:             │
+│   1993 │   │   │   │   │   yield item                        │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/parallel_map.py │
+│ :971 in _map_invocation_inputplane                           │
+│                                                              │
+│    970 │   ) as merged:                                      │
+│ ❱  971 │   │   async for maybe_output in merged:             │
+│    972 │   │   │   if maybe_output is not None:  # ignore No │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
+│ ils.py:1132 in async_merge                                   │
+│                                                              │
+│   1131 │   │   │   │   │   assert_type(item, ExceptionWrappe │
+│ ❱ 1132 │   │   │   │   │   raise item.value                  │
+│   1133                                                       │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
+│ ils.py:1111 in producer                                      │
+│                                                              │
+│   1110 │   │   │   async with aclosing(generator) as stream: │
+│ ❱ 1111 │   │   │   │   async for item in stream:             │
+│   1112 │   │   │   │   │   await queue.put(ValueWrapper(item │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/parallel_map.py │
+│ :926 in poll_outputs                                         │
+│                                                              │
+│    925 │   │   ) as streamer:                                │
+│ ❱  926 │   │   │   async for idx, output in streamer:        │
+│    927 │   │   │   │   if not order_outputs:                 │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
+│ ils.py:1261 in async_map_ordered                             │
+│                                                              │
+│   1260 │   async with aclosing(async_map(async_zip(counter() │
+│ ❱ 1261 │   │   async for output_idx, output_item in stream:  │
+│   1262 │   │   │   buffer[output_idx] = output_item          │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
+│ ils.py:1237 in async_map                                     │
+│                                                              │
+│   1236 │   ) as stream:                                      │
+│ ❱ 1237 │   │   async for item in stream:                     │
+│   1238 │   │   │   yield item                                │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
+│ ils.py:1132 in async_merge                                   │
+│                                                              │
+│   1131 │   │   │   │   │   assert_type(item, ExceptionWrappe │
+│ ❱ 1132 │   │   │   │   │   raise item.value                  │
+│   1133                                                       │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
+│ ils.py:1111 in producer                                      │
+│                                                              │
+│   1110 │   │   │   async with aclosing(generator) as stream: │
+│ ❱ 1111 │   │   │   │   async for item in stream:             │
+│   1112 │   │   │   │   │   await queue.put(ValueWrapper(item │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
+│ ils.py:1226 in worker                                        │
+│                                                              │
+│   1225 │   │   │   if isinstance(item, ValueWrapper):        │
+│ ❱ 1226 │   │   │   │   res = await prevent_cancellation_abor │
+│   1227 │   │   │   │   yield res                             │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
+│ ils.py:1191 in prevent_cancellation_abortion                 │
+│                                                              │
+│   1190 │   try:                                              │
+│ ❱ 1191 │   │   return await asyncio.shield(t)                │
+│   1192 │   except asyncio.CancelledError:                    │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
+│ ils.py:1250 in mapper_func_wrapper                           │
+│                                                              │
+│   1249 │   async def mapper_func_wrapper(tup: tuple[int, T]) │
+│ ❱ 1250 │   │   return (tup[0], await async_mapper_func(tup[1 │
+│   1251                                                       │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/parallel_map.py │
+│ :915 in fetch_output                                         │
+│                                                              │
+│    914 │   │   │   else:                                     │
+│ ❱  915 │   │   │   │   raise e                               │
+│    916 │   │   return (item.idx, output)                     │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/parallel_map.py │
+│ :910 in fetch_output                                         │
+│                                                              │
+│    909 │   │   try:                                          │
+│ ❱  910 │   │   │   output = await _process_result(item.resul │
+│    911 │   │   except Exception as e:                        │
+│                                                              │
+│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ pro/.venv/lib/python3.11/site-packages/modal/_utils/function │
+│ _utils.py:572 in _process_result                             │
+│                                                              │
+│   571 │   │   │                                              │
+│ ❱ 572 │   │   │   raise exc_with_hints(exc)                  │
+│   573                                                        │
+│                                                              │
+│               ...Remote call to Modal Function               │
+│              (ta-01M8QPV26HA9NRVDB3H907FXTR)...              │
+│                                                              │
+│ /root/modal_app.py:66 in extract_vector                      │
+│                                                              │
+│ ❱ 66 vec = _extract(model, tok, qs, suffixes, method=method, │
+│                                                              │
+│                                                              │
+│ /root/steer_repro/steering.py:42 in extract_vector           │
+│                                                              │
+│ ❱ 42 ds = SteeringDataset(tokenizer=tokenizer, examples=exam │
+│                                                              │
+│                                                              │
+│ /usr/local/lib/python3.11/site-packages/activation_steering/ │
+│ steering_dataset.py:52 in __init__                           │
+│                                                              │
+│ ❱ 52 positive = tokenizer.apply_chat_template(message_a, tok │
+│                                                              │
+│                                                              │
+│ /usr/local/lib/python3.11/site-packages/transformers/tokeniz │
+│ ation_utils_base.py:1803 in apply_chat_template              │
+│                                                              │
+│ ❱ 1803 chat_template = self.get_chat_template(chat_template, │
+│                                                              │
+│                                                              │
+│ /usr/local/lib/python3.11/site-packages/transformers/tokeniz │
+│ ation_utils_base.py:1967 in get_chat_template                │
+│                                                              │
+│ ❱ 1967 raise ValueError(                                     │
+│                                                              │
+╰──────────────────────────────────────────────────────────────╯
+ValueError: Cannot use chat template functions because 
+tokenizer.chat_template is not set and no template argument was 
+passed! For information about writing templates and setting the 
+tokenizer.chat_template attribute, please see the documentation 
+at 
+https://huggingface.co/docs/transformers/main/en/chat_templating

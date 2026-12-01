@@ -1,0 +1,13 @@
+✓ Initialized. View run at https://modal.com/apps/varuntx/main/ap-6kG2cDNjn45MK9hWwVKwZZ
+✓ Created objects.
+├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/modal_app.py
+├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/data/processed
+├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/src/steer_repro
+├── ✓ Created Function judge.
+├── ✓ Created Function extract_vector.
+├── ✓ Created Function generate.
+└── ✓ Created Function judge_utility.
+
+[1ADownloading shards:   0%|          | 0/4 [00:00<?, ?it/s]
+[1ADownloading shards:  25%|██▌       | 1/4 [00:18<00:55, 18.53s/it]
+[1ADownloading shards:  50%|█████     | 2/4 [00:37<00:38, 19.06s/it]

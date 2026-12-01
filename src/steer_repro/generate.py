@@ -14,6 +14,13 @@ GEN_PRESETS = {
     "cast50":       {"max_new_tokens": 50,  "do_sample": False, "repetition_penalty": 1.1},
 }
 
+LLAMA2_CHAT_TEMPLATE = (
+    "{% for message in messages %}"
+    "{% if message['role'] == 'user' %}{{ bos_token + '[INST] ' + message['content'].strip() + ' [/INST]' }}"
+    "{% elif message['role'] == 'assistant' %}{{ ' ' + message['content'].strip() + ' ' + eos_token }}"
+    "{% endif %}{% endfor %}"
+)
+
 def load_model(key: str, prefer_fallback: bool = False, dtype: str | None = None):
     """dtype overrides the registry default (e.g. "float16" for vector extraction: the activation_steering
     library calls .numpy() on hidden states, which numpy does not support for bfloat16)."""
@@ -24,6 +31,10 @@ def load_model(key: str, prefer_fallback: bool = False, dtype: str | None = None
     for mid in ids:
         try:
             tok = AutoTokenizer.from_pretrained(mid)
+            if getattr(tok, "chat_template", None) is None and key == "llama2":
+                # The ungated mirror NousResearch/Llama-2-7b-chat-hf ships no chat_template; this is the
+                # official Llama-2-chat format from meta-llama/Llama-2-7b-chat-hf (no system prompt).
+                tok.chat_template = LLAMA2_CHAT_TEMPLATE
             model = AutoModelForCausalLM.from_pretrained(mid, torch_dtype=dtype, device_map="auto" if torch.cuda.is_available() else None)
             model.eval()
             return model, tok, mid
