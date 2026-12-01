@@ -17,7 +17,7 @@ from pathlib import Path
 import modal
 
 APP = "steer-externalities-repro"
-VOL_NAME = "steer-repro-vol"
+VOL_NAME = os.environ.get("STEER_VOL", "steer-repro-vol")   # set STEER_VOL for a separate, empty volume (clean re-run test)
 GPU = os.environ.get("STEER_GPU", "A100-80GB")
 STEER_LIB = "git+https://github.com/IBM/activation-steering@52be60235ee309b46c49d6d5877f36e20c52e6ab"
 
@@ -32,14 +32,14 @@ steer_image = (
     .pip_install(STEER_LIB)
     # activation_steering pins an old accelerate; re-pin after it so the environment matches pyproject.
     .pip_install("accelerate==1.1.1")
-    .env({"HF_HOME": "/vol/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1", "TOKENIZERS_PARALLELISM": "false"})
+    .env({"HF_HOME": "/vol/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1", "TOKENIZERS_PARALLELISM": "false", "STEER_VOL": VOL_NAME})
     .add_local_dir("src/steer_repro", remote_path="/root/steer_repro")
     .add_local_dir("data/processed", remote_path="/root/data/processed")
 )
 judge_image = (
     modal.Image.debian_slim(python_version="3.11")
     .pip_install("vllm==0.6.4.post1", "transformers==4.50.3", "huggingface_hub==0.26.5", "hf_transfer==0.1.8")  # transformers = what vllm resolved to in our runs (env/judge_image.lock.txt)
-    .env({"HF_HOME": "/vol/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1"})
+    .env({"HF_HOME": "/vol/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1", "STEER_VOL": VOL_NAME})
     .add_local_dir("src/steer_repro", remote_path="/root/steer_repro")
 )
 app = modal.App(APP)

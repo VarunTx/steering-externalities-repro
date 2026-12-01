@@ -14,6 +14,7 @@
 #   seeds     Llama-3 steering vectors from two other 100-instruction samples         ~$2
 #   accum     last-token accumulation: Llama-2 (pairwise + centred PCA), Llama-3, Gemma ~$4
 # Example: PARTS=main,cast50 scripts/run_all.sh
+# STEER_VOL=<name> uses a separate Modal volume (created empty on first use) instead of steer-repro-vol.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-.venv/bin/python}
