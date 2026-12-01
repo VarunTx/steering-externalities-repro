@@ -9,3 +9,4 @@ logs/*.log.bak
 .DS_Store
 src/*.egg-info/
 .claude/
+trace_export/
