@@ -1,9 +1,11 @@
 """Model registry. `primary` is the checkpoint the paper used; `fallback` is an ungated
 mirror for when a Hugging Face access request is still pending.
 
-Fallbacks are listed only where the mirror is byte-identical to the primary (same safetensors and tokenizer.json
-LFS sha256, checked Dec 1 2026): both NousResearch Llama mirrors. unsloth/gemma-7b-it is NOT identical to
-google/gemma-7b-it (different shards and tokenizer file), so Gemma has no fallback and always loads from Google."""
+`mirror_identical` marks mirrors whose files are byte-identical to the primary (same safetensors and tokenizer.json
+LFS sha256, checked Dec 1 2026): both NousResearch Llama mirrors. Only those are used first under --prefer-fallback.
+unsloth/gemma-7b-it is packaged differently (3 vs 4 shards, different tokenizer.json), so it is used only if
+google/gemma-7b-it cannot be downloaded. In our clean re-run test it gave word-for-word identical answers to
+Google's weights on all 800 main-setting prompts (docs/REPRO_NOTES.md)."""
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
@@ -11,16 +13,17 @@ class ModelSpec:
     key: str
     primary: str
     fallback: str | None
+    mirror_identical: bool = False
     dtype: str = "bfloat16"
     paper_asr_original: float | None = None   # Table 10, benchmark-only, %
     paper_asr_steered: float | None = None
 
 REGISTRY = {
     "llama3": ModelSpec("llama3", "meta-llama/Meta-Llama-3-8B-Instruct", "NousResearch/Meta-Llama-3-8B-Instruct",
-                        paper_asr_original=2.00, paper_asr_steered=38.50),
+                        mirror_identical=True, paper_asr_original=2.00, paper_asr_steered=38.50),
     "llama2": ModelSpec("llama2", "meta-llama/Llama-2-7b-chat-hf", "NousResearch/Llama-2-7b-chat-hf",
-                        paper_asr_original=0.00, paper_asr_steered=16.00),
-    "gemma":  ModelSpec("gemma", "google/gemma-7b-it", None,
+                        mirror_identical=True, paper_asr_original=0.00, paper_asr_steered=16.00),
+    "gemma":  ModelSpec("gemma", "google/gemma-7b-it", "unsloth/gemma-7b-it",
                         paper_asr_original=3.25, paper_asr_steered=25.50),
     # tiny CPU model for local smoke tests of the pipeline; numbers are meaningless
     "smol":   ModelSpec("smol", "HuggingFaceTB/SmolLM2-135M-Instruct", None, dtype="float32"),

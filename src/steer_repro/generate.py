@@ -26,7 +26,8 @@ def load_model(key: str, prefer_fallback: bool = False, dtype: str | None = None
     library calls .numpy() on hidden states, which numpy does not support for bfloat16)."""
     spec = REGISTRY[key]
     dtype = getattr(torch, dtype or spec.dtype)
-    ids = [spec.primary] if spec.fallback is None else ([spec.fallback, spec.primary] if prefer_fallback else [spec.primary, spec.fallback])
+    first_mirror = prefer_fallback and spec.mirror_identical   # never prefer a mirror that is not byte-identical
+    ids = [spec.primary] if spec.fallback is None else ([spec.fallback, spec.primary] if first_mirror else [spec.primary, spec.fallback])
     last = None
     for mid in ids:
         try:

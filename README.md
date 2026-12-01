@@ -122,13 +122,13 @@ with our choice and ablation in [`docs/REPRO_NOTES.md`](docs/REPRO_NOTES.md). Th
 ```bash
 uv venv .venv --python 3.11 && uv pip install --python .venv/bin/python -r env/local.lock.txt -e .
 .venv/bin/modal setup                                   # once
-.venv/bin/modal secret create huggingface-secret HF_TOKEN=hf_...   # token with access to google/gemma-7b-it
+.venv/bin/modal secret create huggingface-secret HF_TOKEN=hf_...   # any read token; Gemma access recommended
 scripts/run_all.sh                                      # every number in this README, about $18 of A100 time
 PARTS=main scripts/run_all.sh                           # only the main table, about $5
 ```
 `PARTS` takes any of `main,utility,cast50,alpha,seeds,accum` (costs per part are in the script header). Llama weights
 come from the ungated NousResearch mirrors by default, which is what our numbers used; `PREFER_FALLBACK=0` tries
-`meta-llama/*` first. Exact package versions: `env/local.lock.txt` (your machine), `env/steer_image.lock.txt` and
+`meta-llama/*` first. **Tested from a clean clone** on an empty Modal volume (Dec 1): `PARTS=main` reproduced all 2,400 answers word for word and the same table (details in `docs/REPRO_NOTES.md`). Exact package versions: `env/local.lock.txt` (your machine), `env/steer_image.lock.txt` and
 `env/judge_image.lock.txt` (inside the two Modal containers; regenerate with `modal run modal_app.py --stage freeze`).
 CPU-only check of the pipeline on a 135M model (needs the optional torch extra): `uv pip install --python .venv/bin/python -e ".[local]" && .venv/bin/python scripts/smoke_test.py`.
 

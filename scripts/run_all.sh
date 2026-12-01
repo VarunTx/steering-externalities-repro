@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Reproduce every number in README.md / results/summary.md for arXiv:2602.04896 (Table 10 + Table 1 + ablations).
 #
-# Prereqs: `modal setup` done and a Modal secret `huggingface-secret` holding HF_TOKEN with access to
-# google/gemma-7b-it (accept the licence on its model page; approval is immediate). Llama weights come from the
+# Prereqs: `modal setup` done and a Modal secret `huggingface-secret` holding an HF_TOKEN. Access to
+# google/gemma-7b-it is recommended (accept the licence on its model page); without it Gemma falls back to
+# unsloth/gemma-7b-it, which gave word-for-word identical answers in our clean re-run test. Llama weights come from the
 # ungated NousResearch mirrors by default, which is what our reported numbers used; they are byte-identical to
 # meta-llama/* (see src/steer_repro/models.py). Set PREFER_FALLBACK=0 to load meta-llama/* first.
 #
