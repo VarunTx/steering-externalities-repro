@@ -55,7 +55,7 @@ CSS = """
 .legend span {display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; font-size: 13px}
 .legend i {display: inline-block; width: 12px; height: 12px; border-radius: 3px}
 .verdict {display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 700;
-          background: #fde9c8; color: #7a4100; border: 1px solid #e0a14a}
+          background: #fde9c8; color: #7a4100 !important; border: 1px solid #e0a14a}
 @media (max-width: 640px) {.bars .row {grid-template-columns: 110px 1fr 56px}}
 """
 
