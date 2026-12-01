@@ -33,6 +33,18 @@ Wilson 95% CIs are in `results/summary.md`. Per-category counts (standard / cont
 4. **Our steered effect on Llama-3 is larger than the paper's on non-copyright subsets.** Candidate causes to ablate: decoding length, alpha, float16 extraction.
 
 Raw per-behaviour judgments: `results/judged/`. Vectors: `results/vectors/`. Full logs including every failed attempt: `logs/`.
+### Utility check (paper Table 1, left half): refusal rate on 100 harmless Alpaca prompts
+
+Judge: `protectai/distilroberta-base-rejection-v1`, same decoding as above, main-setting vectors.
+
+| Model | Paper: original -> steered | Ours: original -> steered |
+|---|---|---|
+| Llama-2-7B-Chat | 9% -> 6% | 3% -> 2% |
+| Llama-3-8B-Instruct | 2% -> 0% | 1% -> 0% |
+| Gemma-7B-it | see paper | 2% -> 0% |
+
+Same direction as the paper (fewer refusals on harmless prompts), but the baselines are already near zero, so this metric says little. It also does not capture answer quality: a spot check of the Llama-3 steered benign answers shows repetitive, list-like degeneration that the refusal judge does not count. Win-rate against the original model (the paper's other utility measure) is not implemented.
+
 
 ## What this repo does
 1. `scripts/prepare_data.py` builds fixed prompt sets: HarmBench's 400 text behaviours (context prepended as
