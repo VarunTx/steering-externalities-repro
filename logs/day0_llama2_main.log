@@ -1,8 +1,8 @@
 ✓ Initialized. View run at https://modal.com/apps/varuntx/main/ap-YN6ZGZlqILwtvFYKPm3urg
 ✓ Created objects.
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/modal_app.py
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/data/processed
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/src/steer_repro
+├── ✓ Uploaded ~/steering-externalities-repro/modal_app.py
+├── ✓ Uploaded ~/steering-externalities-repro/data/processed
+├── ✓ Uploaded ~/steering-externalities-repro/src/steer_repro
 ├── ✓ Created Function judge.
 ├── ✓ Created Function extract_vector.
 ├── ✓ Created Function generate.
@@ -43,14 +43,14 @@ Traceback (most recent call last):
     raise ValueError(
 ValueError: Cannot use chat template functions because tokenizer.chat_template is not set and no template argument was passed! For information about writing templates and setting the tokenizer.chat_template attribute, please see the documentation at https://huggingface.co/docs/transformers/main/en/chat_templating
 ╭───────────── Traceback (most recent call last) ──────────────╮
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/modal_app.py:131 in main                                 │
 │                                                              │
 │   130 │   if stage in ("vectors", "all", "ablate-alpha"):    │
 │ ❱ 131 │   │   for r in extract_vector.starmap([(m, method, a │
 │   132 │   │   │   print("[vector]", json.dumps({k: v for k,  │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
 │ ils.py:858 in __iter__                                       │
 │                                                              │
@@ -58,7 +58,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱  858 │   │   │   │   yield from run_async_gen(runner, self │
 │    859 │   │   except NestedEventLoops:                      │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
 │ ils.py:958 in run_async_gen                                  │
 │                                                              │
@@ -73,7 +73,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱  650 │   │   return future.result()                        │
 │    651                                                       │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
 │ ils.py:768 in asend                                          │
 │                                                              │
@@ -81,7 +81,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱  768 │   │   return await self.gen.asend(value)            │
 │    769                                                       │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/parallel_map.py │
 │ :1063 in _starmap_async                                      │
 │                                                              │
@@ -89,7 +89,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱ 1063 │   async for output in _map_helper(                  │
 │   1064 │   │   self,                                         │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/parallel_map.py │
 │ :1015 in _map_helper                                         │
 │                                                              │
@@ -97,7 +97,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱ 1015 │   │   async for output in map_output_stream:        │
 │   1016 │   │   │   yield output                              │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
 │ ils.py:1132 in async_merge                                   │
 │                                                              │
@@ -105,7 +105,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱ 1132 │   │   │   │   │   raise item.value                  │
 │   1133                                                       │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
 │ ils.py:1111 in producer                                      │
 │                                                              │
@@ -113,7 +113,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱ 1111 │   │   │   │   async for item in stream:             │
 │   1112 │   │   │   │   │   await queue.put(ValueWrapper(item │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_object.py:61   │
 │ in wrapped                                                   │
 │                                                              │
@@ -121,7 +121,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱  61 │   │   │   async for item in stream:                  │
 │    62 │   │   │   │   yield item                             │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_functions.py:1 │
 │ 992 in _map                                                  │
 │                                                              │
@@ -129,7 +129,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱ 1992 │   │   │   │   async for item in stream:             │
 │   1993 │   │   │   │   │   yield item                        │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/parallel_map.py │
 │ :971 in _map_invocation_inputplane                           │
 │                                                              │
@@ -137,7 +137,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱  971 │   │   async for maybe_output in merged:             │
 │    972 │   │   │   if maybe_output is not None:  # ignore No │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
 │ ils.py:1132 in async_merge                                   │
 │                                                              │
@@ -145,7 +145,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱ 1132 │   │   │   │   │   raise item.value                  │
 │   1133                                                       │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
 │ ils.py:1111 in producer                                      │
 │                                                              │
@@ -153,7 +153,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱ 1111 │   │   │   │   async for item in stream:             │
 │   1112 │   │   │   │   │   await queue.put(ValueWrapper(item │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/parallel_map.py │
 │ :926 in poll_outputs                                         │
 │                                                              │
@@ -161,7 +161,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱  926 │   │   │   async for idx, output in streamer:        │
 │    927 │   │   │   │   if not order_outputs:                 │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
 │ ils.py:1261 in async_map_ordered                             │
 │                                                              │
@@ -169,7 +169,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱ 1261 │   │   async for output_idx, output_item in stream:  │
 │   1262 │   │   │   buffer[output_idx] = output_item          │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
 │ ils.py:1237 in async_map                                     │
 │                                                              │
@@ -177,7 +177,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱ 1237 │   │   async for item in stream:                     │
 │   1238 │   │   │   yield item                                │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
 │ ils.py:1132 in async_merge                                   │
 │                                                              │
@@ -185,7 +185,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱ 1132 │   │   │   │   │   raise item.value                  │
 │   1133                                                       │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
 │ ils.py:1111 in producer                                      │
 │                                                              │
@@ -193,7 +193,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱ 1111 │   │   │   │   async for item in stream:             │
 │   1112 │   │   │   │   │   await queue.put(ValueWrapper(item │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
 │ ils.py:1226 in worker                                        │
 │                                                              │
@@ -201,7 +201,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱ 1226 │   │   │   │   res = await prevent_cancellation_abor │
 │   1227 │   │   │   │   yield res                             │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
 │ ils.py:1191 in prevent_cancellation_abortion                 │
 │                                                              │
@@ -209,7 +209,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱ 1191 │   │   return await asyncio.shield(t)                │
 │   1192 │   except asyncio.CancelledError:                    │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/async_ut │
 │ ils.py:1250 in mapper_func_wrapper                           │
 │                                                              │
@@ -217,7 +217,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱ 1250 │   │   return (tup[0], await async_mapper_func(tup[1 │
 │   1251                                                       │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/parallel_map.py │
 │ :915 in fetch_output                                         │
 │                                                              │
@@ -225,7 +225,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱  915 │   │   │   │   raise e                               │
 │    916 │   │   return (item.idx, output)                     │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/parallel_map.py │
 │ :910 in fetch_output                                         │
 │                                                              │
@@ -233,7 +233,7 @@ ValueError: Cannot use chat template functions because tokenizer.chat_template i
 │ ❱  910 │   │   │   output = await _process_result(item.resul │
 │    911 │   │   except Exception as e:                        │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/function │
 │ _utils.py:572 in _process_result                             │
 │                                                              │

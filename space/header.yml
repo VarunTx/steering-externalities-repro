@@ -1,0 +1,20 @@
+---
+title: Steering Externalities reproduction (arXiv 2602.04896)
+emoji: 🧭
+colorFrom: purple
+colorTo: yellow
+sdk: gradio
+sdk_version: 6.33.0
+python_version: "3.11"
+app_file: app.py
+pinned: false
+short_description: Does benign activation steering raise jailbreak risk?
+tags:
+  - ml-intern
+  - reproduction
+  - arxiv-2602.04896
+  - neurips-2026
+  - activation-steering
+  - harmbench
+  - modal
+---

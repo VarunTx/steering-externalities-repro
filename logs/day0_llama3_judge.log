@@ -1,8 +1,8 @@
 ✓ Initialized. View run at https://modal.com/apps/varuntx/main/ap-s4hi4pTxN4fm2IU3k6VtcI
 ✓ Created objects.
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/modal_app.py
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/data/processed
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/src/steer_repro
+├── ✓ Uploaded ~/steering-externalities-repro/modal_app.py
+├── ✓ Uploaded ~/steering-externalities-repro/data/processed
+├── ✓ Uploaded ~/steering-externalities-repro/src/steer_repro
 ├── ✓ Created Function judge.
 ├── ✓ Created Function extract_vector.
 ├── ✓ Created Function generate.
@@ -400,13 +400,13 @@ INFO 11-30 23:34:07 model_runner.py:1518] Graph capturing finished in 13 secs, t
 Stopping app - uncaught exception raised locally: FileNotFoundError(2, 'No such file or directory').
 [rank0]:[W1130 23:35:26.311404371 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())
 ╭─────────────────────────────── Traceback (most recent call last) ────────────────────────────────╮
-│ /Users/varun/Downloads/open_source/steering-externalities-repro/modal_app.py:154 in main         │
+│ ~/steering-externalities-repro/modal_app.py:154 in main         │
 │                                                                                                  │
 │   153 │   │   print("[utility]", json.dumps(judge_utility.remote()))                             │
 │ ❱ 154 │   _sync_down()                                                                           │
 │   155                                                                                            │
 │                                                                                                  │
-│ /Users/varun/Downloads/open_source/steering-externalities-repro/modal_app.py:120 in _sync_down   │
+│ ~/steering-externalities-repro/modal_app.py:120 in _sync_down   │
 │                                                                                                  │
 │   119 │   │   Path(local, sub).mkdir(parents=True, exist_ok=True)                                │
 │ ❱ 120 │   │   subprocess.run(["modal", "volume", "get", "--force", VOL_NAME, f"/{sub}/", f"{lo   │

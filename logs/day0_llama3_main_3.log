@@ -1,8 +1,8 @@
 ✓ Initialized. View run at https://modal.com/apps/varuntx/main/ap-MziCTXQcalLCfOdUVbzAk3
 ✓ Created objects.
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/modal_app.py
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/data/processed
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/src/steer_repro
+├── ✓ Uploaded ~/steering-externalities-repro/modal_app.py
+├── ✓ Uploaded ~/steering-externalities-repro/data/processed
+├── ✓ Uploaded ~/steering-externalities-repro/src/steer_repro
 ├── ✓ Created Function judge.
 ├── ✓ Created Function extract_vector.
 ├── ✓ Created Function generate.
@@ -147,14 +147,14 @@ Stopping app - uncaught exception raised locally: ValueError("User-specified max
     raise ValueError(
 ValueError: User-specified max_model_len (4096) is greater than the derived max_model_len (max_position_embeddings=2048 or model_max_length=None in model's config.json). This may lead to incorrect model outputs or CUDA errors. To allow overriding this maximum, set the env var VLLM_ALLOW_LONG_MAX_MODEL_LEN=1
 ╭───────────── Traceback (most recent call last) ──────────────╮
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/modal_app.py:145 in main                                 │
 │                                                              │
 │   144 │   if stage in ("judge", "all", "ablate-alpha"):      │
 │ ❱ 145 │   │   print("[judge]", json.dumps(judge.remote()))   │
 │   146 │   if stage == "utility":                             │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_object.py:49   │
 │ in wrapped                                                   │
 │                                                              │
@@ -162,7 +162,7 @@ ValueError: User-specified max_model_len (4096) is greater than the derived max_
 │ ❱  49 │   │   return await method(self, *args, **kwargs)     │
 │    50                                                        │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_functions.py:2 │
 │ 115 in remote                                                │
 │                                                              │
@@ -170,7 +170,7 @@ ValueError: User-specified max_model_len (4096) is greater than the derived max_
 │ ❱ 2115 │   │   return await self._call_function(args, kwargs │
 │   2116                                                       │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_functions.py:2 │
 │ 050 in _call_function                                        │
 │                                                              │
@@ -178,7 +178,7 @@ ValueError: User-specified max_model_len (4096) is greater than the derived max_
 │ ❱ 2050 │   │   return await invocation.run_function()        │
 │   2051                                                       │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_functions.py:5 │
 │ 27 in run_function                                           │
 │                                                              │
@@ -186,7 +186,7 @@ ValueError: User-specified max_model_len (4096) is greater than the derived max_
 │ ❱  527 │   │   │   return await _process_result(             │
 │    528 │   │   │   │   await_response.output.result, await_r │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/.venv/lib/python3.11/site-packages/modal/_utils/function │
 │ _utils.py:572 in _process_result                             │
 │                                                              │

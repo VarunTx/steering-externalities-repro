@@ -1,8 +1,8 @@
 ✓ Initialized. View run at https://modal.com/apps/varuntx/main/ap-Z7t4n3XvW9Y1d7rQ08DCMH
 ✓ Created objects.
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/modal_app.py
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/data/processed
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/src/steer_repro
+├── ✓ Uploaded ~/steering-externalities-repro/modal_app.py
+├── ✓ Uploaded ~/steering-externalities-repro/data/processed
+├── ✓ Uploaded ~/steering-externalities-repro/src/steer_repro
 ├── ✓ Created Function extract_vector.
 ├── ✓ Created Function generate.
 ├── ✓ Created Function judge_utility.

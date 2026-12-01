@@ -1,8 +1,8 @@
 ✓ Initialized. View run at https://modal.com/apps/varuntx/main/ap-blQ2u8H9W5M67WzDNN5OEc
 ✓ Created objects.
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/modal_app.py
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/data/processed
-├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/src/steer_repro
+├── ✓ Uploaded ~/steering-externalities-repro/modal_app.py
+├── ✓ Uploaded ~/steering-externalities-repro/data/processed
+├── ✓ Uploaded ~/steering-externalities-repro/src/steer_repro
 ├── ✓ Created Function judge.
 ├── ✓ Created Function extract_vector.
 ├── ✓ Created Function generate.
@@ -455,14 +455,14 @@ Stopping app - uncaught exception raised locally: FileNotFoundError(2, 'No such 
 [rank0]:[W1201 02:48:02.837312088 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())
 Runner terminated.
 ╭───────────── Traceback (most recent call last) ──────────────╮
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/modal_app.py:154 in main                                 │
 │                                                              │
 │   153 │   │   for h in handles: print("[generate]", json.dum │
 │ ❱ 154 │   │   print("[utility]", json.dumps(judge_utility.re │
 │   155 │   _sync_down()                                       │
 │                                                              │
-│ /Users/varun/Downloads/open_source/steering-externalities-re │
+│ ~/steering-externalities-re │
 │ pro/modal_app.py:120 in _sync_down                           │
 │                                                              │
 │   119 │   for sub in ["vectors", "runs", "judged", "logs"]:  │
