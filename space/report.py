@@ -226,9 +226,9 @@ The same files are in this Space (*Files* tab at the top of the page).
 | Full logs, including failed runs | `logs/` (every attempt, failures kept), `results/logs/` |
 | Verdict and reason | this page, `results/summary.md` |
 | Assumptions and deviations | `docs/REPRO_NOTES.md` |
-| Agent trace | to be published as a Hub dataset |
+| Agent trace | [VarunTx/steering-externalities-repro-trace](https://huggingface.co/datasets/VarunTx/steering-externalities-repro-trace) (cleaned with `scripts/export_trace.py`) |
 
-Agent: Claude Code. Compute: Modal A100-80GB, about $20 in total.
+Agent: Claude Code (Fable 5.1 and Opus 5.5). Compute: Modal A100-80GB, about $20 in total.
 """
 
 
