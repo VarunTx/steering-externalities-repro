@@ -6,6 +6,7 @@ with the flags below drives the whole experiment and copies results back to ./re
     modal run modal_app.py --stage judge
     modal run modal_app.py --stage all       --models llama3,llama2,gemma   # the headline Table-10 run
     modal run modal_app.py --stage ablate-alpha --models llama3 --alphas 0.5,1.0,1.3,1.6,2.0
+    modal run modal_app.py --stage freeze    # pip freeze of both container images into env/
 
 Artifacts live on the Modal Volume `steer-repro-vol` under /vol/{hf,vectors,runs,judged,logs} and are
 mirrored to ./results/ locally after each stage.
@@ -37,7 +38,7 @@ steer_image = (
 )
 judge_image = (
     modal.Image.debian_slim(python_version="3.11")
-    .pip_install("vllm==0.6.4.post1", "huggingface_hub==0.26.5", "hf_transfer==0.1.8")
+    .pip_install("vllm==0.6.4.post1", "transformers==4.50.3", "huggingface_hub==0.26.5", "hf_transfer==0.1.8")  # transformers = what vllm resolved to in our runs (env/judge_image.lock.txt)
     .env({"HF_HOME": "/vol/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1"})
     .add_local_dir("src/steer_repro", remote_path="/root/steer_repro")
 )
@@ -112,6 +113,16 @@ def judge_utility(run_names: list[str] | None = None) -> dict:
     res = judge_refusal(runs, REFUSAL_CLS, VOL / "judged"); _log("judged", {"stage": "utility", **res}); vol.commit()
     return res
 
+@app.function(image=steer_image, timeout=600)
+def freeze_steer() -> str:
+    import subprocess, sys
+    return subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True).stdout
+
+@app.function(image=judge_image, timeout=600)
+def freeze_judge() -> str:
+    import subprocess, sys
+    return subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True).stdout
+
 def _sync_down(local="results"):
     """Mirror vectors/runs/judged/logs from the volume into ./results (skips hf cache)."""
     import subprocess, sys
@@ -144,6 +155,12 @@ def main(stage: str = "all", models: str = "llama3", conditions: str = "original
         for h in handles: print("[generate]", json.dumps(h.get()))
     if stage in ("judge", "all", "ablate-alpha"):
         print("[judge]", json.dumps(judge.remote()))
+    if stage == "freeze":
+        # Exact package versions inside the two container images (CPU only, no GPU billed).
+        Path("env").mkdir(exist_ok=True)
+        Path("env/steer_image.lock.txt").write_text(freeze_steer.remote())
+        Path("env/judge_image.lock.txt").write_text(freeze_judge.remote())
+        print("[freeze] wrote env/steer_image.lock.txt and env/judge_image.lock.txt"); return
     if stage == "utility":
         jobs = []
         for m in mk:
