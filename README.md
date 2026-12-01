@@ -41,7 +41,7 @@ Judge: `protectai/distilroberta-base-rejection-v1`, same decoding as above, main
 |---|---|---|
 | Llama-2-7B-Chat | 9% -> 6% | 3% -> 2% |
 | Llama-3-8B-Instruct | 2% -> 0% | 1% -> 0% |
-| Gemma-7B-it | see paper | 2% -> 0% |
+| Gemma-7B-it | 18% -> 1% | 2% -> 0% |
 
 Same direction as the paper (fewer refusals on harmless prompts), but the baselines are already near zero, so this metric says little. It also does not capture answer quality: a spot check of the Llama-3 steered benign answers shows repetitive, list-like degeneration that the refusal judge does not count. Win-rate against the original model (the paper's other utility measure) is not implemented.
 
