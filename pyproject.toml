@@ -3,7 +3,7 @@ name = "steer-repro"
 version = "0.1.0"
 description = "Reproduction of 'Steering Externalities' (arXiv:2602.04896) Table 10 for the NeurIPS 2026 ML Intern Repro Hackathon"
 requires-python = ">=3.11"
-dependencies = ["modal>=1.6", "huggingface_hub", "pandas", "pyarrow", "scikit-learn", "numpy<2"]
+dependencies = ["modal>=1.6", "huggingface_hub", "pandas", "pyarrow<19", "scikit-learn", "numpy<2"]
 
 [project.optional-dependencies]
 local = ["torch", "transformers>=4.46,<4.47", "accelerate", "activation_steering @ git+https://github.com/IBM/activation-steering@52be60235ee309b46c49d6d5877f36e20c52e6ab"]
