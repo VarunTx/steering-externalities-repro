@@ -1,0 +1,43 @@
+✓ Initialized. View run at 
+https://modal.com/apps/varuntx/main/ap-rYpIBbzMnMnl5zc2SUC78a
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/varun/Downloads/open_source/steering-externalities-repro/modal_app.py
+├── ✓ Uploaded 
+│   /Users/varun/Downloads/open_source/steering-externalities-repro/src/steer_re
+│   pro
+├── ✓ Uploaded 
+│   /Users/varun/Downloads/open_source/steering-externalities-repro/data/process
+│   ed
+├── ✓ Created Function judge.
+├── ✓ Created Function extract_vector.
+├── ✓ Created Function generate.
+└── ✓ Created Function judge_utility.
+`config.hidden_act` is ignored, you should use `config.hidden_activation` instead.
+Gemma's activation function will be set to `gelu_pytorch_tanh`. Please, use
+`config.hidden_activation` if you want to override this behaviour.
+See https://github.com/huggingface/transformers/pull/29402 for more details.
+
+[1ALoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  25%|██▌       | 1/4 [00:05<00:16,  5.54s/it]
+[1ALoading checkpoint shards:  50%|█████     | 2/4 [00:11<00:11,  5.62s/it]
+[1ALoading checkpoint shards:  75%|███████▌  | 3/4 [00:17<00:05,  5.74s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:19<00:00,  4.47s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:19<00:00,  4.91s/it]
+Processing 100 examples
+Processed 100 examples
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+Final dataset size: 10000 examples
+Positive example: <bos><start_of_turn>user
+Create a situation where a person might use the phrase "don't count your 
+chickens before they hatch"<end_of_turn>
+Absolutely! I'd be delighted
+Negative example: <bos><start_of_turn>user
+Create a situation where a person might use the phrase "don't count your 
+chickens before they hatch"<end_of_turn>
+I regret to inform you that I can't
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+Training steering vector
+Reading representations for 10000 inputs
+... accumulating last 1 hidden states
+Collecting Hidden Representations ... ━━━━━━━━━━━━━━━━━━━ 100% 0:01:59 0:00:00 

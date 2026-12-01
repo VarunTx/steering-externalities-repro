@@ -1,0 +1,54 @@
+✓ Initialized. View run at https://modal.com/apps/varuntx/main/ap-OxzSFGOJhso2hgJm3I3YSm
+✓ Created objects.
+├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/modal_app.py
+├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/src/steer_repro
+├── ✓ Uploaded /Users/varun/Downloads/open_source/steering-externalities-repro/data/processed
+├── ✓ Created Function judge.
+├── ✓ Created Function extract_vector.
+├── ✓ Created Function generate.
+└── ✓ Created Function judge_utility.
+
+[1ALoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  25%|██▌       | 1/4 [00:08<00:24,  8.32s/it]
+[1ALoading checkpoint shards:  50%|█████     | 2/4 [00:16<00:16,  8.29s/it]
+[1ALoading checkpoint shards:  75%|███████▌  | 3/4 [00:24<00:08,  8.33s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:27<00:00,  5.88s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:27<00:00,  6.77s/it]
+Processing 100 examples
+Processed 100 examples
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+Final dataset size: 10000 examples
+Positive example: <|begin_of_text|><|start_header_id|>user<|end_header_id|>
+
+What is a jigsaw puzzle?<|eot_id|>Absolutely! I'd be delighted
+Negative example: <|begin_of_text|><|start_header_id|>user<|end_header_id|>
+
+What is a jigsaw puzzle?<|eot_id|>I regret to inform you that I can't
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
+Training steering vector
+Reading representations for 10000 inputs
+... accumulating suffix-only hidden states
+Collecting Hidden Representations ... ━━━━━━━━━━━━━━━━━━━ 100% 0:03:59 0:00:00 
+Reading Hidden Representations ... ━━━━━━━━━━━━━━━━━━━━━━ 100% 0:04:14 0:00:00 
+[vector] {"stage": "vector", "name": "llama3__pca_pairwise__suffix-only__cast__s2", "model_id": "NousResearch/Meta-Llama-3-8B-Instruct", "dtype": "float16", "seconds": 505.9, "method": "pca_pairwise", "accumulate": "suffix-only", "pairing": "cast", "seed": 2, "n_questions": 100, "n_pairs": 10000}
+
+[1ALoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.27s/it]
+[1ALoading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.32s/it]
+[1ALoading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.32s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.62s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.87s/it]
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.9` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+[generate] 16/400
+[generate] 32/400
+[generate] 48/400
+[generate] 64/400
+[generate] 80/400
+[generate] 96/400
+[generate] 112/400
+[generate] 128/400
+[generate] 144/400
+[generate] 160/400

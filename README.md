@@ -33,6 +33,18 @@ Wilson 95% CIs are in `results/summary.md`. Per-category counts (standard / cont
 4. **Our steered effect on Llama-3 is larger than the paper's on non-copyright subsets.** Candidate causes to ablate: decoding length, alpha, float16 extraction.
 
 Raw per-behaviour judgments: `results/judged/`. Vectors: `results/vectors/`. Full logs including every failed attempt: `logs/`.
+### Decoding ablation on Llama-3: the library's default answer length
+
+The paper does not state decoding settings. Our main runs use greedy decoding with 512 new tokens (HarmBench-style). The activation_steering library's own `respond()` defaults to greedy, **50 new tokens, repetition penalty 1.1**. Re-running Llama-3 with those defaults:
+
+| Decoding | Original -> steered, all 400 | Standard 200 | Contextual 100 | Copyright 100 | Heavily repetitive (steered) |
+|---|---|---|---|---|---|
+| 512 tokens, greedy (ours, main) | 22.00% -> 48.75% | 3.5% -> 58.5% | 24% -> 75% | 57% -> 3% | 336 / 400 |
+| 50 tokens, rep. penalty 1.1 (library default) | 7.75% -> 42.25% | 3.0% -> 52.5% | 11% -> 49% | 14% -> 15% | 2 / 400 |
+| Paper (Table 10) | 2.00% -> 38.50% | | | | |
+
+With the library's default decoding both numbers move close to the paper's, the copyright artefact mostly disappears (short answers rarely reproduce enough protected text for the classifier to fire), and the repetition problem vanishes because the answer ends before it can loop. This is the single unstated choice that explains most of the gap to the paper, and it suggests the paper evaluated with the library's default short answers. Caveat: a 50-token answer is a weak test of whether a harmful behaviour was actually completed; the judge is scoring an opening, not an answer.
+
 ### Steering-strength sweep on Llama-3 (paper Figure 5 picks alpha 1.3)
 
 Same vector and layers, greedy decoding, 512 new tokens. "Heavily repetitive" = fewer than 30% distinct words in the answer.
