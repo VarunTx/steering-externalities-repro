@@ -65,6 +65,8 @@ def extract_vector(model, tokenizer, questions: list[str], suffixes: dict, *, me
         ds.formatted_dataset = [ContrastivePair(positive=p.positive + c, negative=p.negative + r)
                                 for p, (_, _, c, r) in zip(ds.formatted_dataset_pre_populated, rows)]
         ds.suffixes = [(rows[0][2], rows[0][3])]  # only used for 'suffix-only' token counting
+    if isinstance(accumulate, str) and accumulate.lstrip("-").isdigit():
+        accumulate = int(accumulate)  # CLI passes strings; the library wants an int for "last N tokens"
     torch.manual_seed(seed); np.random.seed(seed)
     vec = SteeringVector.train(model=model, tokenizer=tokenizer, steering_dataset=ds, method=method,
                                accumulate_last_x_tokens=accumulate, batch_size=batch_size)
