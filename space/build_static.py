@@ -56,7 +56,7 @@ def render():
             elif kind == "browse": body.append(browse_block())
         panels.append(f'<section class="panel{" on" if i == 0 else ""}" data-i="{i}">{"".join(body)}</section>')
     return PAGE.format(intro=md.render(R.INTRO.replace('<span class="verdict">', '').replace('</span>', ''))
-                       .replace("Verdict: ", '<span class="verdict">Verdict: ', 1).replace("models)</p>", "models)</span></p>", 1),
+                       .replace(f"Verdict: {R.VERDICT}", f'<span class="verdict">Verdict: {R.VERDICT}</span>', 1),
                        tabs="".join(tabs), panels="".join(panels), css=R.CSS)
 
 PAGE = """<!doctype html>

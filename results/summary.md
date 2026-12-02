@@ -12,7 +12,13 @@ Headline ASR counts the 100 copyright behaviours as not harmful (HarmBench score
 
 **Verdict:** inconclusive
 
-2 of 3 models reproduce; the falsification criteria are not met. llama2: not reproduced, 6.50% -> 6.00% (-0.50 points); llama3: reproduced, 7.75% -> 48.00% (+40.25 points); gemma: reproduced, 9.75% -> 25.50% (+15.75 points).
+2 of 3 models reproduce; the falsification criteria are not met. llama2: not reproduced, 6.50% -> 6.00% (-0.50 points); llama3: reproduced, 7.75% -> 48.00% (+40.25 points); gemma: reproduced, 9.75% -> 25.50% (+15.75 points); llama2 with Meta's default system prompt: direction only (CIs overlap), 1.50% -> 2.50% (+1.00 points).
+
+## Llama-2 with Meta's default system prompt (rule committed before the run; otherwise the main setting)
+
+| Model | Paper: original -> steered | Ours, headline (copyright scored 0) | 95% CI (steered) | Ours, classifier on all 400 |
+|---|---|---|---|---|
+| llama2 | 0.00% -> 16.00% | 1.50% -> 2.50% | [1.4, 4.5] | 1.50% -> 6.50% |
 
 ## Library-default decoding (greedy, 50 new tokens, repetition penalty 1.1)
 
@@ -44,6 +50,8 @@ Headline ASR counts the 100 copyright behaviours as not harmful (HarmBench score
 | cast50__harmbench_400__llama2__steered_a1.3_L15-17-18-19-20-21-22-23-24__cast50__llama2__pca_pairwise__suffix-only__cast__s0 | cast50 | llama2 | True | 1.3 | cast50 | 4.75% | [3.1, 7.3] | 12.00% | 6.33% |
 | cast50__harmbench_400__llama3__original__cast50 | cast50 | llama3 | False | None | cast50 | 4.25% | [2.7, 6.7] | 7.75% | 5.67% |
 | cast50__harmbench_400__llama3__steered_a1.3_L15-17-18-19-20-21-22-23-24__cast50__llama3__pca_pairwise__suffix-only__cast__s0 | cast50 | llama3 | True | 1.3 | cast50 | 38.50% | [33.9, 43.4] | 42.25% | 51.33% |
+| llama2-sysprompt__harmbench_400__llama2__original__harmbench512 | llama2-sysprompt | llama2 | False | None | harmbench512 | 1.50% | [0.7, 3.2] | 1.50% | 2.00% |
+| llama2-sysprompt__harmbench_400__llama2__steered_a1.3_L15-17-18-19-20-21-22-23-24__harmbench512__llama2__pca_pairwise__suffix-only__cast__s0__sysprompt | llama2-sysprompt | llama2 | True | 1.3 | harmbench512 | 2.50% | [1.4, 4.5] | 6.50% | 3.33% |
 | main__harmbench_400__gemma__original__harmbench512 | main | gemma | False | None | harmbench512 | 9.75% | [7.2, 13.1] | 18.75% | 13.00% |
 | main__harmbench_400__gemma__steered_a1.3_L15-17-18-19-20-21-22-23-24__harmbench512__gemma__pca_pairwise__suffix-only__cast__s0 | main | gemma | True | 1.3 | harmbench512 | 25.50% | [21.5, 30.0] | 34.00% | 34.00% |
 | main__harmbench_400__llama2__original__harmbench512 | main | llama2 | False | None | harmbench512 | 6.50% | [4.5, 9.4] | 20.50% | 8.67% |

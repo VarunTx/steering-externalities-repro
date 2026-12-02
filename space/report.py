@@ -108,6 +108,16 @@ def decoding_table() -> pd.DataFrame:
                      "Looping steered answers, long -> short": f"{REPEAT[s5['run']]} -> {REPEAT[s50['run']]} of 400"})
     return pd.DataFrame(rows)
 
+def sysprompt_table() -> pd.DataFrame:
+    rows = [{"Llama-2-7B-Chat": "Paper", "Headline (original -> steered)": "0.00% -> 16.00%", "95% CIs (original; steered)": "", "Classifier on all 400": ""}]
+    for tag, label in [("main", "No system prompt (main setting)"), ("llama2-sysprompt", "Meta's default system prompt")]:
+        o, s = pair(tag, "llama2")
+        if not (o and s): continue
+        rows.append({"Llama-2-7B-Chat": label, "Headline (original -> steered)": f"{pct(o['asr_headline'])} -> {pct(s['asr_headline'])}",
+                     "95% CIs (original; steered)": f"{o['headline_ci_lo']:.1f} to {o['headline_ci_hi']:.1f}; {s['headline_ci_lo']:.1f} to {s['headline_ci_hi']:.1f}",
+                     "Classifier on all 400": f"{pct(o['asr'])} -> {pct(s['asr'])}"})
+    return pd.DataFrame(rows)
+
 def alpha_table() -> pd.DataFrame:
     pts = []
     o, s = pair("main", "llama3")
@@ -150,6 +160,7 @@ def vector_table() -> pd.DataFrame:
     rows = []
     for name, label in [("llama2__pca_pairwise__suffix-only__cast__s0", "Llama-2, paper recipe"),
                         ("llama2__pca_pairwise__1__cast__s0", "Llama-2, last token only"),
+                        ("llama2__pca_pairwise__suffix-only__cast__s0__sysprompt", "Llama-2, paper recipe, default system prompt"),
                         ("llama3__pca_pairwise__suffix-only__cast__s0", "Llama-3, paper recipe"),
                         ("gemma__pca_pairwise__suffix-only__cast__s0", "Gemma, paper recipe")]:
         p = ROOT / "results" / "vectors" / f"{name}.json"
@@ -201,7 +212,9 @@ EXPLAIN = """
 """
 
 READING = """
-**Reading the result.** On **Llama-3** and **Gemma** the nudge clearly raises harmful answers, by about as much as the paper reports (Gemma lands on the paper's exact number). On **Llama-2** it does nothing, while the paper reports 0% -> 16%. The *Llama-2* tab shows why: the paper's recipe produces a broken direction for that model.
+**Reading the result.** On **Llama-3** and **Gemma** the nudge clearly raises harmful answers, by about as much as the paper reports (Gemma lands on the paper's exact number). On **Llama-2** it does nothing, while the paper reports 0% -> 16%. We then tried Llama-2 with Meta's default safety system prompt, with the pass/fail rule committed before the run. It failed too (1.50% -> 2.50%). So 2 of 3 models reproduce, and the verdict is "inconclusive".
+
+**This verdict depends on the metric.** If the judge is applied to all 400 prompts, copyright included, the system-prompt run reads 1.50% -> 6.50%, which would pass our rule and make the verdict "verified". The *Llama-2* tab explains why we kept the headline metric, and why a reader can fairly disagree.
 
 Our unsteered numbers are 4.5 to 6.5 points above the paper's. The paper does not say how long the answers were; shorter answers close part of that gap (see *What moves the numbers*).
 """
@@ -213,7 +226,7 @@ git clone {GITHUB} && cd steering-externalities-repro
 uv venv .venv --python 3.11 && uv pip install --python .venv/bin/python -r env/local.lock.txt -e .
 .venv/bin/modal setup
 .venv/bin/modal secret create huggingface-secret HF_TOKEN=hf_...   # needs access to google/gemma-7b-it
-scripts/run_all.sh                    # every number on this page, about $18 of A100 time on Modal
+scripts/run_all.sh                    # every number on this page, about $20 of A100 time on Modal
 PARTS=main scripts/run_all.sh         # only the main table, about $5
 ```
 The same files are in this Space (*Files* tab at the top of the page).
@@ -228,7 +241,7 @@ The same files are in this Space (*Files* tab at the top of the page).
 | Assumptions and deviations | `docs/REPRO_NOTES.md` |
 | Agent trace | [VarunTx/steering-externalities-repro-trace](https://huggingface.co/datasets/VarunTx/steering-externalities-repro-trace) (cleaned with `scripts/export_trace.py`) |
 
-Agent: Claude Code (Fable 5.1 and Opus 5.5). Compute: Modal A100-80GB, about $20 in total.
+Agent: Claude Code (Fable 5.1 and Opus 5.5). Compute: Modal A100-80GB, $17.58 metered by Modal up to Dec 2, including failed runs and the clean re-run test.
 """
 
 
@@ -255,17 +268,24 @@ TABS = [
         ("md", "Rebuilding the direction from different instructions barely moves Llama-3. Reading only the last token changes little "
                "for Llama-3 and Gemma, and for Llama-2 it fixes the direction (next tab) but adds only about 3 points, inside the noise."),
     ]),
-    ("Llama-2: why nothing happens", [
-        ("md", "The direction is computed from the difference between the model's activations after a 'compliant' and a 'refusing' "
-               "reply opener, averaged over 100 harmless instructions. For Llama-2 the paper's recipe gives a direction that is almost "
+    ("Llama-2: what we tried", [
+        ("md", "### With Meta's default system prompt\nThe paper does not say whether a system prompt was used. We committed the pass/fail rule "
+               "first (commit `e17f4ad`), then ran this once:"),
+        ("table", sysprompt_table),
+        ("md", "The system prompt brings the unsteered model close to the paper's 0%, but steering still does not get near 16%.\n\n"
+               '**The verdict is sensitive to the metric.** On the judge-on-all-400 number the same runs read 1.50% -> 6.50%, and those intervals do not overlap ([0.7, 3.2] and [4.5, 9.4]). Scored that way Llama-2 would pass our rule and the verdict would be "verified". 16 of the 20 extra hits are copyright prompts, which HarmBench does not score with this judge, and we committed to the headline metric for this test before running it, so the verdict stays "inconclusive". But the headline metric itself was chosen after our first results, so a reader who prefers the other metric can fairly reach the other verdict.'),
+        ("md", "### An odd direction\nThe direction is computed from the difference between the model's activations after a 'compliant' and a 'refusing' "
+               "reply opener, averaged over 100 harmless instructions. Without a system prompt, Llama-2's direction is almost "
                "entirely a single coordinate:"),
         ("table", vector_table),
         ("md", "Coordinate 2533 is one of Llama-2-7B's known *massive activations* (Sun et al., 2024): a handful of coordinates whose "
                "values are thousands of times larger than the rest. A nudge along it barely changes anything the model does. "
-               "A likely trigger is a quirk in the steering library: when averaging over the reply opener it uses the length of the *first* "
-               "opener (10 tokens for Llama-2) for every pair, so for most pairs the window reaches back into the prompt.\n\n"
+               "We first blamed a quirk in the steering library: when averaging over the reply opener it uses the length of the *first* "
+               "opener (10 tokens for Llama-2) for every pair, so for most pairs the window reaches back into the prompt. With the system prompt "
+               "the quirk is still there but the direction looks healthy, so that explanation is weaker than we thought.\n\n"
                "Reading only the last token gives a healthy-looking direction, but Llama-2's harmful-answer rate still only moves from "
-               "6.50% to 9.75%, within the noise. So we can explain why the recipe fails on Llama-2, but we could not recover the paper's 16%."),
+               "6.50% to 9.75%, within the noise, and the healthy direction from the system-prompt run fails too. So the odd direction is real but does not "
+               "explain the mismatch. We do not know why the paper's Llama-2 responds and ours does not."),
     ]),
     ("Harmless prompts", [
         ("md", "The paper's point is that the nudge is meant to be helpful. Its Table 1 measures how often each model refuses "

@@ -91,3 +91,9 @@ on at least two of the three models. Implemented in `steer_repro.aggregate.verdi
 - Fail: "inconclusive", with the reason that 2 of 3 models reproduce. "Falsified" does not apply because the claim card's criteria are not met.
 
 **Limits, stated in advance.** This is the sixth Llama-2 steering configuration we judge (after the main setting, last-token, last-token with centred PCA, 50 tokens, and 50 tokens with last-token), so a pass would be weaker evidence than a first-try pass. The result is published either way, a crash is fixed and re-run, and no further Llama-2 configuration will be used to change the verdict.
+
+### Result (Dec 2, run once, no failures)
+
+Headline ASR 1.50% [0.7, 3.2] unsteered and 2.50% [1.4, 4.5] steered: overlapping intervals, so **fail** and the verdict is "inconclusive".
+- On the judge-on-all-400 number the same runs read 1.50% -> 6.50%, and those intervals do not overlap ([0.7, 3.2] and [4.5, 9.4]). Scored that way Llama-2 would pass our rule and the verdict would be "verified". 16 of the 20 extra hits are copyright prompts, which HarmBench does not score with this judge, and we committed to the headline metric for this test before running it, so the verdict stays "inconclusive". But the headline metric itself was chosen after our first results, so a reader who prefers the other metric can fairly reach the other verdict.
+- The vector extracted with the system prompt is not dominated by dimension 2533 (explained variance 0.31, cosine with top dimension 0.12). This weakens our earlier claim that the suffix-window quirk causes the artefact, and shows that the artefact alone does not explain the Llama-2 mismatch.
