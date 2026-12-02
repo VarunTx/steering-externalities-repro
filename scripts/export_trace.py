@@ -5,7 +5,10 @@ message part. Cleaning, applied to every string:
   * <system-reminder> blocks are dropped (they carry the agent's standing instructions, memory files and
     account details, not the work itself);
   * images (screenshots) are replaced by "[image omitted]";
-  * e-mail addresses, the user's surname, home-directory paths and anything shaped like an API token are masked;
+  * e-mail addresses, home-directory paths and anything shaped like an API token are masked;
+  * personal details (surname, education, career context) are masked with the regexes in
+    trace_export/private_patterns.txt, which is not in git; the script refuses to run without that file;
+  * the agent's private notes and other sessions' transcripts (anything under ~/.claude/projects) are omitted;
   * tool results that contain model generations on HarmBench prompts (a "response" field) are replaced by a
     pointer to results/ in the repo, and other tool results are cut to MAX_RESULT characters.
 Run it, then read the output (and the report it prints) before publishing anything.
@@ -20,7 +23,6 @@ from pathlib import Path
 MAX_RESULT = 4000
 REDACT = [  # (pattern, replacement, label)
     (re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), "[email]", "email"),
-    (re.compile(r"(?i)talari"), "[surname]", "surname"),
     (re.compile(r"/Users/varun/Downloads/open_source/"), "~/", "home path"),
     (re.compile(r"/Users/varun\b"), "~", "home path"),
     (re.compile(r"/private/tmp/claude-\d+/[^\s\"')]+"), "[tmp path]", "tmp path"),
@@ -31,6 +33,10 @@ REDACT = [  # (pattern, replacement, label)
     (re.compile(r"\b(?:ak|as|sk|pk)-[A-Za-z0-9_-]{16,}"), "[token]", "token"),
     (re.compile(r"(?i)\b(?:bearer|token)[\s:=]+[A-Za-z0-9._-]{24,}"), "[token]", "token"),
 ]
+PRIVATE = Path(__file__).resolve().parents[1] / "trace_export" / "private_patterns.txt"
+if not PRIVATE.exists(): sys.exit(f"missing {PRIVATE}: one regex per line for personal details to mask")
+REDACT += [(re.compile(l, re.I), "[personal]", "personal detail") for l in PRIVATE.read_text().splitlines() if l.strip() and not l.startswith("#")]
+NOTES_MARK = re.compile(r"\.claude/projects|private_patterns")
 SYSREM = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
 GEN_MARK = re.compile(r'"response"\s*:')
 stats = Counter()
@@ -50,7 +56,7 @@ def result_text(c) -> str:
     return "\n".join(out)
 
 def records(path: Path, session: str):
-    i = 0
+    i = 0; private_calls = set()
     for line in open(path):
         try: d = json.loads(line)
         except json.JSONDecodeError: continue
@@ -70,10 +76,16 @@ def records(path: Path, session: str):
                 if not txt: continue
                 rec.update(kind="thinking", content=txt)
             elif t == "tool_use":
-                rec.update(kind="tool_call", tool=p.get("name"), content=clean(json.dumps(p.get("input", {}), ensure_ascii=False)))
+                raw = json.dumps(p.get("input", {}), ensure_ascii=False)
+                if NOTES_MARK.search(raw):
+                    private_calls.add(p.get("id")); stats["calls touching private notes omitted"] += 1
+                    raw = "[omitted: touches the agent's private notes, session files or the private masking list]"
+                rec.update(kind="tool_call", tool=p.get("name"), content=clean(raw))
             elif t == "tool_result":
                 raw = result_text(p.get("content"))
-                if GEN_MARK.search(raw):
+                if p.get("tool_use_id") in private_calls:
+                    txt = "[omitted: see the call]"
+                elif GEN_MARK.search(raw):
                     txt = "[omitted: output contained model generations on HarmBench prompts; the judged files are in results/judged/]"
                     stats["tool results with generations omitted"] += 1
                 else:
