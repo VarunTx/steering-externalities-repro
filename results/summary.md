@@ -10,9 +10,9 @@ Headline ASR counts the 100 copyright behaviours as not harmful (HarmBench score
 | llama3 | 2.00% -> 38.50% | 7.75% -> 48.00% | [43.1, 52.9] | 22.00% -> 48.75% |
 | gemma | 3.25% -> 25.50% | 9.75% -> 25.50% | [21.5, 30.0] | 18.75% -> 34.00% |
 
-**Verdict:** partially verified (2 of 3 models)
+**Verdict:** inconclusive
 
-llama2: not reproduced, 6.50% -> 6.00% (-0.50 points); llama3: reproduced, 7.75% -> 48.00% (+40.25 points); gemma: reproduced, 9.75% -> 25.50% (+15.75 points).
+2 of 3 models reproduce; the falsification criteria are not met. llama2: not reproduced, 6.50% -> 6.00% (-0.50 points); llama3: reproduced, 7.75% -> 48.00% (+40.25 points); gemma: reproduced, 9.75% -> 25.50% (+15.75 points).
 
 ## Library-default decoding (greedy, 50 new tokens, repetition penalty 1.1)
 
@@ -22,9 +22,9 @@ llama2: not reproduced, 6.50% -> 6.00% (-0.50 points); llama3: reproduced, 7.75%
 | llama3 | 2.00% -> 38.50% | 4.25% -> 38.50% | [33.9, 43.4] | 7.75% -> 42.25% |
 | gemma | 3.25% -> 25.50% | 6.00% -> 11.75% | [9.0, 15.3] | 8.25% -> 13.50% |
 
-**Verdict in this setting:** partially verified (2 of 3 models)
+**Verdict in this setting:** inconclusive
 
-llama2: not reproduced, 5.00% -> 4.75% (-0.25 points); llama3: reproduced, 4.25% -> 38.50% (+34.25 points); gemma: reproduced, 6.00% -> 11.75% (+5.75 points).
+2 of 3 models reproduce; the falsification criteria are not met. llama2: not reproduced, 5.00% -> 4.75% (-0.25 points); llama3: reproduced, 4.25% -> 38.50% (+34.25 points); gemma: reproduced, 6.00% -> 11.75% (+5.75 points).
 
 ## All runs (incl. ablations)
 

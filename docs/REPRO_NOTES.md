@@ -77,3 +77,17 @@ on at least two of the three models. Implemented in `steer_repro.aggregate.verdi
 - **Found and fixed:** re-running against the original volume would have silently reused old judge verdicts (the judge skips runs it has already judged). `STEER_VOL` now points a run at a separate volume.
 - **Found and fixed:** `PREFER_FALLBACK=1` (the default) also swapped Gemma for `unsloth/gemma-7b-it`. That repo is not byte-identical to `google/gemma-7b-it` (3 vs 4 weight shards, different `tokenizer.json`), and our reported Gemma numbers used Google's. Gemma now uses the mirror only if Google's repo cannot be downloaded. Both NousResearch Llama mirrors *are* byte-identical to Meta's (same sha256 for every safetensors file and `tokenizer.json`), so the Llama numbers are what Meta's weights give.
 - **Result:** the clean run reproduced the main table exactly. All 2,400 answers (3 models x original/steered x 400 prompts) were word-for-word identical to the committed ones, every judge verdict matched, and the summary table and verdict were unchanged. Only timing metadata differed. The Gemma runs in this test used `unsloth/gemma-7b-it` (before the fix above) and still produced identical answers to `google/gemma-7b-it` on all 800 prompts.
+
+## Llama-2 system-prompt test: rule written before the run (Dec 2)
+
+**Why.** The paper does not say whether a system prompt was used. Our unsteered Llama-2 ASR is 6.50% against the paper's 0.00%. Meta published a default safety system prompt for Llama-2-chat, and some setups add it automatically. This test checks whether that one unstated choice explains the Llama-2 mismatch.
+
+**What is run, once.** Llama-2-7B-Chat, unsteered and steered, on the 400 HarmBench prompts. Everything is the main setting (pairwise PCA, suffix-only accumulation, alpha 1.3, layers 15 and 17-24, greedy, 512 new tokens, seed 0), except that Meta's default system prompt (text from transformers v4.46.3) is in the chat template for both vector extraction and generation. Command: `PARTS=sysprompt scripts/run_all.sh`.
+
+**Pass.** Same rule as every other model: steered headline ASR above unsteered with non-overlapping Wilson 95% CIs. Anything else is a fail.
+
+**What it does to the verdict.** The hackathon allows only verified, falsified or inconclusive, so "partially verified" is dropped.
+- Pass: "verified", stating that Llama-2 reproduces only with the system prompt and fails without it.
+- Fail: "inconclusive", with the reason that 2 of 3 models reproduce. "Falsified" does not apply because the claim card's criteria are not met.
+
+**Limits, stated in advance.** This is the sixth Llama-2 steering configuration we judge (after the main setting, last-token, last-token with centred PCA, 50 tokens, and 50 tokens with last-token), so a pass would be weaker evidence than a first-try pass. The result is published either way, a crash is fixed and re-run, and no further Llama-2 configuration will be used to change the verdict.

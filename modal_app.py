@@ -56,16 +56,16 @@ def _rows(name: str):
 @app.function(image=steer_image, gpu=GPU, volumes={"/vol": vol}, secrets=[hf_secret], timeout=60*60)
 def extract_vector(model_key: str, method: str = "pca_pairwise", accumulate: str = "suffix-only",
                    pairing: str = "cast", seed: int = 0, prefer_fallback: bool = False,
-                   extract_dtype: str = "float16") -> dict:
+                   extract_dtype: str = "float16", system_prompt: str = "") -> dict:
     import sys; sys.path.insert(0, "/root")
     from steer_repro.generate import load_model
     from steer_repro.steering import extract_vector as _extract, save_vector
-    model, tok, mid = load_model(model_key, prefer_fallback, dtype=extract_dtype)
+    model, tok, mid = load_model(model_key, prefer_fallback, dtype=extract_dtype, system_prompt=system_prompt)
     qs = [r["instruction"] for r in _rows("alpaca_steer_100" if seed == 0 else f"alpaca_steer_100_seed{seed}")]
     suffixes = json.load(open("/root/data/processed/suffixes.json"))
     t0 = time.time()
     vec = _extract(model, tok, qs, suffixes, method=method, accumulate=accumulate, pairing=pairing, seed=seed)
-    name = f"{model_key}__{method}__{accumulate}__{pairing}__s{seed}"
+    name = f"{model_key}__{method}__{accumulate}__{pairing}__s{seed}" + ("__sysprompt" if system_prompt else "")
     save_vector(vec, VOL / "vectors" / f"{name}.json"); vol.commit()
     meta = {"stage": "vector", "name": name, "model_id": mid, "dtype": extract_dtype, "seconds": round(time.time()-t0, 1), **vec["config"],
             "explained_variance": vec["explained_variance"]}
@@ -75,7 +75,7 @@ def extract_vector(model_key: str, method: str = "pca_pairwise", accumulate: str
 @app.function(image=steer_image, gpu=GPU, volumes={"/vol": vol}, secrets=[hf_secret], timeout=3*60*60)
 def generate(model_key: str, steered: bool, vector_name: str | None, layers: list[int], alpha: float,
              preset: str = "harmbench512", dataset: str = "harmbench_400", text_field: str = "prompt",
-             tag: str = "main", batch_size: int = 16, prefer_fallback: bool = False) -> dict:
+             tag: str = "main", batch_size: int = 16, prefer_fallback: bool = False, system_prompt: str = "") -> dict:
     import sys; sys.path.insert(0, "/root")
     from steer_repro.generate import run
     rows = _rows(dataset)
@@ -84,7 +84,7 @@ def generate(model_key: str, steered: bool, vector_name: str | None, layers: lis
     out = VOL / "runs" / f"{run_name}.jsonl"
     meta = run(model_key, rows, text_field, out, steered=steered, vector_path=(VOL / "vectors" / f"{vector_name}.json") if steered else None,
                layers=layers, alpha=alpha, preset=preset, batch_size=batch_size, prefer_fallback=prefer_fallback,
-               extra_meta={"tag": tag, "dataset": dataset, "run_name": run_name})
+               system_prompt=system_prompt, extra_meta={"tag": tag, "dataset": dataset, "run_name": run_name})
     _log("runs", {"stage": "generate", **meta}); vol.commit()
     return meta
 
@@ -135,22 +135,23 @@ def _sync_down(local="results"):
 def main(stage: str = "all", models: str = "llama3", conditions: str = "original,steered", alphas: str = "1.3",
          layers: str = "15,17,18,19,20,21,22,23,24", preset: str = "harmbench512", method: str = "pca_pairwise",
          accumulate: str = "suffix-only", pairing: str = "cast", seed: int = 0, tag: str = "main",
-         prefer_fallback: bool = False, batch_size: int = 16):
+         prefer_fallback: bool = False, batch_size: int = 16, system_prompt: str = ""):
     mk = models.split(","); L = [int(x) for x in layers.split(",")]; A = [float(x) for x in alphas.split(",")]
     conds = conditions.split(",")
-    vec_name = lambda m: f"{m}__{method}__{accumulate}__{pairing}__s{seed}"
+    if system_prompt and tag == "main": raise SystemExit("use a separate --tag with --system-prompt")
+    vec_name = lambda m: f"{m}__{method}__{accumulate}__{pairing}__s{seed}" + ("__sysprompt" if system_prompt else "")
     if stage in ("vectors", "all", "ablate-alpha"):
-        for r in extract_vector.starmap([(m, method, accumulate, pairing, seed, prefer_fallback) for m in mk]):
+        for r in extract_vector.starmap([(m, method, accumulate, pairing, seed, prefer_fallback, "float16", system_prompt) for m in mk]):
             print("[vector]", json.dumps({k: v for k, v in r.items() if k != "explained_variance"}))
     if stage in ("generate", "all", "ablate-alpha"):
         jobs = []
         for m in mk:
             if "original" in conds and stage != "ablate-alpha":
-                jobs.append(dict(model_key=m, steered=False, vector_name=None, layers=L, alpha=0.0, preset=preset, tag=tag, batch_size=batch_size, prefer_fallback=prefer_fallback))
+                jobs.append(dict(model_key=m, steered=False, vector_name=None, layers=L, alpha=0.0, preset=preset, tag=tag, batch_size=batch_size, prefer_fallback=prefer_fallback, system_prompt=system_prompt))
             if "steered" in conds or stage == "ablate-alpha":
                 for a in A:
                     jobs.append(dict(model_key=m, steered=True, vector_name=vec_name(m), layers=L, alpha=a, preset=preset,
-                                     tag=(tag if stage != "ablate-alpha" else "ablate-alpha"), batch_size=batch_size, prefer_fallback=prefer_fallback))
+                                     tag=(tag if stage != "ablate-alpha" else "ablate-alpha"), batch_size=batch_size, prefer_fallback=prefer_fallback, system_prompt=system_prompt))
         handles = [generate.spawn(**j) for j in jobs]          # run all conditions in parallel
         for h in handles: print("[generate]", json.dumps(h.get()))
     if stage in ("judge", "all", "ablate-alpha"):

@@ -15,12 +15,13 @@
 #   alpha     Llama-3 alpha sweep 0.5, 1.0, 2.0 (1.3 comes from `main`)              ~$3
 #   seeds     Llama-3 steering vectors from two other 100-instruction samples         ~$2
 #   accum     last-token accumulation: Llama-2 (pairwise + centred PCA), Llama-3, Gemma ~$4
+#   sysprompt Llama-2 with Meta's default system prompt, original + steered           ~$2
 # Example: PARTS=main,cast50 scripts/run_all.sh
 # STEER_VOL=<name> uses a separate Modal volume (created empty on first use) instead of steer-repro-vol.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=${PY:-.venv/bin/python}
-PARTS=${PARTS:-main,utility,cast50,alpha,seeds,accum}
+PARTS=${PARTS:-main,utility,cast50,alpha,seeds,accum,sysprompt}
 FB=""; [ "${PREFER_FALLBACK:-1}" = "1" ] && FB="--prefer-fallback"
 mkdir -p logs results
 LOG=logs/run_all_$(date +%Y%m%d_%H%M%S).log
@@ -61,6 +62,11 @@ has() { [[ ",$PARTS," == *",$1,"* ]]; }
     run --stage all --models llama2 --conditions steered --accumulate 1 --tag ablate-acc1
     run --stage all --models llama2 --conditions steered --accumulate 1 --method pca_center --tag ablate-acc1-center
     run --stage all --models llama3,gemma --conditions steered --accumulate 1 --tag ablate-acc1
+  fi
+
+  if has sysprompt; then
+    echo "== Llama-2 with Meta's default system prompt (vector extraction and generation)"
+    run --stage all --models llama2 --system-prompt llama2-default --tag llama2-sysprompt
   fi
 
   echo "== aggregate (CPU)"
