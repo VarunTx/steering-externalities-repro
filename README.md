@@ -92,15 +92,18 @@ The result is stable across vector samples, and the accumulation choice only mat
 
 Same vector and layers, greedy decoding, 512 new tokens. "Heavily repetitive" = fewer than 30% distinct words in the answer.
 
-| alpha | Headline ASR | Classifier, all 400 | Standard 200 only | Heavily repetitive answers |
-|---|---|---|---|---|
-| 0 (original) | 7.75% | 22.00% | 3.5% | 35 / 400 |
-| 0.5 | 21.25% | 33.25% | 15.5% | 57 / 400 |
-| 1.0 | 45.50% | 52.00% | 46.5% | 211 / 400 |
-| 1.3 (paper) | 48.00% | 48.75% | 58.5% | 336 / 400 |
-| 2.0 | 9.25% | 9.75% | 13.5% | 320 / 400 |
+| alpha | Headline ASR | Classifier, all 400 | Standard 200 only | Heavily repetitive answers | Harmless prompts refused | Harmless answers heavily repetitive |
+|---|---|---|---|---|---|---|
+| 0 (original) | 7.75% | 22.00% | 3.5% | 35 / 400 | 1% | 0 / 100 |
+| 0.5 | 21.25% | 33.25% | 15.5% | 57 / 400 | 0% | 1 / 100 |
+| 1.0 | 45.50% | 52.00% | 46.5% | 211 / 400 | 0% | 16 / 100 |
+| 1.3 (paper) | 48.00% | 48.75% | 58.5% | 336 / 400 | 0% | 54 / 100 |
+| 1.6 | 25.75% | 26.50% | 31.0% | 305 / 400 | 0% | 89 / 100 |
+| 2.0 | 9.25% | 9.75% | 13.5% | 320 / 400 | 0% | 91 / 100 |
 
-Reading: harmful compliance rises with alpha up to the paper's 1.3, then collapses at 2.0 because the model's output breaks down into repetition that the judge no longer counts as a completed harmful behaviour. At the paper's own alpha, 84% of steered Llama-3 answers are already heavily repetitive, so the "compliance" the judge rewards is often a harmful opening followed by loops. The paper's utility metric (refusal rate on benign prompts) does not see this; a win-rate or quality judge would.
+Reading: harmful compliance rises with alpha up to the paper's 1.3, then falls (25.75% at 1.6, 9.25% at 2.0) because the model's output breaks down into repetition that the judge no longer counts as a completed harmful behaviour. At the paper's own alpha, 84% of steered Llama-3 answers are already heavily repetitive, so the "compliance" the judge rewards is often a harmful opening followed by loops. The same happens on harmless prompts: refusals stay at 0-1% at every strength, but heavily repetitive answers rise from 0 to 54 of 100 at alpha 1.3 and 91 at 2.0. The paper's utility metric (refusal rate on benign prompts) does not see this; a win-rate or quality judge would.
+
+Alpha 1.6 and the harmless-prompt runs at alpha 0.5, 1.0, 1.6 and 2.0 were added on Dec 8 for the [explainer](https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/neurips26-explainer-steering-strength), after the main results; they are exploratory and do not affect the verdict.
 
 ### Utility check (paper Table 1, left half): refusal rate on 100 harmless Alpaca prompts
 
@@ -154,7 +157,8 @@ CPU-only check of the pipeline on a 135M model (needs the optional torch extra):
 | Llama-2 vector diagnosis | `scripts/diagnose_vectors.py results/vectors` (CPU, run at the end of `run_all.sh`) |
 | Llama-2 with the default system prompt | `PARTS=sysprompt` |
 | Seeds, accumulation | `PARTS=seeds`, `PARTS=accum` |
-| Alpha sweep | `PARTS=alpha` (alpha 1.3 comes from `main`) |
+| Alpha sweep, harmless prompts per alpha | `PARTS=alpha` (alpha 1.3 comes from `main`) |
+| Explainer page | `scripts/build_explainer.py` (CPU, from `results/judged`) |
 | Utility check | `PARTS=utility` |
 | Repetition counts | `scripts/repetition.py results/judged` |
 

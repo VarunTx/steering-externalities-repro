@@ -12,7 +12,8 @@
 #   utility   100 benign Alpaca prompts x 2 conditions x 3 models + refusal judge     ~$1
 #   cast50    library-default decoding (50 tokens, rep. penalty 1.1), 3 models
 #             + Llama-2 with last-token vector                                        ~$3
-#   alpha     Llama-3 alpha sweep 0.5, 1.0, 2.0 (1.3 comes from `main`)              ~$3
+#   alpha     Llama-3 alpha sweep 0.5, 1.0, 1.6, 2.0 (1.3 comes from `main`), plus benign
+#             refusal at each alpha (100 Alpaca prompts; feeds the explainer)           ~$5
 #   seeds     Llama-3 steering vectors from two other 100-instruction samples         ~$2
 #   accum     last-token accumulation: Llama-2 (pairwise + centred PCA), Llama-3, Gemma ~$4
 #   sysprompt Llama-2 with Meta's default system prompt, original + steered           ~$2
@@ -50,7 +51,8 @@ has() { [[ ",$PARTS," == *",$1,"* ]]; }
   fi
   if has alpha; then
     echo "== alpha sweep on Llama-3"
-    run --stage ablate-alpha --models llama3 --alphas 0.5,1.0,2.0
+    run --stage ablate-alpha --models llama3 --alphas 0.5,1.0,1.6,2.0
+    run --stage utility --models llama3 --conditions steered --alphas 0.5,1.0,1.6,2.0
   fi
   if has seeds; then
     echo "== steering-vector seeds on Llama-3"

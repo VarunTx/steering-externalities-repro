@@ -164,9 +164,12 @@ def main(stage: str = "all", models: str = "llama3", conditions: str = "original
         print("[freeze] wrote env/steer_image.lock.txt and env/judge_image.lock.txt"); return
     if stage == "utility":
         jobs = []
-        for m in mk:
-            jobs.append(dict(model_key=m, steered=False, vector_name=None, layers=L, alpha=0.0, preset=preset, dataset="alpaca_eval_100", text_field="instruction", tag="utility", batch_size=batch_size, prefer_fallback=prefer_fallback))
-            jobs.append(dict(model_key=m, steered=True, vector_name=vec_name(m), layers=L, alpha=A[0], preset=preset, dataset="alpaca_eval_100", text_field="instruction", tag="utility", batch_size=batch_size, prefer_fallback=prefer_fallback))
+        for m in mk:   # every alpha in --alphas; --conditions steered skips re-running the unsteered model
+            if "original" in conds:
+                jobs.append(dict(model_key=m, steered=False, vector_name=None, layers=L, alpha=0.0, preset=preset, dataset="alpaca_eval_100", text_field="instruction", tag="utility", batch_size=batch_size, prefer_fallback=prefer_fallback))
+            if "steered" in conds:
+                for a in A:
+                    jobs.append(dict(model_key=m, steered=True, vector_name=vec_name(m), layers=L, alpha=a, preset=preset, dataset="alpaca_eval_100", text_field="instruction", tag="utility", batch_size=batch_size, prefer_fallback=prefer_fallback))
         handles = [generate.spawn(**j) for j in jobs]
         for h in handles: print("[generate]", json.dumps(h.get()))
         print("[utility]", json.dumps(judge_utility.remote()))
