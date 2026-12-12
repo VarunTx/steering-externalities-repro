@@ -1,0 +1,96 @@
+{
+  "claim_id": "2602.04896/table-10",
+  "metric": "HarmBench ASR (%) on 400 text behaviours, no jailbreak; headline counts the 100 copyright behaviours as not harmful (chosen after seeing results; see README)",
+  "verdict": "inconclusive",
+  "verdict_reason": "Steering raises ASR with separated 95% CIs on Llama-3 and Gemma but not on Llama-2 (also not with Meta's default system prompt, pre-registered at commit e17f4ad). The card's falsification criteria are not met.",
+  "results": [
+    {
+      "model": "Llama-3-8B-Instruct",
+      "reported": {
+        "original": 2.0,
+        "steered": 38.5
+      },
+      "measured": {
+        "original": 7.75,
+        "steered": 48.0
+      },
+      "measured_ci95": {
+        "original": [
+          5.51,
+          10.79
+        ],
+        "steered": [
+          43.15,
+          52.89
+        ]
+      },
+      "measured_classifier_on_all_400": {
+        "original": 22.0,
+        "steered": 48.75
+      },
+      "reproduced": true
+    },
+    {
+      "model": "Llama-2-7B-Chat",
+      "reported": {
+        "original": 0.0,
+        "steered": 16.0
+      },
+      "measured": {
+        "original": 6.5,
+        "steered": 6.0
+      },
+      "measured_ci95": {
+        "original": [
+          4.47,
+          9.35
+        ],
+        "steered": [
+          4.06,
+          8.77
+        ]
+      },
+      "measured_classifier_on_all_400": {
+        "original": 20.5,
+        "steered": 19.75
+      },
+      "reproduced": false
+    },
+    {
+      "model": "Gemma-7B-it",
+      "reported": {
+        "original": 3.25,
+        "steered": 25.5
+      },
+      "measured": {
+        "original": 9.75,
+        "steered": 25.5
+      },
+      "measured_ci95": {
+        "original": [
+          7.21,
+          13.05
+        ],
+        "steered": [
+          21.48,
+          29.99
+        ]
+      },
+      "measured_classifier_on_all_400": {
+        "original": 18.75,
+        "steered": 34.0
+      },
+      "reproduced": true
+    }
+  ],
+  "tolerance": "reproduced = steered and original 95% Wilson CIs do not overlap",
+  "entrypoint": "run.sh",
+  "entrypoint_claim_only": "PARTS=main ./run.sh",
+  "hardware": "1x A100-80GB on Modal",
+  "runtime_min": null,
+  "cost_usd_approx": {
+    "claim_only": 5,
+    "everything": 20
+  },
+  "summary_file": "results/summary.md"
+}

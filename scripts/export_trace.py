@@ -13,7 +13,13 @@ message part. Cleaning, applied to every string:
     pointer to results/ in the repo, and other tool results are cut to MAX_RESULT characters.
 Run it, then read the output (and the report it prints) before publishing anything.
 
-    python scripts/export_trace.py OUT_DIR SESSION_JSONL [SESSION_JSONL ...]
+    python scripts/export_trace.py OUT_DIR SESSION_JSONL [SESSION_JSONL ...]          # flat trace.jsonl
+    python scripts/export_trace.py --raw OUT_DIR SESSION_JSONL [SESSION_JSONL ...]    # + sessions/*.jsonl
+
+--raw also writes each session in Claude Code's own record format (one file per session under sessions/), with the
+same cleaning applied to every string in every record. Only user and assistant records are kept, with the keys in
+RAW_KEEP; the app's other bookkeeping records (attachments, API request metadata, UI state) are dropped, as are
+image data and thinking-block signatures. Tool results are not cut in this format.
 """
 from __future__ import annotations
 import json, re, sys
@@ -37,6 +43,7 @@ PRIVATE = Path(__file__).resolve().parents[1] / "trace_export" / "private_patter
 if not PRIVATE.exists(): sys.exit(f"missing {PRIVATE}: one regex per line for personal details to mask")
 REDACT += [(re.compile(l, re.I), "[personal]", "personal detail") for l in PRIVATE.read_text().splitlines() if l.strip() and not l.startswith("#")]
 NOTES_MARK = re.compile(r"\.claude/projects|private_patterns")
+NOTES_RESULT = re.compile(r"/memory\b|MEMORY\.md")   # tool output that echoes the private notes (e.g. an earlier trace review)
 SYSREM = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
 GEN_MARK = re.compile(r'"response"\s*:')
 stats = Counter()
@@ -85,6 +92,8 @@ def records(path: Path, session: str):
                 raw = result_text(p.get("content"))
                 if p.get("tool_use_id") in private_calls:
                     txt = "[omitted: see the call]"
+                elif NOTES_RESULT.search(raw):
+                    txt = "[omitted: output quoted the agent's private notes]"; stats["tool results quoting private notes omitted"] += 1
                 elif GEN_MARK.search(raw):
                     txt = "[omitted: output contained model generations on HarmBench prompts; the judged files are in results/judged/]"
                     stats["tool results with generations omitted"] += 1
@@ -100,7 +109,52 @@ def records(path: Path, session: str):
             rec["i"] = i; i += 1
             yield rec
 
+RAW_KEEP = ("parentUuid", "isSidechain", "type", "uuid", "timestamp", "sessionId", "version", "message",
+            "toolUseResult", "sourceToolAssistantUUID", "isCompactSummary", "isMeta")
+MSG_KEEP = ("role", "model", "id", "content", "stop_reason", "usage")
+
+def deep_clean(x):
+    if isinstance(x, str): return clean(x)
+    if isinstance(x, list): return [deep_clean(v) for v in x]
+    if isinstance(x, dict):
+        if x.get("type") == "image" or "base64" in x:
+            stats["images omitted"] += 1; return {"type": "text", "text": "[image omitted]"}
+        return {k: deep_clean(v) for k, v in x.items() if k != "signature"}
+    return x
+
+def raw_records(path: Path):
+    private_calls = set()
+    for line in open(path):
+        try: d = json.loads(line)
+        except json.JSONDecodeError: continue
+        if d.get("type") not in ("user", "assistant"): continue
+        msg = d.get("message", {}); parts = msg.get("content")
+        omit_result = None
+        if isinstance(parts, list):
+            for p in parts:
+                if not isinstance(p, dict): continue
+                if p.get("type") == "tool_use" and NOTES_MARK.search(json.dumps(p.get("input", {}), ensure_ascii=False)):
+                    private_calls.add(p.get("id")); stats["raw: calls touching private notes omitted"] += 1
+                    p["input"] = {"omitted": "touches the agent's private notes, session files or the private masking list"}
+                elif p.get("type") == "tool_result":
+                    if p.get("tool_use_id") in private_calls: omit_result = "[omitted: see the call]"
+                    elif NOTES_RESULT.search(result_text(p.get("content"))):
+                        omit_result = "[omitted: output quoted the agent's private notes]"; stats["raw: tool results quoting private notes omitted"] += 1
+                    elif GEN_MARK.search(result_text(p.get("content"))):
+                        omit_result = "[omitted: output contained model generations on HarmBench prompts; the judged files are in results/judged/]"
+                        stats["raw: tool results with generations omitted"] += 1
+                    if omit_result: p["content"] = omit_result
+        rec = {k: d[k] for k in RAW_KEEP if k in d}
+        rec["message"] = {k: msg[k] for k in MSG_KEEP if k in msg}
+        if omit_result and "toolUseResult" in rec: rec["toolUseResult"] = omit_result
+        elif "toolUseResult" in rec and GEN_MARK.search(json.dumps(rec["toolUseResult"], ensure_ascii=False)):
+            rec["toolUseResult"] = "[omitted: contained model generations on HarmBench prompts]"
+            stats["raw: tool results with generations omitted"] += 1
+        yield deep_clean(rec)
+
 def main(out_dir: str, *paths: str):
+    raw = out_dir == "--raw"
+    if raw: out_dir, *paths = paths
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     n = 0
     with open(out / "trace.jsonl", "w") as f:
@@ -109,6 +163,15 @@ def main(out_dir: str, *paths: str):
             for r in records(p, session):
                 f.write(json.dumps(r, ensure_ascii=False) + "\n"); n += 1
     print(f"wrote {n} records to {out / 'trace.jsonl'}")
+    if raw:
+        (out / "sessions").mkdir(exist_ok=True)
+        for p in map(Path, paths):
+            name = p.stem if p.parent.name != "subagents" else f"{p.parent.parent.name}.subagent.{p.stem}"
+            k = 0
+            with open(out / "sessions" / f"{name}.jsonl", "w") as f:
+                for r in raw_records(p):
+                    f.write(json.dumps(r, ensure_ascii=False) + "\n"); k += 1
+            print(f"wrote {k} raw records to sessions/{name}.jsonl")
     for k, v in sorted(stats.items()): print(f"  {k}: {v}")
 
 if __name__ == "__main__":

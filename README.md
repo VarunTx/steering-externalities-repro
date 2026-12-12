@@ -141,10 +141,10 @@ with our choice and ablation in [`docs/REPRO_NOTES.md`](docs/REPRO_NOTES.md). Th
 uv venv .venv --python 3.11 && uv pip install --python .venv/bin/python -r env/local.lock.txt -e .
 .venv/bin/modal setup                                   # once
 .venv/bin/modal secret create huggingface-secret HF_TOKEN=hf_...   # any read token; Gemma access recommended
-scripts/run_all.sh                                      # every number in this README, about $20 of A100 time
-PARTS=main scripts/run_all.sh                           # only the main table, about $5
+./run.sh                                                # every number in this README, about $20 of A100 time
+PARTS=main ./run.sh                                     # only the main table, about $5
 ```
-`PARTS` takes any of `main,utility,cast50,alpha,seeds,accum,sysprompt` (costs per part are in the script header). Llama weights
+`run.sh` just calls `scripts/run_all.sh`. The main-table numbers, the paper's numbers and the verdict are also in machine-readable form in [`results.json`](results.json). `PARTS` takes any of `main,utility,cast50,alpha,seeds,accum,sysprompt` (costs per part are in the script header). Llama weights
 come from the ungated NousResearch mirrors by default, which is what our numbers used; `PREFER_FALLBACK=0` tries
 `meta-llama/*` first. **Tested from a clean clone** on an empty Modal volume (Dec 1): `PARTS=main` reproduced all 2,400 answers word for word and the same table (details in `docs/REPRO_NOTES.md`). Exact package versions: `env/local.lock.txt` (your machine), `env/steer_image.lock.txt` and
 `env/judge_image.lock.txt` (inside the two Modal containers; regenerate with `modal run modal_app.py --stage freeze`).
