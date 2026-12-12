@@ -22,19 +22,20 @@ RAW_KEEP; the app's other bookkeeping records (attachments, API request metadata
 image data and thinking-block signatures. Tool results are not cut in this format.
 """
 from __future__ import annotations
-import json, re, sys
+import getpass, json, re, sys
 from collections import Counter
 from pathlib import Path
 
 MAX_RESULT = 4000
+HOME, USER = re.escape(str(Path.home())), re.escape(getpass.getuser())   # taken at run time, so no username is in the code
 REDACT = [  # (pattern, replacement, label)
     (re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), "[email]", "email"),
-    (re.compile(r"/Users/varun/Downloads/open_source/"), "~/", "home path"),
-    (re.compile(r"/Users/varun\b"), "~", "home path"),
+    (re.compile(HOME + r"/Downloads/open_source/"), "~/", "home path"),
+    (re.compile(HOME + r"\b"), "~", "home path"),
     (re.compile(r"/private/tmp/claude-\d+/[^\s\"')]+"), "[tmp path]", "tmp path"),
-    (re.compile(r"-Users-varun-"), "-Users-[user]-", "username"),
-    (re.compile(r"varun(?=@Mac)"), "[user]", "username"),   # shell prompt, often right after an escaped newline
-    (re.compile(r"\bvarun\b"), "[user]", "username"),   # macOS login in paths and `ls -l`; the public handle VarunTx is kept
+    (re.compile(r"-Users-" + USER + "-"), "-Users-[user]-", "username"),
+    (re.compile(USER + r"(?=@Mac)"), "[user]", "username"),   # shell prompt, often right after an escaped newline
+    (re.compile(r"\b" + USER + r"\b"), "[user]", "username"),   # macOS login in paths and `ls -l`; public handles are kept
     (re.compile(r"\bhf_[A-Za-z0-9]{20,}"), "[token]", "token"),
     (re.compile(r"\b(?:ak|as|sk|pk)-[A-Za-z0-9_-]{16,}"), "[token]", "token"),
     (re.compile(r"(?i)\b(?:bearer|token)[\s:=]+[A-Za-z0-9._-]{24,}"), "[token]", "token"),
